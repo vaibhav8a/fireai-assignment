@@ -1,0 +1,46 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Law config for the salaried income-tax engine",
+ "type": "object",
+ "required": ["fy", "ay", "clauses", "rounding", "cess_rate", "new_regime", "old_regime"],
+ "$defs": {
+  "slabs": {"type": "array", "minItems": 2, "items": {"type": "object", "required": ["upto", "rate"],
+   "properties": {"upto": {"type": ["integer", "null"], "minimum": 0}, "rate": {"type": "number", "minimum": 0, "maximum": 0.5}},
+   "additionalProperties": false}},
+  "rebate": {"type": "object", "required": ["income_limit", "max_rebate", "marginal_relief"],
+   "properties": {"income_limit": {"type": "integer"}, "max_rebate": {"type": "integer"}, "marginal_relief": {"type": "boolean"}},
+   "additionalProperties": false},
+  "surcharge": {"type": "array", "items": {"type": "object", "required": ["above", "rate"],
+   "properties": {"above": {"type": "integer"}, "rate": {"type": "number", "minimum": 0, "maximum": 0.5}}, "additionalProperties": false}}
+ },
+ "properties": {
+  "fy": {"type": "string"}, "ay": {"type": "string"},
+  "clauses": {"type": "object", "additionalProperties": {"type": "string"},
+   "required": ["SD-NEW", "SD-OLD", "HRA", "HRA-NEW", "HP-24B", "HP-NEW", "80C", "80CCD1B", "80D", "VIA-NEW", "VIA-CAP",
+                "RND-INC", "RND-TAX", "SLAB-NEW", "SLAB-OLD", "87A-NEW", "87A-OLD", "SUR", "SUR-MR", "CESS", "REGIME"]},
+  "rounding": {"type": "object", "required": ["total_income", "tax"],
+   "properties": {"total_income": {"type": "integer"}, "tax": {"type": "integer"}}},
+  "cess_rate": {"type": "number", "minimum": 0, "maximum": 0.1},
+  "new_regime": {"type": "object", "required": ["standard_deduction", "slabs", "rebate_87a", "surcharge"],
+   "properties": {"standard_deduction": {"type": "integer"}, "slabs": {"$ref": "#/$defs/slabs"},
+    "rebate_87a": {"$ref": "#/$defs/rebate"}, "surcharge": {"$ref": "#/$defs/surcharge"}}, "additionalProperties": false},
+  "old_regime": {"type": "object",
+   "required": ["standard_deduction", "slabs", "rebate_87a", "surcharge", "hra", "sec80c_limit", "sec80ccd_1b_limit", "sec80d", "sec24b"],
+   "properties": {
+    "standard_deduction": {"type": "integer"},
+    "slabs": {"type": "object", "required": ["below_60", "senior_60_79", "super_senior_80_plus"],
+     "properties": {"below_60": {"$ref": "#/$defs/slabs"}, "senior_60_79": {"$ref": "#/$defs/slabs"}, "super_senior_80_plus": {"$ref": "#/$defs/slabs"}},
+     "additionalProperties": false},
+    "rebate_87a": {"$ref": "#/$defs/rebate"}, "surcharge": {"$ref": "#/$defs/surcharge"},
+    "hra": {"type": "object", "required": ["metro_pct", "non_metro_pct", "rent_excess_over_salary_pct", "metro_cities"],
+     "properties": {"metro_pct": {"type": "number"}, "non_metro_pct": {"type": "number"},
+      "rent_excess_over_salary_pct": {"type": "number"}, "metro_cities": {"type": "array", "items": {"type": "string"}}}},
+    "sec80c_limit": {"type": "integer"}, "sec80ccd_1b_limit": {"type": "integer"},
+    "sec80d": {"type": "object", "required": ["self_family", "self_family_senior", "parents", "parents_senior", "preventive_checkup_cap"],
+     "properties": {"self_family": {"type": "integer"}, "self_family_senior": {"type": "integer"}, "parents": {"type": "integer"},
+      "parents_senior": {"type": "integer"}, "preventive_checkup_cap": {"type": "integer"}}},
+    "sec24b": {"type": "object", "required": ["self_occupied_cap", "other_cap"],
+     "properties": {"self_occupied_cap": {"type": "integer"}, "other_cap": {"type": "integer"}}}
+   }, "additionalProperties": false}
+ }
+}

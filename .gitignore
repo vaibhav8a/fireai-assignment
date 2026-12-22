@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .venv/
-project_b/data/raw/
+project_b/data/raw/*
+!project_b/data/raw/sample_2023_keysuffix7pct.parquet
 *.egg-info/
 .DS_Store

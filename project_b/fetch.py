@@ -4,10 +4,12 @@ Two pulls:
   1. Full-year profile computed server-side with SoQL aggregates over all ~3.2M
      rows (counts, null counts per column, per-month/agency/borough/status,
      closed-before-created, coordinates outside New York City).
-  2. A day-stratified sample: ROWS_PER_DAY rows from every day of 2023
-     (default 600 -> about 219,000 rows), saved as parquet. Detectors are
-     developed and measured on this sample; the full-year aggregates show it
-     is representative.
+  2. A 7% systematic sample: every request whose unique_key ends in one of
+     seven two-digit suffixes (07 21 35 48 62 79 93), fetched day by day
+     (about 225,000 rows). Key suffixes are unrelated to time of day, agency or
+     complaint, unlike "first N rows per day", which an earlier attempt showed
+     puts 61% of the sample between midnight and 2 a.m. Detectors are developed
+     and measured on this sample; the full-year aggregates show it is representative.
 
     python -m project_b.fetch            # skips work already on disk
 """
@@ -30,8 +32,8 @@ RAW = ROOT / "project_b" / "data" / "raw"
 DATA = ROOT / "project_b" / "data"
 BASE = "https://data.cityofnewyork.us/resource/erm2-nwe9"
 YEAR = "created_date between '2023-01-01T00:00:00' and '2023-12-31T23:59:59'"
-ROWS_PER_DAY = int(os.environ.get("B_ROWS_PER_DAY", "600"))
-SAMPLE = RAW / f"sample_2023_{ROWS_PER_DAY}perday.parquet"
+SUFFIXES = ["07", "21", "35", "48", "62", "79", "93"]
+SAMPLE = RAW / "sample_2023_keysuffix7pct.parquet"
 
 
 def get(fmt: str, params: dict, tries: int = 6):
@@ -82,8 +84,9 @@ def profile_full_year() -> dict:
 
 def fetch_day(day: dt.date) -> pd.DataFrame:
     nxt = day + dt.timedelta(days=1)
-    r = get("csv", {"$where": f"created_date >= '{day}T00:00:00' and created_date < '{nxt}T00:00:00'",
-                    "$order": "unique_key", "$limit": ROWS_PER_DAY})
+    keys = " or ".join(f"unique_key like '%{s}'" for s in SUFFIXES)
+    r = get("csv", {"$where": f"created_date >= '{day}T00:00:00' and created_date < '{nxt}T00:00:00' and ({keys})",
+                    "$order": "unique_key", "$limit": 20000})
     return pd.read_csv(io.StringIO(r.text), dtype=str, keep_default_na=False, na_values=[""])
 
 

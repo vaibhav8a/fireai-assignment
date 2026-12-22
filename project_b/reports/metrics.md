@@ -21,13 +21,13 @@ Detection rate by problem type:
 | resolution_contradicts_status | 77/150 (51%) | 75/150 (50%) | 75/150 (50%) |
 | pii_in_text | 100/150 (67%) | 150/150 (100%) | 150/150 (100%) |
 
-| Family | False-alarm rate (untouched rows) | False batch alarms on clean batch | Throughput (rows/s) | Cost per million rows | Explanation clarity (0-3) |
-|---|---|---|---|---|---|
-| rules | 0.55% | 3 | 105426 | $0.0001 | 2.62 |
-| stats | 0.40% | 3 | 6960 | $0.0016 | 2.22 |
-| hybrid (no LLM) | 0.59% | 3 | 6924 | $0.0016 | 2.7 |
-| llm | not run: no cached response for b_rows/b98b6e0ab83d54e41970086b and no GEMINI_API_KEY |||||
-| hybrid | LLM stage not run: no Gemini key or cache |||||
+| Family | False-alarm rate (untouched rows) | Real source defects found in untouched rows | Batch alarms on the clean batch (real 2023 shifts) | Throughput (rows/s) | Cost per million rows | Explanation clarity (0-3) |
+|---|---|---|---|---|---|---|
+| rules | 0.47% | 13 | 3 | 105327 | $0.0001 | 2.62 |
+| stats | 0.39% | 2 | 3 | 7024 | $0.0016 | 2.22 |
+| hybrid (no LLM) | 0.51% | 13 | 3 | 6943 | $0.0016 | 2.7 |
+| llm | not run: no cached response for b_rows/b98b6e0ab83d54e41970086b and no GEMINI_API_KEY ||||||
+| hybrid | LLM stage not run: no Gemini key or cache ||||||
 
 ## heldout batch (seed 2024)
 
@@ -48,9 +48,9 @@ Detection rate by problem type:
 | resolution_contradicts_status | 1/150 (1%) | 76/150 (51%) | 76/150 (51%) |
 | pii_in_text | 59/150 (39%) | 105/150 (70%) | 105/150 (70%) |
 
-| Family | False-alarm rate (untouched rows) | False batch alarms on clean batch | Throughput (rows/s) | Cost per million rows | Explanation clarity (0-3) |
-|---|---|---|---|---|---|
-| rules | 0.57% | 3 | 103192 | $0.0001 | 2.7 |
-| stats | 0.40% | 3 | 7130 | $0.0016 | 2.25 |
-| hybrid (no LLM) | 0.61% | 3 | 6529 | $0.0017 | 2.56 |
-| hybrid | LLM stage not run: no Gemini key or cache |||||
+| Family | False-alarm rate (untouched rows) | Real source defects found in untouched rows | Batch alarms on the clean batch (real 2023 shifts) | Throughput (rows/s) | Cost per million rows | Explanation clarity (0-3) |
+|---|---|---|---|---|---|---|
+| rules | 0.49% | 14 | 3 | 103679 | $0.0001 | 2.7 |
+| stats | 0.36% | 6 | 3 | 7089 | $0.0016 | 2.25 |
+| hybrid (no LLM) | 0.53% | 14 | 3 | 6739 | $0.0016 | 2.56 |
+| hybrid | LLM stage not run: no Gemini key or cache ||||||

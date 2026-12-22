@@ -53,12 +53,12 @@
       }
      },
      "untouched_rows": 17291,
-     "false_alarm_rows": 95,
-     "false_alarm_rate": 0.0055,
+     "false_alarm_rows": 82,
+     "real_source_defects_found": 13,
+     "false_alarm_rate": 0.0047,
      "false_alarms_by_problem": {
       "near_duplicate": 59,
       "complaint_descriptor_mismatch": 17,
-      "closed_before_created": 13,
       "resolution_contradicts_status": 3,
       "pii_in_text": 3
      },
@@ -173,7 +173,7 @@
      ]
     },
     "clean_batch_flag_rate": 0.0058,
-    "throughput_rows_per_s": 105426,
+    "throughput_rows_per_s": 105327,
     "cost_per_million_rows_usd": 0.0001,
     "batch_flags": {
      "clean": [
@@ -340,12 +340,12 @@
       }
      },
      "untouched_rows": 17291,
-     "false_alarm_rows": 69,
-     "false_alarm_rate": 0.004,
+     "false_alarm_rows": 67,
+     "real_source_defects_found": 2,
+     "false_alarm_rate": 0.0039,
      "false_alarms_by_problem": {
       "near_duplicate": 46,
       "complaint_descriptor_mismatch": 19,
-      "closed_before_created": 2,
       "resolution_contradicts_status": 1,
       "pii_in_text": 1
      },
@@ -460,7 +460,7 @@
      ]
     },
     "clean_batch_flag_rate": 0.0043,
-    "throughput_rows_per_s": 6960,
+    "throughput_rows_per_s": 7024,
     "cost_per_million_rows_usd": 0.0016,
     "batch_flags": {
      "clean": [
@@ -632,14 +632,13 @@
       }
      },
      "untouched_rows": 17291,
-     "false_alarm_rows": 102,
-     "false_alarm_rate": 0.0059,
+     "false_alarm_rows": 89,
+     "real_source_defects_found": 13,
+     "false_alarm_rate": 0.0051,
      "false_alarms_by_problem": {
       "near_duplicate": 69,
       "complaint_descriptor_mismatch": 17,
-      "closed_before_created": 13,
-      "pii_in_text": 3,
-      "resolution_contradicts_status": 1
+      "pii_in_text": 3
      },
      "clarity_tp_mean": 2.7,
      "examples": {
@@ -751,7 +750,7 @@
       }
      ]
     },
-    "throughput_rows_per_s": 6924,
+    "throughput_rows_per_s": 6943,
     "cost_per_million_rows_usd": 0.0016,
     "llm_calls": 0,
     "llm_cost_usd": 0,
@@ -929,12 +928,12 @@
       }
      },
      "untouched_rows": 17291,
-     "false_alarm_rows": 99,
-     "false_alarm_rate": 0.0057,
+     "false_alarm_rows": 85,
+     "real_source_defects_found": 14,
+     "false_alarm_rate": 0.0049,
      "false_alarms_by_problem": {
       "near_duplicate": 58,
       "complaint_descriptor_mismatch": 16,
-      "closed_before_created": 14,
       "pii_in_text": 6,
       "resolution_contradicts_status": 5
      },
@@ -1049,7 +1048,7 @@
      ]
     },
     "clean_batch_flag_rate": 0.0056,
-    "throughput_rows_per_s": 103192,
+    "throughput_rows_per_s": 103679,
     "cost_per_million_rows_usd": 0.0001,
     "batch_flags": {
      "clean": [
@@ -1216,12 +1215,12 @@
       }
      },
      "untouched_rows": 17291,
-     "false_alarm_rows": 69,
-     "false_alarm_rate": 0.004,
+     "false_alarm_rows": 63,
+     "real_source_defects_found": 6,
+     "false_alarm_rate": 0.0036,
      "false_alarms_by_problem": {
       "near_duplicate": 42,
       "complaint_descriptor_mismatch": 19,
-      "closed_before_created": 6,
       "resolution_contradicts_status": 1,
       "pii_in_text": 1
      },
@@ -1336,7 +1335,7 @@
      ]
     },
     "clean_batch_flag_rate": 0.004,
-    "throughput_rows_per_s": 7130,
+    "throughput_rows_per_s": 7089,
     "cost_per_million_rows_usd": 0.0016,
     "batch_flags": {
      "clean": [
@@ -1504,12 +1503,12 @@
       }
      },
      "untouched_rows": 17291,
-     "false_alarm_rows": 106,
-     "false_alarm_rate": 0.0061,
+     "false_alarm_rows": 92,
+     "real_source_defects_found": 14,
+     "false_alarm_rate": 0.0053,
      "false_alarms_by_problem": {
       "near_duplicate": 69,
       "complaint_descriptor_mismatch": 16,
-      "closed_before_created": 14,
       "pii_in_text": 6,
       "resolution_contradicts_status": 1
      },
@@ -1623,8 +1622,8 @@
       }
      ]
     },
-    "throughput_rows_per_s": 6529,
-    "cost_per_million_rows_usd": 0.0017,
+    "throughput_rows_per_s": 6739,
+    "cost_per_million_rows_usd": 0.0016,
     "llm_calls": 0,
     "llm_cost_usd": 0,
     "batch_flags": {

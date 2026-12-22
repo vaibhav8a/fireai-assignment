@@ -88,7 +88,7 @@ class Hybrid:
         n_rows = sum(len(b) for b in batches.values())
         llm_cost = sum(c.cost_usd for c in self.llm_calls)
         return {"family": "hybrid" if self.use_llm else "hybrid (no LLM)", "llm_stage": self.llm_status,
-                "rows": score_rows(flags, labels, pairs, batches["rows"]._row.tolist()),
+                "rows": score_rows(flags, labels, pairs, batches["rows"]._row.tolist(), batches["rows"]),
                 "batch": score_batch(found, inject_truth()),
                 "throughput_rows_per_s": round(n_rows / cpu),
                 "cost_per_million_rows_usd": round((cpu / n_rows * 1e6 / 3600 * VCPU_HOUR_USD) + llm_cost / len(batches["rows"]) * 1e6, 4),

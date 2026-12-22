@@ -52,7 +52,16 @@ def with_batch_rows(flags: pd.DataFrame, batch_flags: list[dict], df: pd.DataFra
     return flags.drop_duplicates(subset=["_row", "problem"])
 
 
-def score_rows(flags: pd.DataFrame, labels: pd.DataFrame, pairs: dict, rows: list[str]) -> dict:
+def _verified_real(row: pd.Series, problem: str) -> bool:
+    """Objective check for flags on untouched rows: is the defect really in the source data?"""
+    if problem == "closed_before_created":
+        c = pd.to_datetime(row.get("created_date"), format="ISO8601", errors="coerce")
+        d = pd.to_datetime(row.get("closed_date"), format="ISO8601", errors="coerce")
+        return bool(pd.notna(c) and pd.notna(d) and d < c)
+    return False
+
+
+def score_rows(flags: pd.DataFrame, labels: pd.DataFrame, pairs: dict, rows: list[str], df: pd.DataFrame | None = None) -> dict:
     rows = set(rows)
     lab = labels[labels._row.isin(rows)]
     flags = flags[flags._row.isin(rows)]
@@ -67,10 +76,15 @@ def score_rows(flags: pd.DataFrame, labels: pd.DataFrame, pairs: dict, rows: lis
             continue
         hit = sum(1 for r in inj if p in flagged.get(r, set()) or (p in ("exact_duplicate", "near_duplicate") and p in flagged.get(pairs.get(r), set())))
         per_type[p] = {"injected": len(inj), "detected": hit, "rate": round(hit / len(inj), 3)}
-    fa = [r for r in untouched if r in flagged]
+    real = set()
+    if df is not None:
+        by_row = df.set_index("_row")
+        real = {r for r in untouched if r in flagged and any(_verified_real(by_row.loc[r], p) for p in flagged[r])}
+    fa = [r for r in untouched if r in flagged and r not in real]
     tp = flags[[label_of.get(r) == p or (p in ("exact_duplicate", "near_duplicate") and (label_of.get(r) == p or r in originals))
                 for r, p in zip(flags._row, flags.problem)]]
     return {"per_type": per_type, "untouched_rows": len(untouched), "false_alarm_rows": len(fa),
+            "real_source_defects_found": len(real),
             "false_alarm_rate": round(len(fa) / max(1, len(untouched)), 4),
             "false_alarms_by_problem": flags[flags._row.isin(fa)].problem.value_counts().to_dict(),
             "clarity_tp_mean": round(tp.explanation.map(clarity).mean(), 2) if len(tp) else None,
@@ -115,7 +129,7 @@ def run_family(fam, batches, labels, pairs, ref) -> dict:
     flags = fam.check_rows(df)
     cpu = time.process_time() - t0
     clean_flags = fam.check_rows(batches["clean"])
-    s = score_rows(flags, labels, pairs, df._row.tolist())
+    s = score_rows(flags, labels, pairs, df._row.tolist(), df)
     n_rows = sum(len(b) for b in batches.values())
     return {"family": fam.family, "rows": s, "batch": score_batch(found, inject_truth()),
             "clean_batch_flag_rate": round(clean_flags._row.nunique() / len(batches["clean"]), 4),
@@ -142,7 +156,7 @@ def run_llm(batches, labels, pairs, ref, seed) -> dict:
     except llm.LLMUnavailable as e:
         return {"family": "llm", "status": f"not run: {e}"}
     row_calls = calls[: -5]
-    s = score_rows(flags, labels, pairs, sub._row.tolist())
+    s = score_rows(flags, labels, pairs, sub._row.tolist(), sub)
     rows_cost = sum(c.cost_usd for c in row_calls)
     rows_lat = sum(c.latency_s for c in row_calls)
     return {"family": "llm", "model": llm.DEFAULT_MODEL, "rows_reviewed": len(sub), "calls": len(calls), "rows": s,
@@ -193,14 +207,14 @@ def to_md(out) -> str:
                     keys = [k for k, v in f["batch"]["detected"].items() if f":{p}:" in k]
                     cells.append(f"{sum(f['batch']['detected'][k] for k in keys)}/{len(keys)} batch" if keys else "n/a")
             L.append(f"| {p} | " + " | ".join(cells) + " |")
-        L += ["", "| Family | False-alarm rate (untouched rows) | False batch alarms on clean batch | Throughput (rows/s) | Cost per million rows | Explanation clarity (0-3) |",
-              "|---|---|---|---|---|---|"]
+        L += ["", "| Family | False-alarm rate (untouched rows) | Real source defects found in untouched rows | Batch alarms on the clean batch (real 2023 shifts) | Throughput (rows/s) | Cost per million rows | Explanation clarity (0-3) |",
+              "|---|---|---|---|---|---|---|"]
         for f in fams:
-            L.append(f"| {f['family']} | {f['rows']['false_alarm_rate']:.2%} | {f['batch']['false_batch_alarms_on_clean']} | "
+            L.append(f"| {f['family']} | {f['rows']['false_alarm_rate']:.2%} | {f['rows'].get('real_source_defects_found', 0)} | {f['batch']['false_batch_alarms_on_clean']} | "
                      f"{f.get('throughput_rows_per_s')} | ${f.get('cost_per_million_rows_usd')} | {f['rows']['clarity_tp_mean']} |")
         for f in res["families"]:
             if "status" in f and "rows" not in f:
-                L.append(f"| {f['family']} | {f['status']} |||||")
+                L.append(f"| {f['family']} | {f['status']} ||||||")
         L.append("")
     return "\n".join(L)
 

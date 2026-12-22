@@ -1,0 +1,255 @@
+{
+ "summary": {
+  "rows": 22,
+  "distinct_people": 18,
+  "compared": 22,
+  "matches": 22,
+  "mismatches": [],
+  "over_cap_rejected": [],
+  "max_abs_diff_after_288B": 4
+ },
+ "rows": [
+  {
+   "id": "new-slab-001",
+   "regime": "new",
+   "official_taxable": 399990,
+   "engine_taxable": 399990,
+   "engine_tax_before_288B": 0.0,
+   "engine_tax_payable": 0,
+   "official_total": 0,
+   "status": "match",
+   "diff_after_288B_rounding": 0
+  },
+  {
+   "id": "new-slab-006",
+   "regime": "new",
+   "official_taxable": 800000,
+   "engine_taxable": 800000,
+   "engine_tax_before_288B": 0.0,
+   "engine_tax_payable": 0,
+   "official_total": 0,
+   "status": "match",
+   "diff_after_288B_rounding": 0
+  },
+  {
+   "id": "new-slab-007",
+   "regime": "new",
+   "official_taxable": 800010,
+   "engine_taxable": 800010,
+   "engine_tax_before_288B": 0.0,
+   "engine_tax_payable": 0,
+   "official_total": 0,
+   "status": "match",
+   "diff_after_288B_rounding": 0
+  },
+  {
+   "id": "new-slab-010",
+   "regime": "new",
+   "official_taxable": 1200000,
+   "engine_taxable": 1200000,
+   "engine_tax_before_288B": 0.0,
+   "engine_tax_payable": 0,
+   "official_total": 0,
+   "status": "match",
+   "diff_after_288B_rounding": 0
+  },
+  {
+   "id": "new-slab-014",
+   "regime": "new",
+   "official_taxable": 1600000,
+   "engine_taxable": 1600000,
+   "engine_tax_before_288B": 124800.0,
+   "engine_tax_payable": 124800,
+   "official_total": 124800,
+   "status": "match",
+   "diff_after_288B_rounding": 0
+  },
+  {
+   "id": "new-slab-014",
+   "regime": "old",
+   "official_taxable": 1625000,
+   "engine_taxable": 1625000,
+   "engine_tax_before_288B": 312000.0,
+   "engine_tax_payable": 312000,
+   "official_total": 312000,
+   "status": "match",
+   "diff_after_288B_rounding": 0
+  },
+  {
+   "id": "new-slab-018",
+   "regime": "new",
+   "official_taxable": 2000000,
+   "engine_taxable": 2000000,
+   "engine_tax_before_288B": 208000.0,
+   "engine_tax_payable": 208000,
+   "official_total": 208000,
+   "status": "match",
+   "diff_after_288B_rounding": 0
+  },
+  {
+   "id": "new-slab-022",
+   "regime": "new",
+   "official_taxable": 2400000,
+   "engine_taxable": 2400000,
+   "engine_tax_before_288B": 312000.0,
+   "engine_tax_payable": 312000,
+   "official_total": 312000,
+   "status": "match",
+   "diff_after_288B_rounding": 0
+  },
+  {
+   "id": "new-slab-024",
+   "regime": "new",
+   "official_taxable": 2401000,
+   "engine_taxable": 2401000,
+   "engine_tax_before_288B": 312312.0,
+   "engine_tax_payable": 312310,
+   "official_total": 312312,
+   "status": "match",
+   "diff_after_288B_rounding": -2
+  },
+  {
+   "id": "rebate-new-002",
+   "regime": "new",
+   "official_taxable": 1200010,
+   "engine_taxable": 1200010,
+   "engine_tax_before_288B": 10.4,
+   "engine_tax_payable": 10,
+   "official_total": 10,
+   "status": "match",
+   "diff_after_288B_rounding": 0
+  },
+  {
+   "id": "rebate-new-004",
+   "regime": "new",
+   "official_taxable": 1230000,
+   "engine_taxable": 1230000,
+   "engine_tax_before_288B": 31200.0,
+   "engine_tax_payable": 31200,
+   "official_total": 31200,
+   "status": "match",
+   "diff_after_288B_rounding": 0
+  },
+  {
+   "id": "rebate-new-006",
+   "regime": "new",
+   "official_taxable": 1270580,
+   "engine_taxable": 1270580,
+   "engine_tax_before_288B": 73403.2,
+   "engine_tax_payable": 73400,
+   "official_total": 73403,
+   "status": "match",
+   "diff_after_288B_rounding": -3
+  },
+  {
+   "id": "rebate-new-007",
+   "regime": "new",
+   "official_taxable": 1270590,
+   "engine_taxable": 1270590,
+   "engine_tax_before_288B": 73412.04,
+   "engine_tax_payable": 73410,
+   "official_total": 73411,
+   "status": "match",
+   "diff_after_288B_rounding": -1
+  },
+  {
+   "id": "rebate-new-008",
+   "regime": "new",
+   "official_taxable": 1275000,
+   "engine_taxable": 1275000,
+   "engine_tax_before_288B": 74100.0,
+   "engine_tax_payable": 74100,
+   "official_total": 74100,
+   "status": "match",
+   "diff_after_288B_rounding": 0
+  },
+  {
+   "id": "rebate-new-010",
+   "regime": "new",
+   "official_taxable": 1300000,
+   "engine_taxable": 1300000,
+   "engine_tax_before_288B": 78000.0,
+   "engine_tax_payable": 78000,
+   "official_total": 78000,
+   "status": "match",
+   "diff_after_288B_rounding": 0
+  },
+  {
+   "id": "surcharge-002",
+   "regime": "new",
+   "official_taxable": 5000010,
+   "engine_taxable": 5000010,
+   "engine_tax_before_288B": 1123210.4,
+   "engine_tax_payable": 1123210,
+   "official_total": 1123210,
+   "status": "match",
+   "diff_after_288B_rounding": 0
+  },
+  {
+   "id": "surcharge-012",
+   "regime": "new",
+   "official_taxable": 20000010,
+   "engine_taxable": 20000010,
+   "engine_tax_before_288B": 6673690.4,
+   "engine_tax_payable": 6673690,
+   "official_total": 6673690,
+   "status": "match",
+   "diff_after_288B_rounding": 0
+  },
+  {
+   "id": "surcharge-012",
+   "regime": "old",
+   "official_taxable": 20025010,
+   "engine_taxable": 20025010,
+   "engine_tax_before_288B": 6977760.4,
+   "engine_tax_payable": 6977760,
+   "official_total": 6977760,
+   "status": "match",
+   "diff_after_288B_rounding": 0
+  },
+  {
+   "id": "old-slab-020",
+   "regime": "new",
+   "official_taxable": 475000,
+   "engine_taxable": 475000,
+   "engine_tax_before_288B": 0.0,
+   "engine_tax_payable": 0,
+   "official_total": 0,
+   "status": "match",
+   "diff_after_288B_rounding": 0
+  },
+  {
+   "id": "old-slab-020",
+   "regime": "old",
+   "official_taxable": 500000,
+   "engine_taxable": 500000,
+   "engine_tax_before_288B": 0.0,
+   "engine_tax_payable": 0,
+   "official_total": 0,
+   "status": "match",
+   "diff_after_288B_rounding": 0
+  },
+  {
+   "id": "rounding-005",
+   "regime": "new",
+   "official_taxable": 1062777,
+   "engine_taxable": 1062780,
+   "engine_tax_before_288B": 0.0,
+   "engine_tax_payable": 0,
+   "official_total": 0,
+   "status": "match",
+   "diff_after_288B_rounding": 0
+  },
+  {
+   "id": "rounding-005",
+   "regime": "old",
+   "official_taxable": 1087777,
+   "engine_taxable": 1087780,
+   "engine_tax_before_288B": 144387.36,
+   "engine_tax_payable": 144390,
+   "official_total": 144386,
+   "status": "match",
+   "diff_after_288B_rounding": 4
+  }
+ ]
+}

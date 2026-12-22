@@ -34,7 +34,7 @@ VARIANTS = {
 EXTRA = {"rebate-new-x1": 795000, "rebate-new-x2": 797220, "rebate-new-x3": 797230}
 
 
-def engine_input(cid: str, cases: dict) -> TaxInput:
+def engine_input(cid: str, cases: dict) -> TaxInput:  # noqa: D103
     if cid in EXTRA:
         return TaxInput(gross_salary=EXTRA[cid])
     base, over = VARIANTS.get(cid, (cid, {}))
@@ -49,15 +49,16 @@ def pre_rounding(rr) -> Decimal:
     return sum((l.amount for l in rr.lines if l.kind == "tax" and l.clause != "RND-TAX"), Decimal(0))
 
 
-def run() -> dict:
-    cases = {c["id"]: c for c in json.loads((DATA / "cases.json").read_text())}
-    rows = [r for r in csv.reader(l for l in (DATA / "official_raw.csv").open() if not l.startswith("#"))]
+def run(fy: str = "2024-25") -> dict:
+    tag = "" if fy == "2024-25" else f"_fy{fy.replace('-', '_')}"
+    cases = {c["id"]: c for c in json.loads((DATA / f"cases{tag}.json").read_text())}
+    rows = [r for r in csv.reader(l for l in (DATA / f"official_raw{tag}.csv").open() if not l.startswith("#"))]
     header, rows = rows[0], rows[1:]
     out = []
     for r in rows:
         rec = dict(zip(header, r))
         cid, regime = rec["id"], rec["regime"]
-        res = compute(engine_input(cid, cases))
+        res = compute(engine_input(cid, cases), fy)
         rr = res.new if regime == "new" else res.old
         eng_pre = pre_rounding(rr)
         item = {"id": cid, "regime": regime, "official_taxable": int(rec["taxable_income"]),
@@ -92,12 +93,12 @@ def run() -> dict:
         "over_cap_rejected": [f"{i['id']}/{i['regime']}" for i in out if "rejects" in i["status"]],
         "max_abs_diff_after_288B": max(abs(i.get("diff_after_288B_rounding", 0)) for i in compared),
     }
-    (DATA / "official_checks.json").write_text(json.dumps({"summary": summary, "rows": out}, indent=1))
+    (DATA / f"official_checks{tag}.json").write_text(json.dumps({"summary": summary, "rows": out}, indent=1))
     return summary
 
 
 if __name__ == "__main__":
-    s = run()
+    s = run(sys.argv[1] if len(sys.argv) > 1 else "2024-25")
     print(json.dumps({k: v for k, v in s.items() if k != "mismatches"}, indent=1))
     for m in s["mismatches"]:
         print("MISMATCH", m)

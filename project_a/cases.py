@@ -39,10 +39,14 @@ def build(fy: str = "2024-25") -> list[dict]:
                       "group": group, "note": note, "input": inp})
 
     SDN = 75000
-    for edge in [300000, 700000, 1000000, 1200000, 1500000]:
+    new_edges = [300000, 700000, 1000000, 1200000, 1500000] if fy == "2024-25" else \
+        [400000, 800000, 1200000, 1600000, 2000000, 2400000]
+    for edge in new_edges:
         for d in (-10, 0, 10, 1000):
             add("new-slab", f"new-regime taxable income {edge + d} (edge {edge})", gross_salary=edge + d + SDN)
-    for ti in [700000, 700010, 705000, 710000, 720000, 727000, 727770, 727780, 728000, 735000, 750000]:
+    rebate_band = [700000, 700010, 705000, 710000, 720000, 727000, 727770, 727780, 728000, 735000, 750000] if fy == "2024-25" else \
+        [1200000, 1200010, 1210000, 1230000, 1250000, 1270580, 1270590, 1275000, 1280000, 1300000, 1350000]
+    for ti in rebate_band:
         add("rebate-new", f"new-regime taxable {ti}: 87A rebate / marginal relief band", gross_salary=ti + SDN)
     SDO = 50000
     for age in (30, 65, 85):

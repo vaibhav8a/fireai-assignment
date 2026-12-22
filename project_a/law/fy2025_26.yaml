@@ -1,0 +1,96 @@
+# Law-as-config for FY 2025-26 (AY 2026-27), salaried individuals, resident.
+# Every number here carries a clause id; the engine copies that id onto every
+# line of its computation, so each rupee in an answer traces back to a clause.
+# Sources (official only):
+#   ITA    - Income-tax Act, 1961 (as amended)
+#   FA2025 - Finance Act, 2025 (new-regime slabs and 87A changed; old regime unchanged)
+#   FA2024 - Finance (No. 2) Act, 2024
+#   ITD    - Income Tax Department, "Salaried Individuals" help page and Tax Slabs
+#            (incometax.gov.in), copy in law_text/sources/
+fy: "2025-26"
+ay: "2026-27"
+
+clauses:
+  SD-NEW:   "ITA s.16(ia) read with s.115BAC(2); standard deduction Rs 75,000 or salary if lower, new regime (FA2024)"
+  SD-OLD:   "ITA s.16(ia); standard deduction Rs 50,000 or salary if lower, old regime"
+  HRA:      "ITA s.10(13A) read with Rule 2A; least of HRA received, rent minus 10% of salary, 50%/40% of salary"
+  HRA-NEW:  "ITA s.115BAC(2)(ii); s.10(13A) HRA exemption not available in the new regime"
+  HP-24B:   "ITA s.24(b), s.71(3A); interest on loan for self-occupied house: Rs 2,00,000 (purchase/construction, loan on or after 1-4-1999), else Rs 30,000"
+  HP-NEW:   "ITA s.115BAC(2)(i); s.24(b) interest on a self-occupied house not allowed in the new regime"
+  80C:      "ITA s.80C, s.80CCE; aggregate limit Rs 1,50,000 (80C + 80CCC + 80CCD(1))"
+  80CCD1B:  "ITA s.80CCD(1B); additional NPS contribution, limit Rs 50,000"
+  80D:      "ITA s.80D; self/spouse/children Rs 25,000 (Rs 50,000 if senior), parents Rs 25,000 (Rs 50,000 if senior), preventive check-up Rs 5,000 within the limits"
+  VIA-NEW:  "ITA s.115BAC(2)(ii); Chapter VI-A deductions (80C, 80CCD(1B), 80D) not available in the new regime"
+  VIA-CAP:  "ITA s.80A(2); Chapter VI-A deductions cannot exceed gross total income"
+  RND-INC:  "ITA s.288A; total income rounded to the nearest multiple of Rs 10"
+  RND-TAX:  "ITA s.288B; tax payable rounded to the nearest multiple of Rs 10"
+  SLAB-NEW: "ITA s.115BAC(1A) as amended by FA2025; new-regime rates for FY 2025-26"
+  SLAB-OLD: "FA2025 First Schedule Part III, Paragraph A; old-regime rates by age"
+  87A-NEW:  "ITA s.87A provisos as amended by FA2025; new regime: total income up to Rs 12,00,000, rebate up to Rs 60,000, with marginal relief above Rs 12,00,000"
+  87A-OLD:  "ITA s.87A; old regime: total income up to Rs 5,00,000, rebate up to Rs 12,500"
+  SUR:      "FA2025 First Schedule Part III; surcharge on income-tax: 10% above Rs 50 lakh, 15% above Rs 1 crore, 25% above Rs 2 crore, 37% above Rs 5 crore (old regime only; capped at 25% in the new regime under s.115BAC)"
+  SUR-MR:   "FA2025 First Schedule Part III, proviso (marginal relief); tax plus surcharge may not exceed tax at the threshold by more than the income above the threshold"
+  CESS:     "FA2025 s.2; Health and Education Cess at 4% of income-tax plus surcharge"
+  REGIME:   "ITA s.115BAC(1A), (6); new regime is the default; a salaried individual may opt for the old regime in the return"
+
+rounding:
+  total_income: 10
+  tax: 10
+
+cess_rate: 0.04
+
+new_regime:
+  standard_deduction: 75000
+  slabs:
+    - {upto: 400000, rate: 0.00}
+    - {upto: 800000, rate: 0.05}
+    - {upto: 1200000, rate: 0.10}
+    - {upto: 1600000, rate: 0.15}
+    - {upto: 2000000, rate: 0.20}
+    - {upto: 2400000, rate: 0.25}
+    - {upto: null, rate: 0.30}
+  rebate_87a: {income_limit: 1200000, max_rebate: 60000, marginal_relief: true}
+  surcharge:
+    - {above: 5000000, rate: 0.10}
+    - {above: 10000000, rate: 0.15}
+    - {above: 20000000, rate: 0.25}
+
+old_regime:
+  standard_deduction: 50000
+  slabs:
+    below_60:
+      - {upto: 250000, rate: 0.00}
+      - {upto: 500000, rate: 0.05}
+      - {upto: 1000000, rate: 0.20}
+      - {upto: null, rate: 0.30}
+    senior_60_79:
+      - {upto: 300000, rate: 0.00}
+      - {upto: 500000, rate: 0.05}
+      - {upto: 1000000, rate: 0.20}
+      - {upto: null, rate: 0.30}
+    super_senior_80_plus:
+      - {upto: 500000, rate: 0.00}
+      - {upto: 1000000, rate: 0.20}
+      - {upto: null, rate: 0.30}
+  rebate_87a: {income_limit: 500000, max_rebate: 12500, marginal_relief: false}
+  surcharge:
+    - {above: 5000000, rate: 0.10}
+    - {above: 10000000, rate: 0.15}
+    - {above: 20000000, rate: 0.25}
+    - {above: 50000000, rate: 0.37}
+  hra:
+    metro_pct: 0.50
+    non_metro_pct: 0.40
+    rent_excess_over_salary_pct: 0.10
+    metro_cities: [delhi, new delhi, mumbai, kolkata, chennai]
+  sec80c_limit: 150000
+  sec80ccd_1b_limit: 50000
+  sec80d:
+    self_family: 25000
+    self_family_senior: 50000
+    parents: 25000
+    parents_senior: 50000
+    preventive_checkup_cap: 5000
+  sec24b:
+    self_occupied_cap: 200000
+    other_cap: 30000

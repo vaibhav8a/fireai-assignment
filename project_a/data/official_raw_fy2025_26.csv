@@ -1,0 +1,25 @@
+# Official e-Filing Income & Tax Calculator, Advance Calculator, Income Tax Act 1961, AY 2026-27 (FY 2025-26),
+# Individual, Resident, run 2026-12-22 in Chrome. Input: Net Salary Income only. Same columns as official_raw.csv.
+id,regime,gross_total_income,taxable_income,tax_before_rebate,rebate_87a,surcharge,cess,total_tax
+new-slab-001,new,,399990,0,0,0,0,0
+new-slab-006,new,,800000,20000,20000,0,0,0
+new-slab-007,new,,800010,20001,20001,0,0,0
+new-slab-010,new,,1200000,60000,60000,0,0,0
+new-slab-014,new,,1600000,120000,0,0,4800,124800
+new-slab-014,old,,1625000,300000,0,0,12000,312000
+new-slab-018,new,,2000000,200000,0,0,8000,208000
+new-slab-022,new,,2400000,300000,0,0,12000,312000
+new-slab-024,new,,2401000,300300,0,0,12012,312312
+rebate-new-002,new,,1200010,60001,59991,0,0,10
+rebate-new-004,new,,1230000,64500,34500,0,1200,31200
+rebate-new-006,new,,1270580,70587,7,0,2823,73403
+rebate-new-007,new,,1270590,70588,0,0,2823,73411
+rebate-new-008,new,,1275000,71250,0,0,2850,74100
+rebate-new-010,new,,1300000,75000,0,0,3000,78000
+surcharge-002,new,,5000010,1080003,0,7,43200,1123210
+surcharge-012,new,,20000010,5580003,0,837007,256680,6673690
+surcharge-012,old,,20025010,5820003,0,889382,268375,6977760
+old-slab-020,new,,475000,3750,3750,0,0,0
+old-slab-020,old,,500000,10000,10000,0,0,0
+rounding-005,new,,1062777,46277,46277,0,0,0
+rounding-005,old,,1087777,138833,0,0,5553,144386

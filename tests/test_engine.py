@@ -50,3 +50,16 @@ def test_marginal_relief_edges():
     # 87A relief ends where slab tax equals income above 7L: 20,000 + 10% x = x  ->  x = 22,222
     assert compute(TaxInput(gross_salary=797_220)).new.tax_payable == 23_110  # official: 23,108 before s.288B
     assert compute(TaxInput(gross_salary=795_000)).new.tax_payable == 20_800  # official: 20,800
+
+
+def test_official_calculator_agreement_fy2025_26():
+    s = official.run("2025-26")
+    assert s["compared"] >= 20 and s["mismatches"] == []
+
+
+def test_fy2025_26_engine_matches_oracle():
+    from project_a.engine import load_law
+    law = load_law("2025-26")
+    for c in json.loads((DATA / "cases_fy2025_26.json").read_text()):
+        r = compute(TaxInput(**c["input"]), law=law)
+        assert (r.new.tax_payable, r.old.tax_payable) == (c["expected"]["new_tax"], c["expected"]["old_tax"]), c["id"]

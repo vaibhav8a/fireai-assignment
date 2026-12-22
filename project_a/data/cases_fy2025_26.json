@@ -1,0 +1,4419 @@
+[
+ {
+  "id": "new-slab-001",
+  "group": "new-slab",
+  "note": "new-regime taxable income 399990 (edge 400000)",
+  "input": {
+   "gross_salary": 474990,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 399990,
+   "new_tax": 0,
+   "old_taxable": 424990,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "new-slab-002",
+  "group": "new-slab",
+  "note": "new-regime taxable income 400000 (edge 400000)",
+  "input": {
+   "gross_salary": 475000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 400000,
+   "new_tax": 0,
+   "old_taxable": 425000,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "new-slab-003",
+  "group": "new-slab",
+  "note": "new-regime taxable income 400010 (edge 400000)",
+  "input": {
+   "gross_salary": 475010,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 400010,
+   "new_tax": 0,
+   "old_taxable": 425010,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "new-slab-004",
+  "group": "new-slab",
+  "note": "new-regime taxable income 401000 (edge 400000)",
+  "input": {
+   "gross_salary": 476000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 401000,
+   "new_tax": 0,
+   "old_taxable": 426000,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "new-slab-005",
+  "group": "new-slab",
+  "note": "new-regime taxable income 799990 (edge 800000)",
+  "input": {
+   "gross_salary": 874990,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 799990,
+   "new_tax": 0,
+   "old_taxable": 824990,
+   "old_tax": 80600,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "new-slab-006",
+  "group": "new-slab",
+  "note": "new-regime taxable income 800000 (edge 800000)",
+  "input": {
+   "gross_salary": 875000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 800000,
+   "new_tax": 0,
+   "old_taxable": 825000,
+   "old_tax": 80600,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "new-slab-007",
+  "group": "new-slab",
+  "note": "new-regime taxable income 800010 (edge 800000)",
+  "input": {
+   "gross_salary": 875010,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 800010,
+   "new_tax": 0,
+   "old_taxable": 825010,
+   "old_tax": 80600,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "new-slab-008",
+  "group": "new-slab",
+  "note": "new-regime taxable income 801000 (edge 800000)",
+  "input": {
+   "gross_salary": 876000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 801000,
+   "new_tax": 0,
+   "old_taxable": 826000,
+   "old_tax": 80810,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "new-slab-009",
+  "group": "new-slab",
+  "note": "new-regime taxable income 1199990 (edge 1200000)",
+  "input": {
+   "gross_salary": 1274990,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1199990,
+   "new_tax": 0,
+   "old_taxable": 1224990,
+   "old_tax": 187200,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "new-slab-010",
+  "group": "new-slab",
+  "note": "new-regime taxable income 1200000 (edge 1200000)",
+  "input": {
+   "gross_salary": 1275000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1200000,
+   "new_tax": 0,
+   "old_taxable": 1225000,
+   "old_tax": 187200,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "new-slab-011",
+  "group": "new-slab",
+  "note": "new-regime taxable income 1200010 (edge 1200000)",
+  "input": {
+   "gross_salary": 1275010,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1200010,
+   "new_tax": 10,
+   "old_taxable": 1225010,
+   "old_tax": 187200,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "new-slab-012",
+  "group": "new-slab",
+  "note": "new-regime taxable income 1201000 (edge 1200000)",
+  "input": {
+   "gross_salary": 1276000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1201000,
+   "new_tax": 1040,
+   "old_taxable": 1226000,
+   "old_tax": 187510,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "new-slab-013",
+  "group": "new-slab",
+  "note": "new-regime taxable income 1599990 (edge 1600000)",
+  "input": {
+   "gross_salary": 1674990,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1599990,
+   "new_tax": 124800,
+   "old_taxable": 1624990,
+   "old_tax": 312000,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "new-slab-014",
+  "group": "new-slab",
+  "note": "new-regime taxable income 1600000 (edge 1600000)",
+  "input": {
+   "gross_salary": 1675000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1600000,
+   "new_tax": 124800,
+   "old_taxable": 1625000,
+   "old_tax": 312000,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "new-slab-015",
+  "group": "new-slab",
+  "note": "new-regime taxable income 1600010 (edge 1600000)",
+  "input": {
+   "gross_salary": 1675010,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1600010,
+   "new_tax": 124800,
+   "old_taxable": 1625010,
+   "old_tax": 312000,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "new-slab-016",
+  "group": "new-slab",
+  "note": "new-regime taxable income 1601000 (edge 1600000)",
+  "input": {
+   "gross_salary": 1676000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1601000,
+   "new_tax": 125010,
+   "old_taxable": 1626000,
+   "old_tax": 312310,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "new-slab-017",
+  "group": "new-slab",
+  "note": "new-regime taxable income 1999990 (edge 2000000)",
+  "input": {
+   "gross_salary": 2074990,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1999990,
+   "new_tax": 208000,
+   "old_taxable": 2024990,
+   "old_tax": 436800,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "new-slab-018",
+  "group": "new-slab",
+  "note": "new-regime taxable income 2000000 (edge 2000000)",
+  "input": {
+   "gross_salary": 2075000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 2000000,
+   "new_tax": 208000,
+   "old_taxable": 2025000,
+   "old_tax": 436800,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "new-slab-019",
+  "group": "new-slab",
+  "note": "new-regime taxable income 2000010 (edge 2000000)",
+  "input": {
+   "gross_salary": 2075010,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 2000010,
+   "new_tax": 208000,
+   "old_taxable": 2025010,
+   "old_tax": 436800,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "new-slab-020",
+  "group": "new-slab",
+  "note": "new-regime taxable income 2001000 (edge 2000000)",
+  "input": {
+   "gross_salary": 2076000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 2001000,
+   "new_tax": 208260,
+   "old_taxable": 2026000,
+   "old_tax": 437110,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "new-slab-021",
+  "group": "new-slab",
+  "note": "new-regime taxable income 2399990 (edge 2400000)",
+  "input": {
+   "gross_salary": 2474990,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 2399990,
+   "new_tax": 312000,
+   "old_taxable": 2424990,
+   "old_tax": 561600,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "new-slab-022",
+  "group": "new-slab",
+  "note": "new-regime taxable income 2400000 (edge 2400000)",
+  "input": {
+   "gross_salary": 2475000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 2400000,
+   "new_tax": 312000,
+   "old_taxable": 2425000,
+   "old_tax": 561600,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "new-slab-023",
+  "group": "new-slab",
+  "note": "new-regime taxable income 2400010 (edge 2400000)",
+  "input": {
+   "gross_salary": 2475010,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 2400010,
+   "new_tax": 312000,
+   "old_taxable": 2425010,
+   "old_tax": 561600,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "new-slab-024",
+  "group": "new-slab",
+  "note": "new-regime taxable income 2401000 (edge 2400000)",
+  "input": {
+   "gross_salary": 2476000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 2401000,
+   "new_tax": 312310,
+   "old_taxable": 2426000,
+   "old_tax": 561910,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rebate-new-001",
+  "group": "rebate-new",
+  "note": "new-regime taxable 1200000: 87A rebate / marginal relief band",
+  "input": {
+   "gross_salary": 1275000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1200000,
+   "new_tax": 0,
+   "old_taxable": 1225000,
+   "old_tax": 187200,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rebate-new-002",
+  "group": "rebate-new",
+  "note": "new-regime taxable 1200010: 87A rebate / marginal relief band",
+  "input": {
+   "gross_salary": 1275010,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1200010,
+   "new_tax": 10,
+   "old_taxable": 1225010,
+   "old_tax": 187200,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rebate-new-003",
+  "group": "rebate-new",
+  "note": "new-regime taxable 1210000: 87A rebate / marginal relief band",
+  "input": {
+   "gross_salary": 1285000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1210000,
+   "new_tax": 10400,
+   "old_taxable": 1235000,
+   "old_tax": 190320,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rebate-new-004",
+  "group": "rebate-new",
+  "note": "new-regime taxable 1230000: 87A rebate / marginal relief band",
+  "input": {
+   "gross_salary": 1305000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1230000,
+   "new_tax": 31200,
+   "old_taxable": 1255000,
+   "old_tax": 196560,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rebate-new-005",
+  "group": "rebate-new",
+  "note": "new-regime taxable 1250000: 87A rebate / marginal relief band",
+  "input": {
+   "gross_salary": 1325000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1250000,
+   "new_tax": 52000,
+   "old_taxable": 1275000,
+   "old_tax": 202800,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rebate-new-006",
+  "group": "rebate-new",
+  "note": "new-regime taxable 1270580: 87A rebate / marginal relief band",
+  "input": {
+   "gross_salary": 1345580,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1270580,
+   "new_tax": 73400,
+   "old_taxable": 1295580,
+   "old_tax": 209220,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rebate-new-007",
+  "group": "rebate-new",
+  "note": "new-regime taxable 1270590: 87A rebate / marginal relief band",
+  "input": {
+   "gross_salary": 1345590,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1270590,
+   "new_tax": 73410,
+   "old_taxable": 1295590,
+   "old_tax": 209220,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rebate-new-008",
+  "group": "rebate-new",
+  "note": "new-regime taxable 1275000: 87A rebate / marginal relief band",
+  "input": {
+   "gross_salary": 1350000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1275000,
+   "new_tax": 74100,
+   "old_taxable": 1300000,
+   "old_tax": 210600,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rebate-new-009",
+  "group": "rebate-new",
+  "note": "new-regime taxable 1280000: 87A rebate / marginal relief band",
+  "input": {
+   "gross_salary": 1355000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1280000,
+   "new_tax": 74880,
+   "old_taxable": 1305000,
+   "old_tax": 212160,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rebate-new-010",
+  "group": "rebate-new",
+  "note": "new-regime taxable 1300000: 87A rebate / marginal relief band",
+  "input": {
+   "gross_salary": 1375000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1300000,
+   "new_tax": 78000,
+   "old_taxable": 1325000,
+   "old_tax": 218400,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rebate-new-011",
+  "group": "rebate-new",
+  "note": "new-regime taxable 1350000: 87A rebate / marginal relief band",
+  "input": {
+   "gross_salary": 1425000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1350000,
+   "new_tax": 85800,
+   "old_taxable": 1375000,
+   "old_tax": 234000,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-001",
+  "group": "old-slab",
+  "note": "old regime age 30, taxable 249990",
+  "input": {
+   "age": 30,
+   "gross_salary": 299990
+  },
+  "expected": {
+   "new_taxable": 224990,
+   "new_tax": 0,
+   "old_taxable": 249990,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-002",
+  "group": "old-slab",
+  "note": "old regime age 30, taxable 250000",
+  "input": {
+   "age": 30,
+   "gross_salary": 300000
+  },
+  "expected": {
+   "new_taxable": 225000,
+   "new_tax": 0,
+   "old_taxable": 250000,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-003",
+  "group": "old-slab",
+  "note": "old regime age 30, taxable 250010",
+  "input": {
+   "age": 30,
+   "gross_salary": 300010
+  },
+  "expected": {
+   "new_taxable": 225010,
+   "new_tax": 0,
+   "old_taxable": 250010,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-004",
+  "group": "old-slab",
+  "note": "old regime age 30, taxable 299990",
+  "input": {
+   "age": 30,
+   "gross_salary": 349990
+  },
+  "expected": {
+   "new_taxable": 274990,
+   "new_tax": 0,
+   "old_taxable": 299990,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-005",
+  "group": "old-slab",
+  "note": "old regime age 30, taxable 300000",
+  "input": {
+   "age": 30,
+   "gross_salary": 350000
+  },
+  "expected": {
+   "new_taxable": 275000,
+   "new_tax": 0,
+   "old_taxable": 300000,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-006",
+  "group": "old-slab",
+  "note": "old regime age 30, taxable 300010",
+  "input": {
+   "age": 30,
+   "gross_salary": 350010
+  },
+  "expected": {
+   "new_taxable": 275010,
+   "new_tax": 0,
+   "old_taxable": 300010,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-007",
+  "group": "old-slab",
+  "note": "old regime age 30, taxable 499990",
+  "input": {
+   "age": 30,
+   "gross_salary": 549990
+  },
+  "expected": {
+   "new_taxable": 474990,
+   "new_tax": 0,
+   "old_taxable": 499990,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-008",
+  "group": "old-slab",
+  "note": "old regime age 30, taxable 500000",
+  "input": {
+   "age": 30,
+   "gross_salary": 550000
+  },
+  "expected": {
+   "new_taxable": 475000,
+   "new_tax": 0,
+   "old_taxable": 500000,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-009",
+  "group": "old-slab",
+  "note": "old regime age 30, taxable 500010",
+  "input": {
+   "age": 30,
+   "gross_salary": 550010
+  },
+  "expected": {
+   "new_taxable": 475010,
+   "new_tax": 0,
+   "old_taxable": 500010,
+   "old_tax": 13000,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-010",
+  "group": "old-slab",
+  "note": "old regime age 30, taxable 999990",
+  "input": {
+   "age": 30,
+   "gross_salary": 1049990
+  },
+  "expected": {
+   "new_taxable": 974990,
+   "new_tax": 0,
+   "old_taxable": 999990,
+   "old_tax": 117000,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-011",
+  "group": "old-slab",
+  "note": "old regime age 30, taxable 1000000",
+  "input": {
+   "age": 30,
+   "gross_salary": 1050000
+  },
+  "expected": {
+   "new_taxable": 975000,
+   "new_tax": 0,
+   "old_taxable": 1000000,
+   "old_tax": 117000,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-012",
+  "group": "old-slab",
+  "note": "old regime age 30, taxable 1000010",
+  "input": {
+   "age": 30,
+   "gross_salary": 1050010
+  },
+  "expected": {
+   "new_taxable": 975010,
+   "new_tax": 0,
+   "old_taxable": 1000010,
+   "old_tax": 117000,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-013",
+  "group": "old-slab",
+  "note": "old regime age 65, taxable 249990",
+  "input": {
+   "age": 65,
+   "gross_salary": 299990
+  },
+  "expected": {
+   "new_taxable": 224990,
+   "new_tax": 0,
+   "old_taxable": 249990,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-014",
+  "group": "old-slab",
+  "note": "old regime age 65, taxable 250000",
+  "input": {
+   "age": 65,
+   "gross_salary": 300000
+  },
+  "expected": {
+   "new_taxable": 225000,
+   "new_tax": 0,
+   "old_taxable": 250000,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-015",
+  "group": "old-slab",
+  "note": "old regime age 65, taxable 250010",
+  "input": {
+   "age": 65,
+   "gross_salary": 300010
+  },
+  "expected": {
+   "new_taxable": 225010,
+   "new_tax": 0,
+   "old_taxable": 250010,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-016",
+  "group": "old-slab",
+  "note": "old regime age 65, taxable 299990",
+  "input": {
+   "age": 65,
+   "gross_salary": 349990
+  },
+  "expected": {
+   "new_taxable": 274990,
+   "new_tax": 0,
+   "old_taxable": 299990,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-017",
+  "group": "old-slab",
+  "note": "old regime age 65, taxable 300000",
+  "input": {
+   "age": 65,
+   "gross_salary": 350000
+  },
+  "expected": {
+   "new_taxable": 275000,
+   "new_tax": 0,
+   "old_taxable": 300000,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-018",
+  "group": "old-slab",
+  "note": "old regime age 65, taxable 300010",
+  "input": {
+   "age": 65,
+   "gross_salary": 350010
+  },
+  "expected": {
+   "new_taxable": 275010,
+   "new_tax": 0,
+   "old_taxable": 300010,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-019",
+  "group": "old-slab",
+  "note": "old regime age 65, taxable 499990",
+  "input": {
+   "age": 65,
+   "gross_salary": 549990
+  },
+  "expected": {
+   "new_taxable": 474990,
+   "new_tax": 0,
+   "old_taxable": 499990,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-020",
+  "group": "old-slab",
+  "note": "old regime age 65, taxable 500000",
+  "input": {
+   "age": 65,
+   "gross_salary": 550000
+  },
+  "expected": {
+   "new_taxable": 475000,
+   "new_tax": 0,
+   "old_taxable": 500000,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-021",
+  "group": "old-slab",
+  "note": "old regime age 65, taxable 500010",
+  "input": {
+   "age": 65,
+   "gross_salary": 550010
+  },
+  "expected": {
+   "new_taxable": 475010,
+   "new_tax": 0,
+   "old_taxable": 500010,
+   "old_tax": 10400,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-022",
+  "group": "old-slab",
+  "note": "old regime age 65, taxable 999990",
+  "input": {
+   "age": 65,
+   "gross_salary": 1049990
+  },
+  "expected": {
+   "new_taxable": 974990,
+   "new_tax": 0,
+   "old_taxable": 999990,
+   "old_tax": 114400,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-023",
+  "group": "old-slab",
+  "note": "old regime age 65, taxable 1000000",
+  "input": {
+   "age": 65,
+   "gross_salary": 1050000
+  },
+  "expected": {
+   "new_taxable": 975000,
+   "new_tax": 0,
+   "old_taxable": 1000000,
+   "old_tax": 114400,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-024",
+  "group": "old-slab",
+  "note": "old regime age 65, taxable 1000010",
+  "input": {
+   "age": 65,
+   "gross_salary": 1050010
+  },
+  "expected": {
+   "new_taxable": 975010,
+   "new_tax": 0,
+   "old_taxable": 1000010,
+   "old_tax": 114400,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-025",
+  "group": "old-slab",
+  "note": "old regime age 85, taxable 249990",
+  "input": {
+   "age": 85,
+   "gross_salary": 299990
+  },
+  "expected": {
+   "new_taxable": 224990,
+   "new_tax": 0,
+   "old_taxable": 249990,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-026",
+  "group": "old-slab",
+  "note": "old regime age 85, taxable 250000",
+  "input": {
+   "age": 85,
+   "gross_salary": 300000
+  },
+  "expected": {
+   "new_taxable": 225000,
+   "new_tax": 0,
+   "old_taxable": 250000,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-027",
+  "group": "old-slab",
+  "note": "old regime age 85, taxable 250010",
+  "input": {
+   "age": 85,
+   "gross_salary": 300010
+  },
+  "expected": {
+   "new_taxable": 225010,
+   "new_tax": 0,
+   "old_taxable": 250010,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-028",
+  "group": "old-slab",
+  "note": "old regime age 85, taxable 299990",
+  "input": {
+   "age": 85,
+   "gross_salary": 349990
+  },
+  "expected": {
+   "new_taxable": 274990,
+   "new_tax": 0,
+   "old_taxable": 299990,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-029",
+  "group": "old-slab",
+  "note": "old regime age 85, taxable 300000",
+  "input": {
+   "age": 85,
+   "gross_salary": 350000
+  },
+  "expected": {
+   "new_taxable": 275000,
+   "new_tax": 0,
+   "old_taxable": 300000,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-030",
+  "group": "old-slab",
+  "note": "old regime age 85, taxable 300010",
+  "input": {
+   "age": 85,
+   "gross_salary": 350010
+  },
+  "expected": {
+   "new_taxable": 275010,
+   "new_tax": 0,
+   "old_taxable": 300010,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-031",
+  "group": "old-slab",
+  "note": "old regime age 85, taxable 499990",
+  "input": {
+   "age": 85,
+   "gross_salary": 549990
+  },
+  "expected": {
+   "new_taxable": 474990,
+   "new_tax": 0,
+   "old_taxable": 499990,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-032",
+  "group": "old-slab",
+  "note": "old regime age 85, taxable 500000",
+  "input": {
+   "age": 85,
+   "gross_salary": 550000
+  },
+  "expected": {
+   "new_taxable": 475000,
+   "new_tax": 0,
+   "old_taxable": 500000,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-033",
+  "group": "old-slab",
+  "note": "old regime age 85, taxable 500010",
+  "input": {
+   "age": 85,
+   "gross_salary": 550010
+  },
+  "expected": {
+   "new_taxable": 475010,
+   "new_tax": 0,
+   "old_taxable": 500010,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-034",
+  "group": "old-slab",
+  "note": "old regime age 85, taxable 999990",
+  "input": {
+   "age": 85,
+   "gross_salary": 1049990
+  },
+  "expected": {
+   "new_taxable": 974990,
+   "new_tax": 0,
+   "old_taxable": 999990,
+   "old_tax": 104000,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-035",
+  "group": "old-slab",
+  "note": "old regime age 85, taxable 1000000",
+  "input": {
+   "age": 85,
+   "gross_salary": 1050000
+  },
+  "expected": {
+   "new_taxable": 975000,
+   "new_tax": 0,
+   "old_taxable": 1000000,
+   "old_tax": 104000,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "old-slab-036",
+  "group": "old-slab",
+  "note": "old regime age 85, taxable 1000010",
+  "input": {
+   "age": 85,
+   "gross_salary": 1050010
+  },
+  "expected": {
+   "new_taxable": 975010,
+   "new_tax": 0,
+   "old_taxable": 1000010,
+   "old_tax": 104000,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rebate-old-001",
+  "group": "rebate-old",
+  "note": "old regime age 30, taxable 480000: rebate cliff at 5 lakh",
+  "input": {
+   "age": 30,
+   "gross_salary": 530000
+  },
+  "expected": {
+   "new_taxable": 455000,
+   "new_tax": 0,
+   "old_taxable": 480000,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rebate-old-002",
+  "group": "rebate-old",
+  "note": "old regime age 30, taxable 499990: rebate cliff at 5 lakh",
+  "input": {
+   "age": 30,
+   "gross_salary": 549990
+  },
+  "expected": {
+   "new_taxable": 474990,
+   "new_tax": 0,
+   "old_taxable": 499990,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rebate-old-003",
+  "group": "rebate-old",
+  "note": "old regime age 30, taxable 500000: rebate cliff at 5 lakh",
+  "input": {
+   "age": 30,
+   "gross_salary": 550000
+  },
+  "expected": {
+   "new_taxable": 475000,
+   "new_tax": 0,
+   "old_taxable": 500000,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rebate-old-004",
+  "group": "rebate-old",
+  "note": "old regime age 30, taxable 500010: rebate cliff at 5 lakh",
+  "input": {
+   "age": 30,
+   "gross_salary": 550010
+  },
+  "expected": {
+   "new_taxable": 475010,
+   "new_tax": 0,
+   "old_taxable": 500010,
+   "old_tax": 13000,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rebate-old-005",
+  "group": "rebate-old",
+  "note": "old regime age 30, taxable 510000: rebate cliff at 5 lakh",
+  "input": {
+   "age": 30,
+   "gross_salary": 560000
+  },
+  "expected": {
+   "new_taxable": 485000,
+   "new_tax": 0,
+   "old_taxable": 510000,
+   "old_tax": 15080,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rebate-old-006",
+  "group": "rebate-old",
+  "note": "old regime age 65, taxable 480000: rebate cliff at 5 lakh",
+  "input": {
+   "age": 65,
+   "gross_salary": 530000
+  },
+  "expected": {
+   "new_taxable": 455000,
+   "new_tax": 0,
+   "old_taxable": 480000,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rebate-old-007",
+  "group": "rebate-old",
+  "note": "old regime age 65, taxable 499990: rebate cliff at 5 lakh",
+  "input": {
+   "age": 65,
+   "gross_salary": 549990
+  },
+  "expected": {
+   "new_taxable": 474990,
+   "new_tax": 0,
+   "old_taxable": 499990,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rebate-old-008",
+  "group": "rebate-old",
+  "note": "old regime age 65, taxable 500000: rebate cliff at 5 lakh",
+  "input": {
+   "age": 65,
+   "gross_salary": 550000
+  },
+  "expected": {
+   "new_taxable": 475000,
+   "new_tax": 0,
+   "old_taxable": 500000,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rebate-old-009",
+  "group": "rebate-old",
+  "note": "old regime age 65, taxable 500010: rebate cliff at 5 lakh",
+  "input": {
+   "age": 65,
+   "gross_salary": 550010
+  },
+  "expected": {
+   "new_taxable": 475010,
+   "new_tax": 0,
+   "old_taxable": 500010,
+   "old_tax": 10400,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rebate-old-010",
+  "group": "rebate-old",
+  "note": "old regime age 65, taxable 510000: rebate cliff at 5 lakh",
+  "input": {
+   "age": 65,
+   "gross_salary": 560000
+  },
+  "expected": {
+   "new_taxable": 485000,
+   "new_tax": 0,
+   "old_taxable": 510000,
+   "old_tax": 12480,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "surcharge-001",
+  "group": "surcharge",
+  "note": "taxable about 5000000: surcharge step at 5000000",
+  "input": {
+   "gross_salary": 5075000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 5000000,
+   "new_tax": 1123200,
+   "old_taxable": 5025000,
+   "old_tax": 1391000,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "surcharge-002",
+  "group": "surcharge",
+  "note": "taxable about 5000010: surcharge step at 5000000",
+  "input": {
+   "gross_salary": 5075010,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 5000010,
+   "new_tax": 1123210,
+   "old_taxable": 5025010,
+   "old_tax": 1391010,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "surcharge-003",
+  "group": "surcharge",
+  "note": "taxable about 5050000: surcharge step at 5000000",
+  "input": {
+   "gross_salary": 5125000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 5050000,
+   "new_tax": 1175200,
+   "old_taxable": 5075000,
+   "old_tax": 1443000,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "surcharge-004",
+  "group": "surcharge",
+  "note": "taxable about 5300000: surcharge step at 5000000",
+  "input": {
+   "gross_salary": 5375000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 5300000,
+   "new_tax": 1338480,
+   "old_taxable": 5325000,
+   "old_tax": 1613040,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "surcharge-005",
+  "group": "surcharge",
+  "note": "taxable about 7000000: surcharge step at 5000000",
+  "input": {
+   "gross_salary": 7075000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 7000000,
+   "new_tax": 1921920,
+   "old_taxable": 7025000,
+   "old_tax": 2196480,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "surcharge-006",
+  "group": "surcharge",
+  "note": "taxable about 10000000: surcharge step at 10000000",
+  "input": {
+   "gross_salary": 10075000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 10000000,
+   "new_tax": 2951520,
+   "old_taxable": 10025000,
+   "old_tax": 3243500,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "surcharge-007",
+  "group": "surcharge",
+  "note": "taxable about 10000010: surcharge step at 10000000",
+  "input": {
+   "gross_salary": 10075010,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 10000010,
+   "new_tax": 2951530,
+   "old_taxable": 10025010,
+   "old_tax": 3243510,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "surcharge-008",
+  "group": "surcharge",
+  "note": "taxable about 10050000: surcharge step at 10000000",
+  "input": {
+   "gross_salary": 10125000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 10050000,
+   "new_tax": 3003520,
+   "old_taxable": 10075000,
+   "old_tax": 3295500,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "surcharge-009",
+  "group": "surcharge",
+  "note": "taxable about 10300000: surcharge step at 10000000",
+  "input": {
+   "gross_salary": 10375000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 10300000,
+   "new_tax": 3193320,
+   "old_taxable": 10325000,
+   "old_tax": 3480360,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "surcharge-010",
+  "group": "surcharge",
+  "note": "taxable about 12000000: surcharge step at 10000000",
+  "input": {
+   "gross_salary": 12075000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 12000000,
+   "new_tax": 3803280,
+   "old_taxable": 12025000,
+   "old_tax": 4090320,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "surcharge-011",
+  "group": "surcharge",
+  "note": "taxable about 20000000: surcharge step at 20000000",
+  "input": {
+   "gross_salary": 20075000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 20000000,
+   "new_tax": 6673680,
+   "old_taxable": 20025000,
+   "old_tax": 6977750,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "surcharge-012",
+  "group": "surcharge",
+  "note": "taxable about 20000010: surcharge step at 20000000",
+  "input": {
+   "gross_salary": 20075010,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 20000010,
+   "new_tax": 6673690,
+   "old_taxable": 20025010,
+   "old_tax": 6977760,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "surcharge-013",
+  "group": "surcharge",
+  "note": "taxable about 20050000: surcharge step at 20000000",
+  "input": {
+   "gross_salary": 20125000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 20050000,
+   "new_tax": 6725680,
+   "old_taxable": 20075000,
+   "old_tax": 7029750,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "surcharge-014",
+  "group": "surcharge",
+  "note": "taxable about 20300000: surcharge step at 20000000",
+  "input": {
+   "gross_salary": 20375000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 20300000,
+   "new_tax": 6985680,
+   "old_taxable": 20325000,
+   "old_tax": 7289750,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "surcharge-015",
+  "group": "surcharge",
+  "note": "taxable about 22000000: surcharge step at 20000000",
+  "input": {
+   "gross_salary": 22075000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 22000000,
+   "new_tax": 8034000,
+   "old_taxable": 22025000,
+   "old_tax": 8346000,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "surcharge-016",
+  "group": "surcharge",
+  "note": "taxable about 50000000: surcharge step at 50000000",
+  "input": {
+   "gross_salary": 50075000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 50000000,
+   "new_tax": 18954000,
+   "old_taxable": 50025000,
+   "old_tax": 19282250,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "surcharge-017",
+  "group": "surcharge",
+  "note": "taxable about 50000010: surcharge step at 50000000",
+  "input": {
+   "gross_salary": 50075010,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 50000010,
+   "new_tax": 18954000,
+   "old_taxable": 50025010,
+   "old_tax": 19282260,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "surcharge-018",
+  "group": "surcharge",
+  "note": "taxable about 50050000: surcharge step at 50000000",
+  "input": {
+   "gross_salary": 50125000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 50050000,
+   "new_tax": 18973500,
+   "old_taxable": 50075000,
+   "old_tax": 19334250,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "surcharge-019",
+  "group": "surcharge",
+  "note": "taxable about 50300000: surcharge step at 50000000",
+  "input": {
+   "gross_salary": 50375000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 50300000,
+   "new_tax": 19071000,
+   "old_taxable": 50325000,
+   "old_tax": 19594250,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "surcharge-020",
+  "group": "surcharge",
+  "note": "taxable about 52000000: surcharge step at 50000000",
+  "input": {
+   "gross_salary": 52075000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 52000000,
+   "new_tax": 19734000,
+   "old_taxable": 52025000,
+   "old_tax": 21362250,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "hra-001",
+  "group": "hra",
+  "note": "HRA received binds",
+  "input": {
+   "gross_salary": 1200000,
+   "basic_da": 600000,
+   "hra_received": 100000,
+   "rent_paid": 400000,
+   "metro": true,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1125000,
+   "new_tax": 0,
+   "old_taxable": 1050000,
+   "old_tax": 132600,
+   "hra_exempt": 100000,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "hra-002",
+  "group": "hra",
+  "note": "rent minus 10% of salary binds",
+  "input": {
+   "gross_salary": 1200000,
+   "basic_da": 600000,
+   "hra_received": 300000,
+   "rent_paid": 180000,
+   "metro": true,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1125000,
+   "new_tax": 0,
+   "old_taxable": 1030000,
+   "old_tax": 126360,
+   "hra_exempt": 120000,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "hra-003",
+  "group": "hra",
+  "note": "50% of salary binds (metro)",
+  "input": {
+   "gross_salary": 1500000,
+   "basic_da": 400000,
+   "hra_received": 300000,
+   "rent_paid": 600000,
+   "metro": true,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1425000,
+   "new_tax": 97500,
+   "old_taxable": 1250000,
+   "old_tax": 195000,
+   "hra_exempt": 200000,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "hra-004",
+  "group": "hra",
+  "note": "40% of salary binds (non-metro)",
+  "input": {
+   "gross_salary": 1500000,
+   "basic_da": 400000,
+   "hra_received": 300000,
+   "rent_paid": 600000,
+   "metro": false,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1425000,
+   "new_tax": 97500,
+   "old_taxable": 1290000,
+   "old_tax": 207480,
+   "hra_exempt": 160000,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "hra-005",
+  "group": "hra",
+  "note": "rent below 10% of salary: no exemption",
+  "input": {
+   "gross_salary": 1000000,
+   "basic_da": 500000,
+   "hra_received": 200000,
+   "rent_paid": 40000,
+   "metro": true,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 925000,
+   "new_tax": 0,
+   "old_taxable": 950000,
+   "old_tax": 106600,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "hra-006",
+  "group": "hra",
+  "note": "rent exactly 10% of salary",
+  "input": {
+   "gross_salary": 1000000,
+   "basic_da": 500000,
+   "hra_received": 200000,
+   "rent_paid": 50000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 925000,
+   "new_tax": 0,
+   "old_taxable": 950000,
+   "old_tax": 106600,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "hra-007",
+  "group": "hra",
+  "note": "HRA received but no rent paid",
+  "input": {
+   "gross_salary": 900000,
+   "basic_da": 450000,
+   "hra_received": 180000,
+   "rent_paid": 0,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 825000,
+   "new_tax": 0,
+   "old_taxable": 850000,
+   "old_tax": 85800,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "hra-008",
+  "group": "hra",
+  "note": "rent paid but no HRA in salary",
+  "input": {
+   "gross_salary": 900000,
+   "basic_da": 450000,
+   "hra_received": 0,
+   "rent_paid": 240000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 825000,
+   "new_tax": 0,
+   "old_taxable": 850000,
+   "old_tax": 85800,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "hra-009",
+  "group": "hra",
+  "note": "metro vs non-metro identical except city (metro)",
+  "input": {
+   "gross_salary": 2000000,
+   "basic_da": 800000,
+   "hra_received": 480000,
+   "rent_paid": 500000,
+   "metro": true,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1925000,
+   "new_tax": 192400,
+   "old_taxable": 1550000,
+   "old_tax": 288600,
+   "hra_exempt": 400000,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "hra-010",
+  "group": "hra",
+  "note": "metro vs non-metro identical except city (non-metro)",
+  "input": {
+   "gross_salary": 2000000,
+   "basic_da": 800000,
+   "hra_received": 480000,
+   "rent_paid": 500000,
+   "metro": false,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1925000,
+   "new_tax": 192400,
+   "old_taxable": 1630000,
+   "old_tax": 313560,
+   "hra_exempt": 320000,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "hra-011",
+  "group": "hra",
+  "note": "HRA plus full deductions, old regime clearly better",
+  "input": {
+   "gross_salary": 1600000,
+   "basic_da": 640000,
+   "hra_received": 320000,
+   "rent_paid": 360000,
+   "metro": true,
+   "sec80c": 150000,
+   "nps_80ccd_1b": 50000,
+   "health_ins_self": 25000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1525000,
+   "new_tax": 113100,
+   "old_taxable": 1029000,
+   "old_tax": 126050,
+   "hra_exempt": 296000,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "hra-012",
+  "group": "hra",
+  "note": "large rent, small salary: exemption equals HRA received",
+  "input": {
+   "gross_salary": 700000,
+   "basic_da": 350000,
+   "hra_received": 140000,
+   "rent_paid": 300000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 625000,
+   "new_tax": 0,
+   "old_taxable": 510000,
+   "old_tax": 15080,
+   "hra_exempt": 140000,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "ded-001",
+  "group": "ded",
+  "note": "80C claimed 100000 (cap 1.5 lakh)",
+  "input": {
+   "gross_salary": 1100000,
+   "sec80c": 100000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1025000,
+   "new_tax": 0,
+   "old_taxable": 950000,
+   "old_tax": 106600,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "ded-002",
+  "group": "ded",
+  "note": "80C claimed 150000 (cap 1.5 lakh)",
+  "input": {
+   "gross_salary": 1100000,
+   "sec80c": 150000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1025000,
+   "new_tax": 0,
+   "old_taxable": 900000,
+   "old_tax": 96200,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "ded-003",
+  "group": "ded",
+  "note": "80C claimed 150001 (cap 1.5 lakh)",
+  "input": {
+   "gross_salary": 1100000,
+   "sec80c": 150001,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1025000,
+   "new_tax": 0,
+   "old_taxable": 900000,
+   "old_tax": 96200,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "ded-004",
+  "group": "ded",
+  "note": "80C claimed 250000 (cap 1.5 lakh)",
+  "input": {
+   "gross_salary": 1100000,
+   "sec80c": 250000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1025000,
+   "new_tax": 0,
+   "old_taxable": 900000,
+   "old_tax": 96200,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "ded-005",
+  "group": "ded",
+  "note": "80CCD(1B) claimed 30000 (cap 50k)",
+  "input": {
+   "gross_salary": 1100000,
+   "sec80c": 150000,
+   "nps_80ccd_1b": 30000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1025000,
+   "new_tax": 0,
+   "old_taxable": 870000,
+   "old_tax": 89960,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "ded-006",
+  "group": "ded",
+  "note": "80CCD(1B) claimed 50000 (cap 50k)",
+  "input": {
+   "gross_salary": 1100000,
+   "sec80c": 150000,
+   "nps_80ccd_1b": 50000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1025000,
+   "new_tax": 0,
+   "old_taxable": 850000,
+   "old_tax": 85800,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "ded-007",
+  "group": "ded",
+  "note": "80CCD(1B) claimed 80000 (cap 50k)",
+  "input": {
+   "gross_salary": 1100000,
+   "sec80c": 150000,
+   "nps_80ccd_1b": 80000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1025000,
+   "new_tax": 0,
+   "old_taxable": 850000,
+   "old_tax": 85800,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "ded-008",
+  "group": "ded",
+  "note": "80D self 25k cap",
+  "input": {
+   "gross_salary": 1000000,
+   "health_ins_self": 30000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 925000,
+   "new_tax": 0,
+   "old_taxable": 925000,
+   "old_tax": 101400,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "ded-009",
+  "group": "ded",
+  "note": "80D parents non-senior 25k cap",
+  "input": {
+   "gross_salary": 1000000,
+   "health_ins_parents": 40000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 925000,
+   "new_tax": 0,
+   "old_taxable": 925000,
+   "old_tax": 101400,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "ded-010",
+  "group": "ded",
+  "note": "80D parents senior 50k cap",
+  "input": {
+   "gross_salary": 1000000,
+   "health_ins_parents": 60000,
+   "parents_senior": true,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 925000,
+   "new_tax": 0,
+   "old_taxable": 900000,
+   "old_tax": 96200,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "ded-011",
+  "group": "ded",
+  "note": "80D self senior taxpayer 50k cap",
+  "input": {
+   "age": 62,
+   "gross_salary": 1000000,
+   "health_ins_self": 45000
+  },
+  "expected": {
+   "new_taxable": 925000,
+   "new_tax": 0,
+   "old_taxable": 905000,
+   "old_tax": 94640,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "ded-012",
+  "group": "ded",
+  "note": "80D check-up within limit",
+  "input": {
+   "gross_salary": 1000000,
+   "health_ins_self": 18000,
+   "checkup_self": 5000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 925000,
+   "new_tax": 0,
+   "old_taxable": 927000,
+   "old_tax": 101820,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "ded-013",
+  "group": "ded",
+  "note": "80D check-up over 5k cap",
+  "input": {
+   "gross_salary": 1000000,
+   "health_ins_self": 10000,
+   "checkup_self": 9000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 925000,
+   "new_tax": 0,
+   "old_taxable": 935000,
+   "old_tax": 103480,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "ded-014",
+  "group": "ded",
+  "note": "80D check-up split self + parents (5k aggregate)",
+  "input": {
+   "gross_salary": 1000000,
+   "checkup_self": 3000,
+   "checkup_parents": 4000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 925000,
+   "new_tax": 0,
+   "old_taxable": 945000,
+   "old_tax": 105560,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "ded-015",
+  "group": "ded",
+  "note": "80D maximum: 25k self + 50k senior parents",
+  "input": {
+   "gross_salary": 1400000,
+   "health_ins_self": 25000,
+   "health_ins_parents": 50000,
+   "parents_senior": true,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1325000,
+   "new_tax": 81900,
+   "old_taxable": 1275000,
+   "old_tax": 202800,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "ded-016",
+  "group": "ded",
+  "note": "all deductions at their caps",
+  "input": {
+   "gross_salary": 1500000,
+   "sec80c": 150000,
+   "nps_80ccd_1b": 50000,
+   "health_ins_self": 25000,
+   "health_ins_parents": 50000,
+   "parents_senior": true,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1425000,
+   "new_tax": 97500,
+   "old_taxable": 1175000,
+   "old_tax": 171600,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "ded-017",
+  "group": "ded",
+  "note": "deductions only matter in old regime (new unaffected)",
+  "input": {
+   "gross_salary": 800000,
+   "sec80c": 150000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 725000,
+   "new_tax": 0,
+   "old_taxable": 600000,
+   "old_tax": 33800,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "ded-018",
+  "group": "ded",
+  "note": "break-even near 15.75L with 3.75L+ deductions",
+  "input": {
+   "gross_salary": 1575000,
+   "sec80c": 150000,
+   "nps_80ccd_1b": 50000,
+   "health_ins_self": 25000,
+   "health_ins_parents": 50000,
+   "parents_senior": true,
+   "home_loan_interest": 200000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1500000,
+   "new_tax": 109200,
+   "old_taxable": 1050000,
+   "old_tax": 132600,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "homeloan-001",
+  "group": "homeloan",
+  "note": "self-occupied purchase loan interest 150000 (cap 2L)",
+  "input": {
+   "gross_salary": 1400000,
+   "home_loan_interest": 150000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1325000,
+   "new_tax": 81900,
+   "old_taxable": 1200000,
+   "old_tax": 179400,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "homeloan-002",
+  "group": "homeloan",
+  "note": "self-occupied purchase loan interest 200000 (cap 2L)",
+  "input": {
+   "gross_salary": 1400000,
+   "home_loan_interest": 200000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1325000,
+   "new_tax": 81900,
+   "old_taxable": 1150000,
+   "old_tax": 163800,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "homeloan-003",
+  "group": "homeloan",
+  "note": "self-occupied purchase loan interest 250000 (cap 2L)",
+  "input": {
+   "gross_salary": 1400000,
+   "home_loan_interest": 250000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1325000,
+   "new_tax": 81900,
+   "old_taxable": 1150000,
+   "old_tax": 163800,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "homeloan-004",
+  "group": "homeloan",
+  "note": "repair loan interest (cap 30k)",
+  "input": {
+   "gross_salary": 1400000,
+   "home_loan_interest": 80000,
+   "home_loan_purchase": false,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1325000,
+   "new_tax": 81900,
+   "old_taxable": 1320000,
+   "old_tax": 216840,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "homeloan-005",
+  "group": "homeloan",
+  "note": "home loan + 80C: old regime wins",
+  "input": {
+   "gross_salary": 1800000,
+   "home_loan_interest": 200000,
+   "sec80c": 150000,
+   "nps_80ccd_1b": 50000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1725000,
+   "new_tax": 150800,
+   "old_taxable": 1350000,
+   "old_tax": 226200,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "homeloan-006",
+  "group": "homeloan",
+  "note": "home loan ignored by new regime",
+  "input": {
+   "gross_salary": 900000,
+   "home_loan_interest": 200000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 825000,
+   "new_tax": 0,
+   "old_taxable": 650000,
+   "old_tax": 44200,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "degenerate-001",
+  "group": "degenerate",
+  "note": "zero salary",
+  "input": {
+   "gross_salary": 0,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 0,
+   "new_tax": 0,
+   "old_taxable": 0,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "degenerate-002",
+  "group": "degenerate",
+  "note": "salary below old standard deduction",
+  "input": {
+   "gross_salary": 40000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 0,
+   "new_tax": 0,
+   "old_taxable": 0,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "degenerate-003",
+  "group": "degenerate",
+  "note": "salary between 50k and 75k",
+  "input": {
+   "gross_salary": 60000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 0,
+   "new_tax": 0,
+   "old_taxable": 10000,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "degenerate-004",
+  "group": "degenerate",
+  "note": "deductions exceed gross total income",
+  "input": {
+   "gross_salary": 200000,
+   "sec80c": 150000,
+   "nps_80ccd_1b": 50000,
+   "health_ins_self": 25000,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 125000,
+   "new_tax": 0,
+   "old_taxable": 0,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "degenerate-005",
+  "group": "degenerate",
+  "note": "age exactly 60 is senior",
+  "input": {
+   "age": 60,
+   "gross_salary": 800000
+  },
+  "expected": {
+   "new_taxable": 725000,
+   "new_tax": 0,
+   "old_taxable": 750000,
+   "old_tax": 62400,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "degenerate-006",
+  "group": "degenerate",
+  "note": "age exactly 80 is super senior",
+  "input": {
+   "age": 80,
+   "gross_salary": 800000
+  },
+  "expected": {
+   "new_taxable": 725000,
+   "new_tax": 0,
+   "old_taxable": 750000,
+   "old_tax": 52000,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "degenerate-007",
+  "group": "degenerate",
+  "note": "age 59 is not senior",
+  "input": {
+   "age": 59,
+   "gross_salary": 800000
+  },
+  "expected": {
+   "new_taxable": 725000,
+   "new_tax": 0,
+   "old_taxable": 750000,
+   "old_tax": 65000,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "degenerate-008",
+  "group": "degenerate",
+  "note": "age 79 is senior not super senior",
+  "input": {
+   "age": 79,
+   "gross_salary": 800000
+  },
+  "expected": {
+   "new_taxable": 725000,
+   "new_tax": 0,
+   "old_taxable": 750000,
+   "old_tax": 62400,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rounding-001",
+  "group": "rounding",
+  "note": "salary 1275004: income not a multiple of 10",
+  "input": {
+   "gross_salary": 1275004,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1200000,
+   "new_tax": 0,
+   "old_taxable": 1225000,
+   "old_tax": 187200,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rounding-002",
+  "group": "rounding",
+  "note": "salary 1275005: income not a multiple of 10",
+  "input": {
+   "gross_salary": 1275005,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1200010,
+   "new_tax": 10,
+   "old_taxable": 1225010,
+   "old_tax": 187200,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rounding-003",
+  "group": "rounding",
+  "note": "salary 1275006: income not a multiple of 10",
+  "input": {
+   "gross_salary": 1275006,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1200010,
+   "new_tax": 10,
+   "old_taxable": 1225010,
+   "old_tax": 187200,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rounding-004",
+  "group": "rounding",
+  "note": "salary 975003: income not a multiple of 10",
+  "input": {
+   "gross_salary": 975003,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 900000,
+   "new_tax": 0,
+   "old_taxable": 925000,
+   "old_tax": 101400,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rounding-005",
+  "group": "rounding",
+  "note": "salary 1137777: income not a multiple of 10",
+  "input": {
+   "gross_salary": 1137777,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 1062780,
+   "new_tax": 0,
+   "old_taxable": 1087780,
+   "old_tax": 144390,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "rounding-006",
+  "group": "rounding",
+  "note": "salary 2333333: income not a multiple of 10",
+  "input": {
+   "gross_salary": 2333333,
+   "age": 30
+  },
+  "expected": {
+   "new_taxable": 2258330,
+   "new_tax": 275170,
+   "old_taxable": 2283330,
+   "old_tax": 517400,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-001",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 1097500,
+   "age": 25,
+   "basic_da": 548750,
+   "hra_received": 274375,
+   "rent_paid": 462000,
+   "metro": true,
+   "health_ins_self": 32000
+  },
+  "expected": {
+   "new_taxable": 1022500,
+   "new_tax": 0,
+   "old_taxable": 748130,
+   "old_tax": 64610,
+   "hra_exempt": 274375,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-002",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 2294500,
+   "age": 38,
+   "basic_da": 917800,
+   "hra_received": 367120,
+   "rent_paid": 564000,
+   "metro": false,
+   "sec80c": 150000,
+   "nps_80ccd_1b": 25000,
+   "home_loan_interest": 240000
+  },
+  "expected": {
+   "new_taxable": 2219500,
+   "new_tax": 265070,
+   "old_taxable": 1502380,
+   "old_tax": 273740,
+   "hra_exempt": 367120,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-003",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 1435500,
+   "age": 61,
+   "basic_da": 574200,
+   "hra_received": 229680,
+   "rent_paid": 570000,
+   "metro": false,
+   "sec80c": 100000,
+   "nps_80ccd_1b": 25000,
+   "health_ins_self": 20000,
+   "home_loan_interest": 160000
+  },
+  "expected": {
+   "new_taxable": 1360500,
+   "new_tax": 87440,
+   "old_taxable": 850820,
+   "old_tax": 83370,
+   "hra_exempt": 229680,
+   "recommended": "old"
+  }
+ },
+ {
+  "id": "mixed-004",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 4518000,
+   "age": 61,
+   "basic_da": 1807200,
+   "hra_received": 722880,
+   "rent_paid": 432000,
+   "metro": true,
+   "sec80c": 150000,
+   "health_ins_self": 20000
+  },
+  "expected": {
+   "new_taxable": 4443000,
+   "new_tax": 949420,
+   "old_taxable": 4046720,
+   "old_tax": 1064980,
+   "hra_exempt": 251280,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-005",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 2841500,
+   "age": 67,
+   "basic_da": 1420750,
+   "sec80c": 100000,
+   "nps_80ccd_1b": 50000
+  },
+  "expected": {
+   "new_taxable": 2766500,
+   "new_tax": 426350,
+   "old_taxable": 2641500,
+   "old_tax": 626550,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-006",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 1260000,
+   "age": 61,
+   "basic_da": 504000,
+   "health_ins_self": 12000
+  },
+  "expected": {
+   "new_taxable": 1185000,
+   "new_tax": 0,
+   "old_taxable": 1198000,
+   "old_tax": 176180,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-007",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 891500,
+   "age": 61,
+   "basic_da": 356600,
+   "sec80c": 100000
+  },
+  "expected": {
+   "new_taxable": 816500,
+   "new_tax": 0,
+   "old_taxable": 741500,
+   "old_tax": 60630,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-008",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 3510000,
+   "age": 25,
+   "basic_da": 1755000,
+   "hra_received": 877500,
+   "rent_paid": 498000,
+   "metro": true,
+   "sec80c": 100000,
+   "health_ins_self": 25000
+  },
+  "expected": {
+   "new_taxable": 3435000,
+   "new_tax": 634920,
+   "old_taxable": 3012500,
+   "old_tax": 744900,
+   "hra_exempt": 322500,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-009",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 8552500,
+   "age": 25,
+   "basic_da": 3421000,
+   "sec80c": 50000,
+   "health_ins_self": 32000,
+   "health_ins_parents": 18000,
+   "parents_senior": true
+  },
+  "expected": {
+   "new_taxable": 8477500,
+   "new_tax": 2429000,
+   "old_taxable": 8409500,
+   "old_tax": 2671640,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-010",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 1884000,
+   "age": 30,
+   "basic_da": 942000,
+   "sec80c": 150000,
+   "nps_80ccd_1b": 50000,
+   "health_ins_self": 20000
+  },
+  "expected": {
+   "new_taxable": 1809000,
+   "new_tax": 168270,
+   "old_taxable": 1614000,
+   "old_tax": 308570,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-011",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 453500,
+   "age": 38,
+   "basic_da": 181400,
+   "hra_received": 90700,
+   "rent_paid": 156000,
+   "metro": false,
+   "sec80c": 200000,
+   "health_ins_self": 25000,
+   "home_loan_interest": 160000
+  },
+  "expected": {
+   "new_taxable": 378500,
+   "new_tax": 0,
+   "old_taxable": 0,
+   "old_tax": 0,
+   "hra_exempt": 72560,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-012",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 8514500,
+   "age": 82,
+   "basic_da": 4257250,
+   "hra_received": 2128625,
+   "rent_paid": 336000,
+   "metro": false,
+   "sec80c": 100000,
+   "health_ins_self": 12000,
+   "health_ins_parents": 18000,
+   "parents_senior": true
+  },
+  "expected": {
+   "new_taxable": 8439500,
+   "new_tax": 2415960,
+   "old_taxable": 8334500,
+   "old_tax": 2631600,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-013",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 6047500,
+   "age": 30,
+   "basic_da": 3023750,
+   "sec80c": 100000
+  },
+  "expected": {
+   "new_taxable": 5972500,
+   "new_tax": 1569280,
+   "old_taxable": 5897500,
+   "old_tax": 1809520,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-014",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 3526500,
+   "age": 61,
+   "basic_da": 1763250,
+   "hra_received": 881625,
+   "rent_paid": 366000,
+   "metro": true,
+   "sec80c": 100000,
+   "health_ins_parents": 30000,
+   "parents_senior": true,
+   "home_loan_interest": 90000
+  },
+  "expected": {
+   "new_taxable": 3451500,
+   "new_tax": 640070,
+   "old_taxable": 3066830,
+   "old_tax": 759250,
+   "hra_exempt": 189675,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-015",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 855500,
+   "age": 38,
+   "basic_da": 427750,
+   "sec80c": 100000,
+   "nps_80ccd_1b": 25000,
+   "health_ins_self": 12000,
+   "health_ins_parents": 18000,
+   "parents_senior": true
+  },
+  "expected": {
+   "new_taxable": 780500,
+   "new_tax": 0,
+   "old_taxable": 650500,
+   "old_tax": 44300,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-016",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 2811000,
+   "age": 25,
+   "basic_da": 1405500,
+   "sec80c": 150000,
+   "home_loan_interest": 200000
+  },
+  "expected": {
+   "new_taxable": 2736000,
+   "new_tax": 416830,
+   "old_taxable": 2411000,
+   "old_tax": 557230,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-017",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 4516000,
+   "age": 38,
+   "basic_da": 2258000,
+   "hra_received": 903200,
+   "rent_paid": 156000,
+   "metro": false,
+   "sec80c": 200000,
+   "health_ins_self": 12000
+  },
+  "expected": {
+   "new_taxable": 4441000,
+   "new_tax": 948790,
+   "old_taxable": 4304000,
+   "old_tax": 1147850,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-018",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 663500,
+   "age": 82,
+   "basic_da": 265400,
+   "hra_received": 106160,
+   "rent_paid": 150000,
+   "metro": true,
+   "sec80c": 200000
+  },
+  "expected": {
+   "new_taxable": 588500,
+   "new_tax": 0,
+   "old_taxable": 357340,
+   "old_tax": 0,
+   "hra_exempt": 106160,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-019",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 1062500,
+   "age": 38,
+   "basic_da": 425000,
+   "hra_received": 212500,
+   "rent_paid": 690000,
+   "metro": true,
+   "sec80c": 50000
+  },
+  "expected": {
+   "new_taxable": 987500,
+   "new_tax": 0,
+   "old_taxable": 750000,
+   "old_tax": 65000,
+   "hra_exempt": 212500,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-020",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 3543500,
+   "age": 45,
+   "basic_da": 1417400,
+   "hra_received": 708700,
+   "rent_paid": 672000,
+   "metro": true
+  },
+  "expected": {
+   "new_taxable": 3468500,
+   "new_tax": 645370,
+   "old_taxable": 2963240,
+   "old_tax": 729530,
+   "hra_exempt": 530260,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-021",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 3505000,
+   "age": 30,
+   "basic_da": 1752500,
+   "sec80c": 200000
+  },
+  "expected": {
+   "new_taxable": 3430000,
+   "new_tax": 633360,
+   "old_taxable": 3305000,
+   "old_tax": 836160,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-022",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 4552500,
+   "age": 52,
+   "basic_da": 2276250,
+   "health_ins_parents": 45000,
+   "parents_senior": true
+  },
+  "expected": {
+   "new_taxable": 4477500,
+   "new_tax": 960180,
+   "old_taxable": 4457500,
+   "old_tax": 1195740,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-023",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 608500,
+   "age": 52,
+   "basic_da": 304250,
+   "hra_received": 121700,
+   "rent_paid": 396000,
+   "metro": true,
+   "sec80c": 50000,
+   "health_ins_self": 25000,
+   "home_loan_interest": 90000
+  },
+  "expected": {
+   "new_taxable": 533500,
+   "new_tax": 0,
+   "old_taxable": 271800,
+   "old_tax": 0,
+   "hra_exempt": 121700,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-024",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 1844000,
+   "age": 45,
+   "basic_da": 737600,
+   "sec80c": 100000,
+   "health_ins_self": 12000
+  },
+  "expected": {
+   "new_taxable": 1769000,
+   "new_tax": 159950,
+   "old_taxable": 1682000,
+   "old_tax": 329780,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-025",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 827000,
+   "age": 52,
+   "basic_da": 330800,
+   "sec80c": 150000,
+   "health_ins_self": 32000,
+   "health_ins_parents": 30000,
+   "parents_senior": true,
+   "home_loan_interest": 160000
+  },
+  "expected": {
+   "new_taxable": 752000,
+   "new_tax": 0,
+   "old_taxable": 412000,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-026",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 892500,
+   "age": 45,
+   "basic_da": 357000,
+   "sec80c": 100000,
+   "health_ins_self": 32000,
+   "home_loan_interest": 90000
+  },
+  "expected": {
+   "new_taxable": 817500,
+   "new_tax": 0,
+   "old_taxable": 627500,
+   "old_tax": 39520,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-027",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 1247500,
+   "age": 82,
+   "basic_da": 623750,
+   "hra_received": 311875,
+   "rent_paid": 132000,
+   "metro": false,
+   "nps_80ccd_1b": 25000
+  },
+  "expected": {
+   "new_taxable": 1172500,
+   "new_tax": 0,
+   "old_taxable": 1102880,
+   "old_tax": 136100,
+   "hra_exempt": 69625,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-028",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 1282500,
+   "age": 67,
+   "basic_da": 641250,
+   "health_ins_self": 32000
+  },
+  "expected": {
+   "new_taxable": 1207500,
+   "new_tax": 7800,
+   "old_taxable": 1200500,
+   "old_tax": 176960,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-029",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 8523500,
+   "age": 25,
+   "basic_da": 3409400,
+   "hra_received": 1363760,
+   "rent_paid": 306000,
+   "metro": false
+  },
+  "expected": {
+   "new_taxable": 8448500,
+   "new_tax": 2419050,
+   "old_taxable": 8473500,
+   "old_tax": 2693610,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-030",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 442500,
+   "age": 82,
+   "basic_da": 221250,
+   "sec80c": 200000,
+   "nps_80ccd_1b": 25000,
+   "health_ins_self": 20000
+  },
+  "expected": {
+   "new_taxable": 367500,
+   "new_tax": 0,
+   "old_taxable": 197500,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-031",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 1841500,
+   "age": 61,
+   "basic_da": 736600,
+   "hra_received": 294640,
+   "rent_paid": 300000,
+   "metro": false,
+   "sec80c": 100000,
+   "health_ins_self": 20000
+  },
+  "expected": {
+   "new_taxable": 1766500,
+   "new_tax": 159430,
+   "old_taxable": 1445160,
+   "old_tax": 253290,
+   "hra_exempt": 226340,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-032",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 495500,
+   "age": 67,
+   "basic_da": 198200,
+   "hra_received": 99100,
+   "rent_paid": 540000,
+   "metro": false,
+   "sec80c": 100000,
+   "nps_80ccd_1b": 50000,
+   "health_ins_parents": 30000,
+   "parents_senior": false
+  },
+  "expected": {
+   "new_taxable": 420500,
+   "new_tax": 0,
+   "old_taxable": 191220,
+   "old_tax": 0,
+   "hra_exempt": 79280,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-033",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 1811500,
+   "age": 25,
+   "basic_da": 905750,
+   "hra_received": 362300,
+   "rent_paid": 660000,
+   "metro": true,
+   "health_ins_self": 12000,
+   "health_ins_parents": 45000,
+   "parents_senior": true
+  },
+  "expected": {
+   "new_taxable": 1736500,
+   "new_tax": 153190,
+   "old_taxable": 1342200,
+   "old_tax": 223770,
+   "hra_exempt": 362300,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-034",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 1608000,
+   "age": 45,
+   "basic_da": 643200,
+   "hra_received": 321600,
+   "rent_paid": 546000,
+   "metro": false,
+   "sec80c": 50000,
+   "nps_80ccd_1b": 50000
+  },
+  "expected": {
+   "new_taxable": 1533000,
+   "new_tax": 114350,
+   "old_taxable": 1200720,
+   "old_tax": 179620,
+   "hra_exempt": 257280,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-035",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 2883000,
+   "age": 52,
+   "basic_da": 1441500,
+   "hra_received": 576600,
+   "rent_paid": 168000,
+   "metro": true
+  },
+  "expected": {
+   "new_taxable": 2808000,
+   "new_tax": 439300,
+   "old_taxable": 2809150,
+   "old_tax": 681450,
+   "hra_exempt": 23850,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-036",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 4532500,
+   "age": 67,
+   "basic_da": 1813000,
+   "hra_received": 906500,
+   "rent_paid": 666000,
+   "metro": false,
+   "sec80c": 100000,
+   "health_ins_parents": 18000,
+   "parents_senior": false
+  },
+  "expected": {
+   "new_taxable": 4457500,
+   "new_tax": 953940,
+   "old_taxable": 3879800,
+   "old_tax": 1012900,
+   "hra_exempt": 484700,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-037",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 684000,
+   "age": 30,
+   "basic_da": 273600,
+   "sec80c": 200000,
+   "nps_80ccd_1b": 25000,
+   "home_loan_interest": 90000
+  },
+  "expected": {
+   "new_taxable": 609000,
+   "new_tax": 0,
+   "old_taxable": 369000,
+   "old_tax": 0,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-038",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 965500,
+   "age": 67,
+   "basic_da": 482750,
+   "hra_received": 193100,
+   "rent_paid": 138000,
+   "metro": false,
+   "sec80c": 100000,
+   "health_ins_self": 25000,
+   "home_loan_interest": 90000
+  },
+  "expected": {
+   "new_taxable": 890500,
+   "new_tax": 0,
+   "old_taxable": 610780,
+   "old_tax": 33440,
+   "hra_exempt": 89725,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-039",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 6069000,
+   "age": 61,
+   "basic_da": 3034500,
+   "hra_received": 1213800,
+   "rent_paid": 558000,
+   "metro": false,
+   "sec80c": 200000,
+   "home_loan_interest": 200000
+  },
+  "expected": {
+   "new_taxable": 5994000,
+   "new_tax": 1576660,
+   "old_taxable": 5414450,
+   "old_tax": 1640880,
+   "hra_exempt": 254550,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-040",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 1441500,
+   "age": 82,
+   "basic_da": 720750,
+   "hra_received": 360375,
+   "rent_paid": 156000,
+   "metro": false,
+   "sec80c": 200000,
+   "health_ins_self": 25000
+  },
+  "expected": {
+   "new_taxable": 1366500,
+   "new_tax": 88370,
+   "old_taxable": 1132580,
+   "old_tax": 145360,
+   "hra_exempt": 83925,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-041",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 606000,
+   "age": 82,
+   "basic_da": 303000,
+   "hra_received": 121200,
+   "rent_paid": 150000,
+   "metro": false,
+   "health_ins_parents": 45000,
+   "parents_senior": false
+  },
+  "expected": {
+   "new_taxable": 531000,
+   "new_tax": 0,
+   "old_taxable": 411300,
+   "old_tax": 0,
+   "hra_exempt": 119700,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-042",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 1288500,
+   "age": 61,
+   "basic_da": 515400,
+   "health_ins_self": 32000
+  },
+  "expected": {
+   "new_taxable": 1213500,
+   "new_tax": 14040,
+   "old_taxable": 1206500,
+   "old_tax": 178830,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-043",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 417000,
+   "age": 67,
+   "basic_da": 208500,
+   "hra_received": 104250,
+   "rent_paid": 522000,
+   "metro": true,
+   "sec80c": 150000,
+   "home_loan_interest": 200000
+  },
+  "expected": {
+   "new_taxable": 342000,
+   "new_tax": 0,
+   "old_taxable": 0,
+   "old_tax": 0,
+   "hra_exempt": 104250,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-044",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 8570500,
+   "age": 82,
+   "basic_da": 4285250,
+   "sec80c": 50000,
+   "health_ins_self": 12000,
+   "health_ins_parents": 18000,
+   "parents_senior": false
+  },
+  "expected": {
+   "new_taxable": 8495500,
+   "new_tax": 2435180,
+   "old_taxable": 8440500,
+   "old_tax": 2667980,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-045",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 981500,
+   "age": 52,
+   "basic_da": 392600,
+   "hra_received": 196300,
+   "rent_paid": 192000,
+   "metro": false,
+   "sec80c": 100000,
+   "health_ins_self": 20000,
+   "health_ins_parents": 18000,
+   "parents_senior": true
+  },
+  "expected": {
+   "new_taxable": 906500,
+   "new_tax": 0,
+   "old_taxable": 640760,
+   "old_tax": 42280,
+   "hra_exempt": 152740,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-046",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 6029000,
+   "age": 82,
+   "basic_da": 3014500,
+   "hra_received": 1507250,
+   "rent_paid": 192000,
+   "metro": false,
+   "sec80c": 50000,
+   "home_loan_interest": 160000
+  },
+  "expected": {
+   "new_taxable": 5954000,
+   "new_tax": 1562930,
+   "old_taxable": 5769000,
+   "old_tax": 1751120,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-047",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 2825500,
+   "age": 52,
+   "basic_da": 1130200,
+   "hra_received": 452080,
+   "rent_paid": 462000,
+   "metro": false,
+   "sec80c": 50000,
+   "health_ins_self": 25000,
+   "health_ins_parents": 45000,
+   "parents_senior": false,
+   "home_loan_interest": 160000
+  },
+  "expected": {
+   "new_taxable": 2750500,
+   "new_tax": 421360,
+   "old_taxable": 2166520,
+   "old_tax": 480950,
+   "hra_exempt": 348980,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-048",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 4564500,
+   "age": 82,
+   "basic_da": 1825800,
+   "sec80c": 50000,
+   "home_loan_interest": 200000
+  },
+  "expected": {
+   "new_taxable": 4489500,
+   "new_tax": 963920,
+   "old_taxable": 4264500,
+   "old_tax": 1122520,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-049",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 1664000,
+   "age": 82,
+   "basic_da": 665600,
+   "hra_received": 266240,
+   "rent_paid": 462000,
+   "metro": false,
+   "nps_80ccd_1b": 50000,
+   "health_ins_parents": 30000,
+   "parents_senior": true
+  },
+  "expected": {
+   "new_taxable": 1589000,
+   "new_tax": 123080,
+   "old_taxable": 1267760,
+   "old_tax": 187540,
+   "hra_exempt": 266240,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-050",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 618000,
+   "age": 82,
+   "basic_da": 247200,
+   "hra_received": 98880,
+   "rent_paid": 426000,
+   "metro": false,
+   "sec80c": 50000,
+   "home_loan_interest": 240000
+  },
+  "expected": {
+   "new_taxable": 543000,
+   "new_tax": 0,
+   "old_taxable": 219120,
+   "old_tax": 0,
+   "hra_exempt": 98880,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-051",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 2243000,
+   "age": 30,
+   "basic_da": 1121500,
+   "hra_received": 560750,
+   "rent_paid": 552000,
+   "metro": true,
+   "health_ins_self": 32000
+  },
+  "expected": {
+   "new_taxable": 2168000,
+   "new_tax": 251680,
+   "old_taxable": 1728150,
+   "old_tax": 344180,
+   "hra_exempt": 439850,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-052",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 8577500,
+   "age": 52,
+   "basic_da": 4288750,
+   "sec80c": 50000,
+   "health_ins_self": 25000,
+   "health_ins_parents": 30000,
+   "parents_senior": true,
+   "home_loan_interest": 90000
+  },
+  "expected": {
+   "new_taxable": 8502500,
+   "new_tax": 2437580,
+   "old_taxable": 8332500,
+   "old_tax": 2645210,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-053",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 8593000,
+   "age": 45,
+   "basic_da": 3437200,
+   "sec80c": 150000,
+   "health_ins_parents": 45000,
+   "parents_senior": true,
+   "home_loan_interest": 160000
+  },
+  "expected": {
+   "new_taxable": 8518000,
+   "new_tax": 2442900,
+   "old_taxable": 8188000,
+   "old_tax": 2595620,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-054",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 2806500,
+   "age": 25,
+   "basic_da": 1403250,
+   "hra_received": 561300,
+   "rent_paid": 468000,
+   "metro": true,
+   "sec80c": 200000,
+   "health_ins_self": 20000
+  },
+  "expected": {
+   "new_taxable": 2731500,
+   "new_tax": 415430,
+   "old_taxable": 2258830,
+   "old_tax": 509750,
+   "hra_exempt": 327675,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-055",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 961500,
+   "age": 45,
+   "basic_da": 480750,
+   "hra_received": 240375,
+   "rent_paid": 432000,
+   "metro": true
+  },
+  "expected": {
+   "new_taxable": 886500,
+   "new_tax": 0,
+   "old_taxable": 671130,
+   "old_tax": 48600,
+   "hra_exempt": 240375,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-056",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 2859000,
+   "age": 61,
+   "basic_da": 1143600,
+   "sec80c": 50000,
+   "nps_80ccd_1b": 25000,
+   "health_ins_self": 12000
+  },
+  "expected": {
+   "new_taxable": 2784000,
+   "new_tax": 431810,
+   "old_taxable": 2722000,
+   "old_tax": 651660,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-057",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 4588500,
+   "age": 25,
+   "basic_da": 1835400,
+   "hra_received": 917700,
+   "rent_paid": 150000,
+   "metro": true,
+   "nps_80ccd_1b": 50000,
+   "health_ins_self": 12000,
+   "health_ins_parents": 30000,
+   "parents_senior": true
+  },
+  "expected": {
+   "new_taxable": 4513500,
+   "new_tax": 971410,
+   "old_taxable": 4446500,
+   "old_tax": 1192310,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-058",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 1800000,
+   "age": 67,
+   "basic_da": 720000,
+   "hra_received": 360000,
+   "rent_paid": 684000,
+   "metro": false,
+   "sec80c": 150000,
+   "home_loan_interest": 160000
+  },
+  "expected": {
+   "new_taxable": 1725000,
+   "new_tax": 150800,
+   "old_taxable": 1152000,
+   "old_tax": 161820,
+   "hra_exempt": 288000,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-059",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 2280000,
+   "age": 67,
+   "basic_da": 912000,
+   "sec80c": 200000,
+   "nps_80ccd_1b": 25000,
+   "health_ins_self": 12000
+  },
+  "expected": {
+   "new_taxable": 2205000,
+   "new_tax": 261300,
+   "old_taxable": 2043000,
+   "old_tax": 439820,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-060",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 2275500,
+   "age": 25,
+   "basic_da": 1137750,
+   "hra_received": 568875,
+   "rent_paid": 312000,
+   "metro": false,
+   "sec80c": 100000
+  },
+  "expected": {
+   "new_taxable": 2200500,
+   "new_tax": 260130,
+   "old_taxable": 1927280,
+   "old_tax": 406310,
+   "hra_exempt": 198225,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-061",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 8511000,
+   "age": 30,
+   "basic_da": 4255500,
+   "nps_80ccd_1b": 25000
+  },
+  "expected": {
+   "new_taxable": 8436000,
+   "new_tax": 2414760,
+   "old_taxable": 8436000,
+   "old_tax": 2680740,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-062",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 452000,
+   "age": 45,
+   "basic_da": 226000,
+   "hra_received": 90400,
+   "rent_paid": 120000,
+   "metro": true,
+   "sec80c": 150000,
+   "health_ins_self": 32000,
+   "health_ins_parents": 18000,
+   "parents_senior": true
+  },
+  "expected": {
+   "new_taxable": 377000,
+   "new_tax": 0,
+   "old_taxable": 118600,
+   "old_tax": 0,
+   "hra_exempt": 90400,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-063",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 1251500,
+   "age": 45,
+   "basic_da": 625750,
+   "hra_received": 312875,
+   "rent_paid": 282000,
+   "metro": false,
+   "sec80c": 200000,
+   "health_ins_self": 25000,
+   "home_loan_interest": 240000
+  },
+  "expected": {
+   "new_taxable": 1176500,
+   "new_tax": 0,
+   "old_taxable": 607080,
+   "old_tax": 35270,
+   "hra_exempt": 219425,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-064",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 2219500,
+   "age": 30,
+   "basic_da": 887800,
+   "sec80c": 200000,
+   "health_ins_parents": 30000,
+   "parents_senior": false
+  },
+  "expected": {
+   "new_taxable": 2144500,
+   "new_tax": 245570,
+   "old_taxable": 1994500,
+   "old_tax": 427280,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-065",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 1823500,
+   "age": 38,
+   "basic_da": 729400,
+   "hra_received": 364700,
+   "rent_paid": 324000,
+   "metro": false,
+   "nps_80ccd_1b": 25000,
+   "health_ins_self": 20000
+  },
+  "expected": {
+   "new_taxable": 1748500,
+   "new_tax": 155690,
+   "old_taxable": 1477440,
+   "old_tax": 265960,
+   "hra_exempt": 251060,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-066",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 2249000,
+   "age": 52,
+   "basic_da": 1124500,
+   "sec80c": 50000
+  },
+  "expected": {
+   "new_taxable": 2174000,
+   "new_tax": 253240,
+   "old_taxable": 2149000,
+   "old_tax": 475490,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-067",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 951500,
+   "age": 61,
+   "basic_da": 475750,
+   "sec80c": 150000,
+   "health_ins_parents": 30000,
+   "parents_senior": true
+  },
+  "expected": {
+   "new_taxable": 876500,
+   "new_tax": 0,
+   "old_taxable": 721500,
+   "old_tax": 56470,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-068",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 1695500,
+   "age": 52,
+   "basic_da": 847750,
+   "sec80c": 100000,
+   "nps_80ccd_1b": 25000,
+   "home_loan_interest": 200000
+  },
+  "expected": {
+   "new_taxable": 1620500,
+   "new_tax": 129060,
+   "old_taxable": 1320500,
+   "old_tax": 217000,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-069",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 1222500,
+   "age": 45,
+   "basic_da": 611250,
+   "hra_received": 244500,
+   "rent_paid": 246000,
+   "metro": false,
+   "sec80c": 150000,
+   "nps_80ccd_1b": 25000,
+   "health_ins_parents": 45000,
+   "parents_senior": true
+  },
+  "expected": {
+   "new_taxable": 1147500,
+   "new_tax": 0,
+   "old_taxable": 767630,
+   "old_tax": 68670,
+   "hra_exempt": 184875,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-070",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 6002000,
+   "age": 38,
+   "basic_da": 3001000,
+   "sec80c": 50000
+  },
+  "expected": {
+   "new_taxable": 5927000,
+   "new_tax": 1553670,
+   "old_taxable": 5902000,
+   "old_tax": 1811070,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-071",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 4564500,
+   "age": 30,
+   "basic_da": 2282250,
+   "hra_received": 1141125,
+   "rent_paid": 528000,
+   "metro": true,
+   "sec80c": 100000,
+   "nps_80ccd_1b": 50000,
+   "health_ins_self": 12000
+  },
+  "expected": {
+   "new_taxable": 4489500,
+   "new_tax": 963920,
+   "old_taxable": 4052730,
+   "old_tax": 1069450,
+   "hra_exempt": 299775,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-072",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 1227000,
+   "age": 45,
+   "basic_da": 613500,
+   "hra_received": 245400,
+   "rent_paid": 312000,
+   "metro": false,
+   "sec80c": 100000,
+   "health_ins_self": 25000
+  },
+  "expected": {
+   "new_taxable": 1152000,
+   "new_tax": 0,
+   "old_taxable": 806600,
+   "old_tax": 76770,
+   "hra_exempt": 245400,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-073",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 6085000,
+   "age": 30,
+   "basic_da": 3042500,
+   "sec80c": 50000,
+   "health_ins_self": 20000,
+   "health_ins_parents": 18000,
+   "parents_senior": true
+  },
+  "expected": {
+   "new_taxable": 6010000,
+   "new_tax": 1582150,
+   "old_taxable": 5947000,
+   "old_tax": 1826510,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-074",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 1204500,
+   "age": 45,
+   "basic_da": 602250,
+   "hra_received": 240900,
+   "rent_paid": 156000,
+   "metro": true,
+   "sec80c": 50000,
+   "health_ins_self": 25000
+  },
+  "expected": {
+   "new_taxable": 1129500,
+   "new_tax": 0,
+   "old_taxable": 983730,
+   "old_tax": 113620,
+   "hra_exempt": 95775,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-075",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 8570000,
+   "age": 25,
+   "basic_da": 4285000,
+   "hra_received": 2142500,
+   "rent_paid": 612000,
+   "metro": false,
+   "sec80c": 200000,
+   "health_ins_parents": 18000,
+   "parents_senior": false,
+   "home_loan_interest": 90000
+  },
+  "expected": {
+   "new_taxable": 8495000,
+   "new_tax": 2435000,
+   "old_taxable": 8078500,
+   "old_tax": 2558040,
+   "hra_exempt": 183500,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-076",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 498500,
+   "age": 52,
+   "basic_da": 249250,
+   "hra_received": 124625,
+   "rent_paid": 540000,
+   "metro": true,
+   "sec80c": 200000
+  },
+  "expected": {
+   "new_taxable": 423500,
+   "new_tax": 0,
+   "old_taxable": 173880,
+   "old_tax": 0,
+   "hra_exempt": 124625,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-077",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 607000,
+   "age": 67,
+   "basic_da": 242800
+  },
+  "expected": {
+   "new_taxable": 532000,
+   "new_tax": 0,
+   "old_taxable": 557000,
+   "old_tax": 22260,
+   "hra_exempt": 0,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-078",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 1828000,
+   "age": 45,
+   "basic_da": 914000,
+   "hra_received": 457000,
+   "rent_paid": 258000,
+   "metro": false,
+   "sec80c": 200000,
+   "nps_80ccd_1b": 50000,
+   "health_ins_self": 32000,
+   "home_loan_interest": 90000
+  },
+  "expected": {
+   "new_taxable": 1753000,
+   "new_tax": 156620,
+   "old_taxable": 1296400,
+   "old_tax": 209480,
+   "hra_exempt": 166600,
+   "recommended": "new"
+  }
+ },
+ {
+  "id": "mixed-079",
+  "group": "mixed",
+  "note": "seeded realistic profile",
+  "input": {
+   "gross_salary": 3530500,
+   "age": 25,
+   "basic_da": 1412200,
+   "hra_received": 564880,
+   "rent_paid": 534000,
+   "metro": false,
+   "sec80c": 100000
+  },
+  "expected": {
+   "new_taxable": 3455500,
+   "new_tax": 641320,
+   "old_taxable": 2987720,
+   "old_tax": 737170,
+   "hra_exempt": 392780,
+   "recommended": "new"
+  }
+ }
+]

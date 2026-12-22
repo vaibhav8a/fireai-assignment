@@ -18,4 +18,32 @@ pip install -r requirements.txt
 echo 'GEMINI_API_KEY=...' > .env
 ```
 
-(Work in progress: the one-command runner is added in a later commit.)
+## Reproduce every number
+
+```bash
+python run_all.py                  # replays recorded Gemini calls from llm_cache/, no key needed
+LLM_MODE=live python run_all.py    # makes any missing Gemini calls (needs GEMINI_API_KEY in .env)
+```
+
+`run_all.py` runs the Project A tests (engine vs oracle, official-calculator agreement), the official
+comparison and measurements for FY 2024-25 and FY 2025-26, then the Project B profile and measurement.
+Reports land in `project_a/reports/` and `project_b/reports/`. About 2 minutes without new LLM calls.
+
+LLM run size (environment variables, defaults in brackets):
+`GEMINI_MODEL` [gemini-2.5-flash], `A_LLM_CASES` [44], `A_DET_CASES` [5], `A_COMPILES` [3],
+`B_LLM_PER_TYPE` [20], `B_LLM_CLEAN` [260], `LLM_MIN_GAP_S` [6.5 s between calls, for free-tier RPM].
+
+## Layout
+
+| Path | What |
+|---|---|
+| `project_a/law/` | FY 2024-25 and FY 2025-26 law as YAML with clause ids, plus its JSON Schema |
+| `project_a/engine.py` | (a) rules engine with line-by-line clause trace |
+| `project_a/llm_variants.py` | (b) LLM at query time, (c) LLM-compiled config + review diff |
+| `project_a/parser.py` | plain-language extraction (LLM) + deterministic ask-or-answer policy |
+| `project_a/cases.py`, `tests/` | 230-case suite, independent oracle, invariants, official-calculator agreement |
+| `project_a/official.py`, `project_a/data/official_raw*.csv` | 124 runs of the official e-Filing calculator |
+| `project_b/fetch.py`, `project_b/profile.py` | NYC 311 2023 sample + full-year aggregates, profile and real defects |
+| `project_b/inject.py` | the 12 problem types, dev and held-out variants, with labels |
+| `project_b/detect_rules.py`, `detect_stats.py`, `detect_llm.py` | the three detector families |
+| `project_b/hybrid.py`, `project_b/measure.py` | hybrid pipeline and the scoring harness |

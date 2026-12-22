@@ -195,4 +195,4 @@ def respond(text: str, fy: str, *, repeat: int = 0, model: str | None = None) ->
 
 if __name__ == "__main__":
     import sys
-    print(json.dumps(respond(" ".join(sys.argv[1:]) or "Meri salary 12 lakh hai, age 30"), indent=1, default=str)[:4000])
+    print(json.dumps(respond(" ".join(sys.argv[1:]) or "Meri salary 12 lakh hai, age 30", "2024-25"), indent=1, default=str)[:4000])

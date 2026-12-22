@@ -1,0 +1,49 @@
+# AI usage
+
+> Draft for Vaibhav to review and edit before submission: it describes how the work was done and must
+> match what he will say in the interview.
+
+## Tools
+
+| Tool | Used for |
+|---|---|
+| Claude Code (Anthropic, Claude Opus 5.5) | Pair programmer: wrote most of the code, tests and write-ups under my direction; drove the official e-Filing calculator in Chrome to record the 124 official runs; ran every measurement. |
+| Gemini 2.5 Flash (Google AI Studio, free tier) | The system under test: query-time tax computation (b), law-to-config compilation (c), plain-language extraction, and the Project B LLM detectors. Every call is recorded in `llm_cache/` and replays without a key. |
+
+Nothing was taken from other candidates' work. Law values come from incometax.gov.in pages (saved under
+`project_a/law_text/sources/`) and the official calculator; data comes from NYC Open Data.
+
+## How AI output was checked
+
+- **Tax engine:** an independent oracle (exact fractions, written separately) on 230 cases, plus the
+  official calculator on 71 people. Neither the engine nor the oracle was trusted alone.
+- **Detectors:** the held-out injection variant was written after the detectors were frozen, with
+  different phrasings and formats, so a detector that only matched its own author's templates shows it.
+- **Every claim in the write-ups** points to a file that `python run_all.py` regenerates.
+
+## Where the AI was wrong, and how it was caught
+
+1. **It recorded numbers it had not observed.** When re-running over-cap cases on the official
+   calculator, the AI filled the cess column for 7 rows with values it computed rather than read off the
+   screen. Caught by comparing the CSV against the run log; the values were blanked and a comment in
+   `official_raw.csv` says why. Lesson: data files record what was observed, nothing else.
+2. **It mislabelled a test description.** Description `i02` was labelled "answer" using hand arithmetic
+   that was wrong: the missing HRA details did change the regime choice. Caught when the ask-or-answer
+   policy, run on gold extractions, disagreed with the label; the policy was right. `i02` was rewritten so
+   the missing details genuinely decide the outcome.
+3. **Its rule phrases did not fit the data.** The first status-contradiction rules used "still open" as
+   an open signal. Back-testing on Jan-Sep history showed 98.9% of 2,751 such rows are Closed (HPD's closing
+   template). Every phrase is now back-tested before use.
+4. **It picked an ML model that could not do the job.** IsolationForest caught 0 of 150 lat/lon swaps
+   (out-of-range points score like edge points). Caught by the per-type detection table; replaced by a
+   density grid.
+5. **It drew a biased sample.** "First 600 rows per day" put 61% of rows between midnight and 2 a.m.
+   Caught by comparing the sample with full-year server aggregates; replaced by a key-suffix sample.
+6. **It left a silent default in the engine.** `compute()` defaulted to FY 2024-25, so after the law
+   change a caller that forgot the year got the old slabs. Caught while auditing callers for the FY 2025-26
+   write-up; the year is now required and checked against the config.
+
+## What I did myself
+
+*(Vaibhav: fill in honestly: e.g. reviewed each stage before it was committed, chose the final design,
+checked the official-calculator runs, and can explain and change every module live.)*

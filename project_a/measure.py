@@ -70,7 +70,7 @@ def run_engine(cases, law, label):
     for c in cases:
         inp = TaxInput(**c["input"])
         t0 = time.perf_counter()
-        r = compute(inp, law=law)
+        r = compute(inp, law["fy"], law)
         lat.append(time.perf_counter() - t0)
         e, n_, ro = score(r.new.tax_payable, r.old.tax_payable, r.recommended, c["expected"])
         exact += e; near += n_; rec_ok += ro; traced += r.new.verify() and r.old.verify()
@@ -78,7 +78,7 @@ def run_engine(cases, law, label):
             failures.append({"id": c["id"], "note": c["note"], "got": [r.new.tax_payable, r.old.tax_payable],
                              "expected": [c["expected"]["new_tax"], c["expected"]["old_tax"]]})
     det_cases = cases[:10]
-    det = all(len({json.dumps(compute(TaxInput(**c["input"]), law=law).as_dict(), default=str) for _ in range(REPEATS)}) == 1
+    det = all(len({json.dumps(compute(TaxInput(**c["input"]), law["fy"], law).as_dict(), default=str) for _ in range(REPEATS)}) == 1
               for c in det_cases)
     n = len(cases)
     return {"implementation": label, "cases": n, "exact_pct": pct(exact, n), "within_10_pct": pct(near, n),

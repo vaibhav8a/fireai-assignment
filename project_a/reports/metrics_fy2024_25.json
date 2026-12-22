@@ -10,8 +10,8 @@
    "traceable_pct": 100.0,
    "deterministic_pct": 100.0,
    "latency": {
-    "median_ms": 0.22,
-    "p95_ms": 0.405
+    "median_ms": 0.237,
+    "p95_ms": 0.437
    },
    "llm_cost_per_1000_usd": 0.0,
    "failures": [],

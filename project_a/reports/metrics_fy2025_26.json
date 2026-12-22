@@ -1,0 +1,29 @@
+{
+ "fy": "2025-26",
+ "implementations": [
+  {
+   "implementation": "(a) hand-coded rules",
+   "cases": 230,
+   "exact_pct": 100.0,
+   "within_10_pct": 100.0,
+   "recommendation_pct": 100.0,
+   "traceable_pct": 100.0,
+   "deterministic_pct": 100.0,
+   "latency": {
+    "median_ms": 0.247,
+    "p95_ms": 0.453
+   },
+   "llm_cost_per_1000_usd": 0.0,
+   "failures": [],
+   "n_failures": 0
+  },
+  {
+   "implementation": "(b) LLM at query time",
+   "status": "not run: no cached response for a_query_2025-26/e93e6b047b78f71cd4f7937f and no GEMINI_API_KEY"
+  },
+  {
+   "implementation": "(c) LLM-compiled rules",
+   "status": "not run: no cached response for a_compile_2025-26/343d9b0d6029278e6e369a66 and no GEMINI_API_KEY"
+  }
+ ]
+}

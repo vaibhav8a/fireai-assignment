@@ -54,7 +54,7 @@ def facts_for(inp: TaxInput) -> str:
     return json.dumps(d)
 
 
-def query_time(inp: TaxInput, fy: str = "2024-25", *, repeat: int = 0, model: str | None = None,
+def query_time(inp: TaxInput, fy: str, *, repeat: int = 0, model: str | None = None,
                temperature: float = 0.0):
     law_text = (LAW_TEXT / f"fy{fy.replace('-', '_')}.md").read_text()
     prompt = Q_PROMPT.format(fy=fy, law=law_text, facts=facts_for(inp))
@@ -102,7 +102,7 @@ RULES ({fy}):
 {law}"""
 
 
-def compile_law(fy: str = "2024-25", *, repeat: int = 0, model: str | None = None) -> tuple[dict, llm.LLMResult]:
+def compile_law(fy: str, *, repeat: int = 0, model: str | None = None) -> tuple[dict, llm.LLMResult]:
     law_text = (LAW_TEXT / f"fy{fy.replace('-', '_')}.md").read_text()
     schema = (LAW_DIR / "schema.json").read_text()
     res = llm.call(C_PROMPT.format(schema=schema, fy=fy, law=law_text), system=C_SYSTEM,
@@ -157,7 +157,7 @@ def review_diff(cfg: dict, ref: dict, path: str = "") -> list[str]:
     return out
 
 
-def compile_and_review(fy: str = "2024-25", *, repeat: int = 0, model: str | None = None) -> dict:
+def compile_and_review(fy: str, *, repeat: int = 0, model: str | None = None) -> dict:
     cfg, res = compile_law(fy, repeat=repeat, model=model)
     errs = validate(cfg)
     ref = load_law(fy)

@@ -107,7 +107,7 @@ def _hra_options(base: dict, metro_opts) -> list[dict]:
     return opts + [best]
 
 
-def decide(ex: dict, fy: str = "2024-25") -> dict:
+def decide(ex: dict, fy: str) -> dict:
     law = load_law(fy)
     conflicts = {c["field"]: c["values"] for c in ex.get("conflicts", []) if c.get("field") in FIELDS}
     unknown_amounts = [f for f in ex.get("mentioned_without_amount") or [] if f in FIELDS]
@@ -177,15 +177,15 @@ def decide(ex: dict, fy: str = "2024-25") -> dict:
     return {"action": "answer", "input": asdict(inp), "assumptions": assumptions}
 
 
-def respond(text: str, *, repeat: int = 0, model: str | None = None) -> dict:
+def respond(text: str, fy: str, *, repeat: int = 0, model: str | None = None) -> dict:
     ex, res = extract(text, repeat=repeat, model=model)
-    d = decide(ex)
+    d = decide(ex, fy)
     d["extraction"] = ex
     d["llm"] = {"input_tokens": res.input_tokens, "output_tokens": res.output_tokens,
                 "latency_s": res.latency_s, "cost_usd": res.cost_usd, "cached": res.cached}
     if d["action"] == "answer":
-        law = load_law()
-        r = compute(TaxInput(**d["input"]), law=law)
+        law = load_law(fy)
+        r = compute(TaxInput(**d["input"]), fy, law)
         d["result"] = r.as_dict()
         d["text"] = ("Assumptions: " + "; ".join(d["assumptions"]) + ".\n\n" if d["assumptions"] else "") + render(r, law)
     else:

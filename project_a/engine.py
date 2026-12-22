@@ -98,7 +98,7 @@ class Result:
 
 
 @lru_cache(maxsize=None)
-def load_law(fy: str = "2024-25", path: str | None = None) -> dict:
+def load_law(fy: str, path: str | None = None) -> dict:
     p = Path(path) if path else LAW_DIR / f"fy{fy.replace('-', '_')}.yaml"
     return yaml.safe_load(p.read_text())
 
@@ -293,8 +293,11 @@ def break_even_extra_deduction(inp: TaxInput, law: dict, new_tax: int) -> int | 
     return hi
 
 
-def compute(inp: TaxInput, fy: str = "2024-25", law: dict | None = None) -> Result:
+def compute(inp: TaxInput, fy: str, law: dict | None = None) -> Result:
+    """fy is required: a default year silently computed the old law after the FY 2025-26 change."""
     law = law or load_law(fy)
+    if law["fy"] != fy:
+        raise ValueError(f"law config is for FY {law['fy']} but FY {fy} was requested")
     new, old = compute_new(inp, law), compute_old(inp, law)
     if old.tax_payable < new.tax_payable:
         rec, saving = "old", new.tax_payable - old.tax_payable
@@ -338,4 +341,4 @@ if __name__ == "__main__":
     demo = TaxInput(gross_salary=1800000, age=32, basic_da=720000, hra_received=360000, rent_paid=300000,
                     metro=True, sec80c=150000, nps_80ccd_1b=50000, health_ins_self=22000,
                     health_ins_parents=38000, parents_senior=True, home_loan_interest=0)
-    print(render(compute(demo, law=law), law))
+    print(render(compute(demo, law["fy"], law), law))

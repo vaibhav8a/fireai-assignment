@@ -95,7 +95,7 @@ So "I pay rent but don't know my HRA" gets an answer when the new regime wins an
   ("Salary 8 lakh hai yaar, 25 saal ka hoon, kuch bhi deduction nahi") gave 5 different ones. They differed
   only in whether unmentioned deductions were 0 or empty; salary and age were the same, and all 5 led to the
   same answer, because the decision reruns the engine over whatever is left unknown.
-- **Two bugs the live run found** (both in `AI_USAGE.md`): Gemini sometimes returns amounts as words
+- **Two bugs the live run found:** Gemini sometimes returns amounts as words
   ("1.5 lakh a month"), which crashed the parser until `to_amount()`; and an ambiguous prompt line made
   Gemini cap every age at 60, which gave an 81-year-old the wrong answer until it was reworded.
 

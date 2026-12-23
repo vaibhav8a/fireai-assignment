@@ -7,7 +7,7 @@ rule is the right tool, where an LLM earns its cost, and where the answer is bot
 - `project_b/`: data-quality layer for NYC 311 service requests (2023)
 - `common/llm.py`: Gemini client with a replayable cache (`llm_cache/`) so every number reproduces without an API key
 
-Write-ups: `RESULTS_A.md`, `RESULTS_B.md`, `DECISION_MATRIX.md`, `AI_USAGE.md`.
+Write-ups: `RESULTS_A.md`, `RESULTS_B.md`, `DECISION_MATRIX.md`.
 
 ## Setup
 

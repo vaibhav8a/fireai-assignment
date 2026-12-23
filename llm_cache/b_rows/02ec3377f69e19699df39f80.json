@@ -1,0 +1,16 @@
+{
+ "namespace": "b_rows",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"flags\": [\n    {\n      \"id\": \"r2\",\n      \"problem\": \"latlon_swap\",\n      \"explanation\": \"The latitude field has an invalid value of -74.02704542294424.\"\n    },\n    {\n      \"id\": \"r3\",\n      \"problem\": \"zip_borough_mismatch\",\n      \"explanation\": \"The incident_zip 11432 does not belong to the borough BROOKLYN.\"\n    },\n    {\n      \"id\": \"r4\",\n      \"problem\": \"date_format_switch\",\n      \"explanation\": \"The created_date field has the value 11/02/2023 06:50:03 PM, which is not in ISO 8601 format.\"\n    },\n    {\n      \"id\": \"r23\",\n      \"problem\": \"date_format_switch\",\n      \"explanation\": \"The created_date field has the value 11/29/2023 09:48:51 AM, which is not in ISO 8601 format.\"\n    },\n    {\n      \"id\": \"r24\",\n      \"problem\": \"pii_in_text\",\n      \"explanation\": \"The resolution_description field contains the private person's name Wei Okafor and a phone number.\"\n    }\n  ]\n}",
+ "input_tokens": 5876,
+ "output_tokens": 332,
+ "latency_s": 4.019,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:01:12+0530",
+ "prompt_sha": "b41509f77e530a8e",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

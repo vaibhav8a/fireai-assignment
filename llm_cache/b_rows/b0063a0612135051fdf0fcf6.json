@@ -1,0 +1,16 @@
+{
+ "namespace": "b_rows",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"flags\": [\n    {\n      \"id\": \"r1\",\n      \"problem\": \"zip_borough_mismatch\",\n      \"explanation\": \"The incident_zip 11226 is located in Brooklyn, but the stated borough is MANHATTAN.\"\n    },\n    {\n      \"id\": \"r2\",\n      \"problem\": \"latlon_swap\",\n      \"explanation\": \"The latitude -73.90694547864376 and longitude 40.90212707630863 are swapped.\"\n    },\n    {\n      \"id\": \"r3\",\n      \"problem\": \"pii_in_text\",\n      \"explanation\": \"The resolution_description contains the personal name 'Priya Gonzalez' and a phone number '930-821-1194'.\"\n    },\n    {\n      \"id\": \"r7\",\n      \"problem\": \"date_format_switch\",\n      \"explanation\": \"The created_date '11/05/2023 07:36:27 PM' is not in ISO 8601 format.\"\n    },\n    {\n      \"id\": \"r11\",\n      \"problem\": \"date_format_switch\",\n      \"explanation\": \"The created_date '10/02/2023 01:10:31 PM' is not in ISO 8601 format.\"\n    },\n    {\n      \"id\": \"r15\",\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"The closed_date '2023-12-17T10:42:35.000' is earlier than the created_date '2023-12-21T07:58:35.000'.\"\n    },\n    {\n      \"id\": \"r19\",\n      \"problem\": \"zip_borough_mismatch\",\n      \"explanation\": \"The incident_zip 11201 is located in Brooklyn, but the stated borough is MANHATTAN.\"\n    }\n  ]\n}",
+ "input_tokens": 5899,
+ "output_tokens": 507,
+ "latency_s": 1.68,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:01:18+0530",
+ "prompt_sha": "9ecacf4a946830f8",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

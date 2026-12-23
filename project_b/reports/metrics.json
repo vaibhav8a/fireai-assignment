@@ -173,7 +173,7 @@
      ]
     },
     "clean_batch_flag_rate": 0.0058,
-    "throughput_rows_per_s": 105327,
+    "throughput_rows_per_s": 104897,
     "cost_per_million_rows_usd": 0.0001,
     "batch_flags": {
      "clean": [
@@ -460,7 +460,7 @@
      ]
     },
     "clean_batch_flag_rate": 0.0043,
-    "throughput_rows_per_s": 7024,
+    "throughput_rows_per_s": 6957,
     "cost_per_million_rows_usd": 0.0016,
     "batch_flags": {
      "clean": [
@@ -578,7 +578,121 @@
    },
    {
     "family": "llm",
-    "status": "not run: no cached response for b_rows/b98b6e0ab83d54e41970086b and no GEMINI_API_KEY"
+    "model": "gemini-3.5-flash-lite",
+    "rows_reviewed": 400,
+    "calls": 21,
+    "rows": {
+     "per_type": {
+      "date_format_switch": {
+       "injected": 20,
+       "detected": 20,
+       "rate": 1.0
+      },
+      "latlon_swap": {
+       "injected": 20,
+       "detected": 19,
+       "rate": 0.95
+      },
+      "closed_before_created": {
+       "injected": 20,
+       "detected": 19,
+       "rate": 0.95
+      },
+      "zip_borough_mismatch": {
+       "injected": 20,
+       "detected": 15,
+       "rate": 0.75
+      },
+      "complaint_descriptor_mismatch": {
+       "injected": 20,
+       "detected": 5,
+       "rate": 0.25
+      },
+      "resolution_contradicts_status": {
+       "injected": 20,
+       "detected": 6,
+       "rate": 0.3
+      },
+      "pii_in_text": {
+       "injected": 20,
+       "detected": 20,
+       "rate": 1.0
+      }
+     },
+     "untouched_rows": 260,
+     "false_alarm_rows": 2,
+     "real_source_defects_found": 0,
+     "false_alarm_rate": 0.0077,
+     "false_alarms_by_problem": {
+      "closed_before_created": 2
+     },
+     "clarity_tp_mean": 1.97,
+     "examples": {
+      "closed_before_created": "closed_date '2023-12-18T03:03:20.000' is earlier than created_date '2023-12-21T18:48:20.000'.",
+      "complaint_descriptor_mismatch": "descriptor 'Lost and Found' does not describe the complaint_type 'PLUMBING'.",
+      "date_format_switch": "The created_date in field created_date is not in ISO 8601 format.",
+      "latlon_swap": "latitude '-73.92897158905042' and longitude '40.831387191331984' have their values swapped.",
+      "pii_in_text": "resolution_description contains the personal name Kevin Johnson and a phone number '222-707-1337'.",
+      "resolution_contradicts_status": "resolution_description states 'This complaint is still open' while status is 'Closed'.",
+      "zip_borough_mismatch": "incident_zip '11432' is located in Queens, not Bronx."
+     }
+    },
+    "batch": {
+     "detected": {
+      "rows:null_spike_agency:descriptor:DSNY": false,
+      "schema_rename:renamed_or_dropped_column:complaint_type": true,
+      "schema_rename:renamed_or_dropped_column:resolution_action_updated_date": false,
+      "schema_type:type_change:incident_zip": false,
+      "schema_type:type_change:latitude": false
+     },
+     "rate": 0.2,
+     "false_batch_alarms_on_clean": 2,
+     "other_batch_alarms": [
+      {
+       "batch": "clean",
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "resolution_description",
+       "explanation": "The null rate for resolution_description in EDC surged from 12.1% in the historical data to 53.3% in today's batch."
+      },
+      {
+       "batch": "clean",
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "closed_date",
+       "explanation": "The null rate for closed_date in EDC spiked from 12.1% historically to 53.3% in today's batch."
+      }
+     ]
+    },
+    "throughput_rows_per_s": 6.76,
+    "cost_per_million_rows_usd": 112.34,
+    "tokens_per_row": 246.1,
+    "batch_flags": {
+     "clean": [
+      {
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "resolution_description",
+       "explanation": "The null rate for resolution_description in EDC surged from 12.1% in the historical data to 53.3% in today's batch."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "closed_date",
+       "explanation": "The null rate for closed_date in EDC spiked from 12.1% historically to 53.3% in today's batch."
+      }
+     ],
+     "schema_rename": [
+      {
+       "problem": "renamed_or_dropped_column",
+       "column": "complaint_type",
+       "explanation": "The contract column 'complaint_type' was renamed to 'Complaint Type' in the batch data."
+      }
+     ],
+     "schema_type": [],
+     "rows": []
+    },
+    "note": "null spike row credit only via the batch-level null-rate review; duplicates are cross-row and not attempted"
    },
    {
     "family": "hybrid (no LLM)",
@@ -750,8 +864,8 @@
       }
      ]
     },
-    "throughput_rows_per_s": 6943,
-    "cost_per_million_rows_usd": 0.0016,
+    "throughput_rows_per_s": 6674,
+    "cost_per_million_rows_usd": 0.0017,
     "llm_calls": 0,
     "llm_cost_usd": 0,
     "batch_flags": {
@@ -870,7 +984,291 @@
    },
    {
     "family": "hybrid",
-    "status": "LLM stage not run: no Gemini key or cache"
+    "llm_stage": "160 distinct unseen texts, 8 calls",
+    "rows": {
+     "per_type": {
+      "date_format_switch": {
+       "injected": 400,
+       "detected": 400,
+       "rate": 1.0
+      },
+      "latlon_swap": {
+       "injected": 150,
+       "detected": 150,
+       "rate": 1.0
+      },
+      "exact_duplicate": {
+       "injected": 150,
+       "detected": 150,
+       "rate": 1.0
+      },
+      "near_duplicate": {
+       "injected": 150,
+       "detected": 146,
+       "rate": 0.973
+      },
+      "closed_before_created": {
+       "injected": 150,
+       "detected": 150,
+       "rate": 1.0
+      },
+      "zip_borough_mismatch": {
+       "injected": 150,
+       "detected": 150,
+       "rate": 1.0
+      },
+      "complaint_descriptor_mismatch": {
+       "injected": 150,
+       "detected": 150,
+       "rate": 1.0
+      },
+      "resolution_contradicts_status": {
+       "injected": 150,
+       "detected": 150,
+       "rate": 1.0
+      },
+      "pii_in_text": {
+       "injected": 150,
+       "detected": 150,
+       "rate": 1.0
+      }
+     },
+     "untouched_rows": 17291,
+     "false_alarm_rows": 89,
+     "real_source_defects_found": 13,
+     "false_alarm_rate": 0.0051,
+     "false_alarms_by_problem": {
+      "near_duplicate": 69,
+      "complaint_descriptor_mismatch": 17,
+      "pii_in_text": 3
+     },
+     "clarity_tp_mean": 2.64,
+     "examples": {
+      "closed_before_created": "closed_date 2023-11-16T10:15:32.000 is before created_date 2023-11-23T15:23:32.000",
+      "complaint_descriptor_mismatch": "descriptor 'Air: Smoke, Vehicular (AA4)' is not an allowed descriptor for complaint type 'Illegal Parking'",
+      "date_format_switch": "created_date 11/10/2023 08:26:41 AM is not ISO-8601 (YYYY-MM-DDThh:mm:ss)",
+      "exact_duplicate": "identical to an earlier row in the batch (all columns equal)",
+      "latlon_swap": "latitude -73.81613606388518 / longitude 40.72603184536642 are outside NYC but valid NYC coordinates when swapped",
+      "near_duplicate": "same complaint, descriptor and address as another request within 30 minutes",
+      "pii_in_text": "resolution_description contains a phone: '501-739-3176'",
+      "resolution_contradicts_status": "this resolution text appeared 223 times in 2023 history and never (or <0.5%) with status 'Open'",
+      "zip_borough_mismatch": "ZIP 10314 belongs to STATEN ISLAND but borough is BROOKLYN"
+     }
+    },
+    "batch": {
+     "detected": {
+      "rows:null_spike_agency:descriptor:DSNY": true,
+      "schema_rename:renamed_or_dropped_column:complaint_type": true,
+      "schema_rename:renamed_or_dropped_column:resolution_action_updated_date": true,
+      "schema_type:type_change:incident_zip": true,
+      "schema_type:type_change:latitude": true
+     },
+     "rate": 1.0,
+     "false_batch_alarms_on_clean": 3,
+     "other_batch_alarms": [
+      {
+       "batch": "clean",
+       "problem": "null_spike_agency",
+       "agency": "DHS",
+       "column": "closed_date",
+       "explanation": "DHS: 'closed_date' missing in 69% of 297 rows vs 33.8% in history (z=13)."
+      },
+      {
+       "batch": "clean",
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "resolution_description",
+       "explanation": "EDC: 'resolution_description' missing in 53% of 396 rows vs 12.1% in history (z=25)."
+      },
+      {
+       "batch": "clean",
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "closed_date",
+       "explanation": "EDC: 'closed_date' missing in 53% of 396 rows vs 12.1% in history (z=25)."
+      },
+      {
+       "batch": "rows",
+       "problem": "null_spike_agency",
+       "agency": "DHS",
+       "column": "closed_date",
+       "explanation": "DHS: 'closed_date' missing in 69% of 302 rows vs 33.8% in history (z=13)."
+      },
+      {
+       "batch": "rows",
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "resolution_description",
+       "explanation": "EDC: 'resolution_description' missing in 53% of 401 rows vs 12.1% in history (z=25)."
+      },
+      {
+       "batch": "rows",
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "closed_date",
+       "explanation": "EDC: 'closed_date' missing in 53% of 401 rows vs 12.1% in history (z=25)."
+      },
+      {
+       "batch": "schema_rename",
+       "problem": "null_spike_agency",
+       "agency": "DHS",
+       "column": "closed_date",
+       "explanation": "DHS: 'closed_date' missing in 69% of 297 rows vs 33.8% in history (z=13)."
+      },
+      {
+       "batch": "schema_rename",
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "resolution_description",
+       "explanation": "EDC: 'resolution_description' missing in 53% of 396 rows vs 12.1% in history (z=25)."
+      },
+      {
+       "batch": "schema_rename",
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "closed_date",
+       "explanation": "EDC: 'closed_date' missing in 53% of 396 rows vs 12.1% in history (z=25)."
+      },
+      {
+       "batch": "schema_type",
+       "problem": "null_spike_agency",
+       "agency": "DHS",
+       "column": "closed_date",
+       "explanation": "DHS: 'closed_date' missing in 69% of 297 rows vs 33.8% in history (z=13)."
+      },
+      {
+       "batch": "schema_type",
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "resolution_description",
+       "explanation": "EDC: 'resolution_description' missing in 53% of 396 rows vs 12.1% in history (z=25)."
+      },
+      {
+       "batch": "schema_type",
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "closed_date",
+       "explanation": "EDC: 'closed_date' missing in 53% of 396 rows vs 12.1% in history (z=25)."
+      }
+     ]
+    },
+    "throughput_rows_per_s": 6755,
+    "cost_per_million_rows_usd": 1.5029,
+    "llm_calls": 8,
+    "llm_cost_usd": 0.03048,
+    "batch_flags": {
+     "clean": [
+      {
+       "problem": "null_spike_agency",
+       "agency": "DHS",
+       "column": "closed_date",
+       "explanation": "DHS: 'closed_date' missing in 69% of 297 rows vs 33.8% in history (z=13)."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "resolution_description",
+       "explanation": "EDC: 'resolution_description' missing in 53% of 396 rows vs 12.1% in history (z=25)."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "closed_date",
+       "explanation": "EDC: 'closed_date' missing in 53% of 396 rows vs 12.1% in history (z=25)."
+      }
+     ],
+     "rows": [
+      {
+       "problem": "date_format_switch",
+       "column": "created_date",
+       "explanation": "400 'created_date' values (2.0%) are not ISO-8601, e.g. '11/10/2023 08:26:41 AM'."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "DHS",
+       "column": "closed_date",
+       "explanation": "DHS: 'closed_date' missing in 69% of 302 rows vs 33.8% in history (z=13)."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "DSNY",
+       "column": "descriptor",
+       "explanation": "DSNY: 'descriptor' missing in 65% of 1709 rows vs 0.0% in history (z=599)."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "resolution_description",
+       "explanation": "EDC: 'resolution_description' missing in 53% of 401 rows vs 12.1% in history (z=25)."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "closed_date",
+       "explanation": "EDC: 'closed_date' missing in 53% of 401 rows vs 12.1% in history (z=25)."
+      }
+     ],
+     "schema_rename": [
+      {
+       "problem": "renamed_or_dropped_column",
+       "column": "complaint_type",
+       "explanation": "Contract column 'complaint_type' is missing and a new column 'Complaint Type' appeared with the same normalised name: looks renamed."
+      },
+      {
+       "problem": "renamed_or_dropped_column",
+       "column": "resolution_action_updated_date",
+       "explanation": "Contract column 'resolution_action_updated_date' is missing from the batch (dropped)."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "DHS",
+       "column": "closed_date",
+       "explanation": "DHS: 'closed_date' missing in 69% of 297 rows vs 33.8% in history (z=13)."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "resolution_description",
+       "explanation": "EDC: 'resolution_description' missing in 53% of 396 rows vs 12.1% in history (z=25)."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "closed_date",
+       "explanation": "EDC: 'closed_date' missing in 53% of 396 rows vs 12.1% in history (z=25)."
+      }
+     ],
+     "schema_type": [
+      {
+       "problem": "type_change",
+       "column": "incident_zip",
+       "explanation": "100% of 'incident_zip' values break the contract pattern ^\\d{5}$; e.g. '10468.0'."
+      },
+      {
+       "problem": "type_change",
+       "column": "latitude",
+       "explanation": "100% of 'latitude' values break the contract pattern ^-?\\d{1,3}\\.\\d+$; e.g. '40.8770 N'."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "DHS",
+       "column": "closed_date",
+       "explanation": "DHS: 'closed_date' missing in 69% of 297 rows vs 33.8% in history (z=13)."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "resolution_description",
+       "explanation": "EDC: 'resolution_description' missing in 53% of 396 rows vs 12.1% in history (z=25)."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "closed_date",
+       "explanation": "EDC: 'closed_date' missing in 53% of 396 rows vs 12.1% in history (z=25)."
+      }
+     ]
+    }
    }
   ]
  },
@@ -1048,7 +1446,7 @@
      ]
     },
     "clean_batch_flag_rate": 0.0056,
-    "throughput_rows_per_s": 103679,
+    "throughput_rows_per_s": 103107,
     "cost_per_million_rows_usd": 0.0001,
     "batch_flags": {
      "clean": [
@@ -1335,7 +1733,7 @@
      ]
     },
     "clean_batch_flag_rate": 0.004,
-    "throughput_rows_per_s": 7089,
+    "throughput_rows_per_s": 6792,
     "cost_per_million_rows_usd": 0.0016,
     "batch_flags": {
      "clean": [
@@ -1622,7 +2020,7 @@
       }
      ]
     },
-    "throughput_rows_per_s": 6739,
+    "throughput_rows_per_s": 6759,
     "cost_per_million_rows_usd": 0.0016,
     "llm_calls": 0,
     "llm_cost_usd": 0,
@@ -1742,7 +2140,292 @@
    },
    {
     "family": "hybrid",
-    "status": "LLM stage not run: no Gemini key or cache"
+    "llm_stage": "160 distinct unseen texts, 8 calls",
+    "rows": {
+     "per_type": {
+      "date_format_switch": {
+       "injected": 400,
+       "detected": 400,
+       "rate": 1.0
+      },
+      "latlon_swap": {
+       "injected": 150,
+       "detected": 150,
+       "rate": 1.0
+      },
+      "exact_duplicate": {
+       "injected": 150,
+       "detected": 150,
+       "rate": 1.0
+      },
+      "near_duplicate": {
+       "injected": 150,
+       "detected": 115,
+       "rate": 0.767
+      },
+      "closed_before_created": {
+       "injected": 150,
+       "detected": 150,
+       "rate": 1.0
+      },
+      "zip_borough_mismatch": {
+       "injected": 150,
+       "detected": 150,
+       "rate": 1.0
+      },
+      "complaint_descriptor_mismatch": {
+       "injected": 150,
+       "detected": 150,
+       "rate": 1.0
+      },
+      "resolution_contradicts_status": {
+       "injected": 150,
+       "detected": 150,
+       "rate": 1.0
+      },
+      "pii_in_text": {
+       "injected": 150,
+       "detected": 150,
+       "rate": 1.0
+      }
+     },
+     "untouched_rows": 17291,
+     "false_alarm_rows": 92,
+     "real_source_defects_found": 14,
+     "false_alarm_rate": 0.0053,
+     "false_alarms_by_problem": {
+      "near_duplicate": 69,
+      "complaint_descriptor_mismatch": 16,
+      "pii_in_text": 6,
+      "resolution_contradicts_status": 1
+     },
+     "clarity_tp_mean": 2.45,
+     "examples": {
+      "closed_before_created": "closed_date 2023-10-25T00:24:15.000 is before created_date 2023-10-30T16:43:15.000",
+      "complaint_descriptor_mismatch": "descriptor 'Pothole' is not an allowed descriptor for complaint type 'General Construction/Plumbing'",
+      "date_format_switch": "created_date 10-Dec-2023 13:08 is not ISO-8601 (YYYY-MM-DDThh:mm:ss)",
+      "exact_duplicate": "identical to an earlier row in the batch (all columns equal)",
+      "latlon_swap": "latitude -73.91896195428521 / longitude 40.63559729565515 are outside NYC but valid NYC coordinates when swapped",
+      "near_duplicate": "same complaint, descriptor and address as another request within 30 minutes",
+      "pii_in_text": "resolution_description contains a phone: '+1 815 684 3680'",
+      "resolution_contradicts_status": "this resolution text appeared 8363 times in 2023 history and never (or <0.5%) with status 'In Progress'",
+      "zip_borough_mismatch": "ZIP 10467 belongs to BRONX but borough is MANHATTAN"
+     }
+    },
+    "batch": {
+     "detected": {
+      "rows:null_spike_agency:descriptor:DSNY": true,
+      "schema_rename:renamed_or_dropped_column:complaint_type": true,
+      "schema_rename:renamed_or_dropped_column:resolution_action_updated_date": true,
+      "schema_type:type_change:incident_zip": true,
+      "schema_type:type_change:latitude": true
+     },
+     "rate": 1.0,
+     "false_batch_alarms_on_clean": 3,
+     "other_batch_alarms": [
+      {
+       "batch": "clean",
+       "problem": "null_spike_agency",
+       "agency": "DHS",
+       "column": "closed_date",
+       "explanation": "DHS: 'closed_date' missing in 73% of 299 rows vs 33.8% in history (z=14)."
+      },
+      {
+       "batch": "clean",
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "resolution_description",
+       "explanation": "EDC: 'resolution_description' missing in 53% of 372 rows vs 12.1% in history (z=24)."
+      },
+      {
+       "batch": "clean",
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "closed_date",
+       "explanation": "EDC: 'closed_date' missing in 53% of 372 rows vs 12.1% in history (z=24)."
+      },
+      {
+       "batch": "rows",
+       "problem": "null_spike_agency",
+       "agency": "DHS",
+       "column": "closed_date",
+       "explanation": "DHS: 'closed_date' missing in 73% of 303 rows vs 33.8% in history (z=14)."
+      },
+      {
+       "batch": "rows",
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "resolution_description",
+       "explanation": "EDC: 'resolution_description' missing in 53% of 379 rows vs 12.1% in history (z=24)."
+      },
+      {
+       "batch": "rows",
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "closed_date",
+       "explanation": "EDC: 'closed_date' missing in 53% of 379 rows vs 12.1% in history (z=24)."
+      },
+      {
+       "batch": "schema_rename",
+       "problem": "null_spike_agency",
+       "agency": "DHS",
+       "column": "closed_date",
+       "explanation": "DHS: 'closed_date' missing in 73% of 299 rows vs 33.8% in history (z=14)."
+      },
+      {
+       "batch": "schema_rename",
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "resolution_description",
+       "explanation": "EDC: 'resolution_description' missing in 53% of 372 rows vs 12.1% in history (z=24)."
+      },
+      {
+       "batch": "schema_rename",
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "closed_date",
+       "explanation": "EDC: 'closed_date' missing in 53% of 372 rows vs 12.1% in history (z=24)."
+      },
+      {
+       "batch": "schema_type",
+       "problem": "null_spike_agency",
+       "agency": "DHS",
+       "column": "closed_date",
+       "explanation": "DHS: 'closed_date' missing in 73% of 299 rows vs 33.8% in history (z=14)."
+      },
+      {
+       "batch": "schema_type",
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "resolution_description",
+       "explanation": "EDC: 'resolution_description' missing in 53% of 372 rows vs 12.1% in history (z=24)."
+      },
+      {
+       "batch": "schema_type",
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "closed_date",
+       "explanation": "EDC: 'closed_date' missing in 53% of 372 rows vs 12.1% in history (z=24)."
+      }
+     ]
+    },
+    "throughput_rows_per_s": 6462,
+    "cost_per_million_rows_usd": 1.4682,
+    "llm_calls": 8,
+    "llm_cost_usd": 0.02977,
+    "batch_flags": {
+     "clean": [
+      {
+       "problem": "null_spike_agency",
+       "agency": "DHS",
+       "column": "closed_date",
+       "explanation": "DHS: 'closed_date' missing in 73% of 299 rows vs 33.8% in history (z=14)."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "resolution_description",
+       "explanation": "EDC: 'resolution_description' missing in 53% of 372 rows vs 12.1% in history (z=24)."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "closed_date",
+       "explanation": "EDC: 'closed_date' missing in 53% of 372 rows vs 12.1% in history (z=24)."
+      }
+     ],
+     "rows": [
+      {
+       "problem": "date_format_switch",
+       "column": "created_date",
+       "explanation": "400 'created_date' values (2.0%) are not ISO-8601, e.g. '10-Dec-2023 13:08'."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "DHS",
+       "column": "closed_date",
+       "explanation": "DHS: 'closed_date' missing in 73% of 303 rows vs 33.8% in history (z=14)."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "DSNY",
+       "column": "descriptor",
+       "explanation": "DSNY: 'descriptor' missing in 65% of 1712 rows vs 0.0% in history (z=598)."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "resolution_description",
+       "explanation": "EDC: 'resolution_description' missing in 53% of 379 rows vs 12.1% in history (z=24)."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "closed_date",
+       "explanation": "EDC: 'closed_date' missing in 53% of 379 rows vs 12.1% in history (z=24)."
+      }
+     ],
+     "schema_rename": [
+      {
+       "problem": "renamed_or_dropped_column",
+       "column": "complaint_type",
+       "explanation": "Contract column 'complaint_type' is missing and a new column 'Complaint Type' appeared with the same normalised name: looks renamed."
+      },
+      {
+       "problem": "renamed_or_dropped_column",
+       "column": "resolution_action_updated_date",
+       "explanation": "Contract column 'resolution_action_updated_date' is missing from the batch (dropped)."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "DHS",
+       "column": "closed_date",
+       "explanation": "DHS: 'closed_date' missing in 73% of 299 rows vs 33.8% in history (z=14)."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "resolution_description",
+       "explanation": "EDC: 'resolution_description' missing in 53% of 372 rows vs 12.1% in history (z=24)."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "closed_date",
+       "explanation": "EDC: 'closed_date' missing in 53% of 372 rows vs 12.1% in history (z=24)."
+      }
+     ],
+     "schema_type": [
+      {
+       "problem": "type_change",
+       "column": "incident_zip",
+       "explanation": "100% of 'incident_zip' values break the contract pattern ^\\d{5}$; e.g. '10468.0'."
+      },
+      {
+       "problem": "type_change",
+       "column": "latitude",
+       "explanation": "100% of 'latitude' values break the contract pattern ^-?\\d{1,3}\\.\\d+$; e.g. '40.8667 N'."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "DHS",
+       "column": "closed_date",
+       "explanation": "DHS: 'closed_date' missing in 73% of 299 rows vs 33.8% in history (z=14)."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "resolution_description",
+       "explanation": "EDC: 'resolution_description' missing in 53% of 372 rows vs 12.1% in history (z=24)."
+      },
+      {
+       "problem": "null_spike_agency",
+       "agency": "EDC",
+       "column": "closed_date",
+       "explanation": "EDC: 'closed_date' missing in 53% of 372 rows vs 12.1% in history (z=24)."
+      }
+     ]
+    }
    }
   ]
  }

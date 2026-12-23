@@ -1,0 +1,16 @@
+{
+ "namespace": "b_rows",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"flags\": [\n    {\n      \"id\": \"r12\",\n      \"problem\": \"latlon_swap\",\n      \"explanation\": \"The latitude field contains longitude value '-73.88836528707218' and longitude field contains latitude value '40.816640597943895'.\"\n    },\n    {\n      \"id\": \"r13\",\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"The closed_date '2023-10-17T10:13:31.000' is earlier than the created_date '2023-10-22T07:08:31.000'.\"\n    },\n    {\n      \"id\": \"r14\",\n      \"problem\": \"date_format_switch\",\n      \"explanation\": \"The created_date '11/03/2023 12:40:01 AM' is not in ISO 8601 format.\"\n    }\n  ]\n}",
+ "input_tokens": 5715,
+ "output_tokens": 262,
+ "latency_s": 1.868,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:01:14+0530",
+ "prompt_sha": "6e16f1acf1c7a240",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

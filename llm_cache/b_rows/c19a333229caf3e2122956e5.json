@@ -1,0 +1,16 @@
+{
+ "namespace": "b_rows",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"flags\": [\n    {\n      \"id\": \"r2\",\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"The closed_date (2023-11-10T09:14:43.000) is earlier than the created_date (2023-11-13T22:14:43.000).\"\n    },\n    {\n      \"id\": \"r12\",\n      \"problem\": \"date_format_switch\",\n      \"explanation\": \"The created_date field uses the non-ISO format '11/16/2023 12:10:33 PM'.\"\n    },\n    {\n      \"id\": \"r15\",\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"The closed_date (2023-10-16T14:51:00.000) is earlier than the created_date (2023-10-18T19:57:00.000).\"\n    },\n    {\n      \"id\": \"r19\",\n      \"problem\": \"latlon_swap\",\n      \"explanation\": \"The latitude (-73.90138225011205) and longitude (40.865310686039486) values are swapped.\"\n    },\n    {\n      \"id\": \"r21\",\n      \"problem\": \"latlon_swap\",\n      \"explanation\": \"The latitude (-73.75763103134312) and longitude (40.66645245268285) values are swapped.\"\n    },\n    {\n      \"id\": \"r22\",\n      \"problem\": \"zip_borough_mismatch\",\n      \"explanation\": \"The incident_zip (11201) does not belong to the stated borough (QUEENS).\"\n    }\n  ]\n}",
+ "input_tokens": 5521,
+ "output_tokens": 484,
+ "latency_s": 5.839,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:00:41+0530",
+ "prompt_sha": "a4dd84e77c757d30",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

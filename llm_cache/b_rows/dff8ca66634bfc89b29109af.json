@@ -1,0 +1,16 @@
+{
+ "namespace": "b_rows",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\"flags\": [\n  {\"id\": \"r0\", \"problem\": \"date_format_switch\", \"explanation\": \"The created_date field uses the non-ISO format '10/16/2023 01:00:50 PM'.\"},\n  {\"id\": \"r8\", \"problem\": \"closed_before_created\", \"explanation\": \"The closed_date '2023-12-25T22:07:26.000' is earlier than the created_date '2023-12-31T22:31:26.000'.\"},\n  {\"id\": \"r11\", \"problem\": \"date_format_switch\", \"explanation\": \"The created_date field uses the non-ISO format '10/03/2023 12:55:04 PM'.\"},\n  {\"id\": \"r19\", \"problem\": \"zip_borough_mismatch\", \"explanation\": \"The incident_zip '10451' does not belong to the borough 'BROOKLYN'.\"},\n  {\"id\": \"r23\", \"problem\": \"latlon_swap\", \"explanation\": \"The latitude and longitude values appear to be swapped because the latitude is negative (-73.778) and longitude is positive (40.691).\"}\n]}",
+ "input_tokens": 5989,
+ "output_tokens": 312,
+ "latency_s": 1.809,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:00:47+0530",
+ "prompt_sha": "e9278db50a09b053",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

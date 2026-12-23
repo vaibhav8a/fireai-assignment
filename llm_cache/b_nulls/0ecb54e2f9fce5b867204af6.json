@@ -1,0 +1,16 @@
+{
+ "namespace": "b_nulls",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"problems\": [\n    {\n      \"problem\": \"null_spike_agency\",\n      \"agency\": \"EDC\",\n      \"column\": \"resolution_description\",\n      \"explanation\": \"The null rate for resolution_description in EDC surged from 12.1% in the historical data to 53.3% in today's batch.\"\n    },\n    {\n      \"problem\": \"null_spike_agency\",\n      \"agency\": \"EDC\",\n      \"column\": \"closed_date\",\n      \"explanation\": \"The null rate for closed_date in EDC spiked from 12.1% historically to 53.3% in today's batch.\"\n    }\n  ]\n}",
+ "input_tokens": 1473,
+ "output_tokens": 163,
+ "latency_s": 6.743,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:02:02+0530",
+ "prompt_sha": "b730d22aec15f435",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

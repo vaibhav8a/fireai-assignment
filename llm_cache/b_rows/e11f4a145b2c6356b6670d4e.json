@@ -1,0 +1,16 @@
+{
+ "namespace": "b_rows",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\"flags\": [\n  {\"id\": \"r2\", \"problem\": \"closed_before_created\", \"explanation\": \"closed_date is earlier than created_date\"},\n  {\"id\": \"r2\", \"problem\": \"latlon_swap\", \"explanation\": \"latitude and longitude are swapped\"},\n  {\"id\": \"r4\", \"problem\": \"latlon_swap\", \"explanation\": \"latitude and longitude are swapped\"},\n  {\"id\": \"r9\", \"problem\": \"date_format_switch\", \"explanation\": \"created_date is not ISO 8601\"},\n  {\"id\": \"r13\", \"problem\": \"resolution_contradicts_status\", \"explanation\": \"resolution_description says still open while status is Closed\"},\n  {\"id\": \"r18\", \"problem\": \"complaint_descriptor_mismatch\", \"explanation\": \"descriptor does not describe the complaint_type\"}\n]}",
+ "input_tokens": 5508,
+ "output_tokens": 201,
+ "latency_s": 1.623,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:00:43+0530",
+ "prompt_sha": "9d7dd813a10eddc1",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

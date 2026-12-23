@@ -1,0 +1,16 @@
+{
+ "namespace": "b_rows",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"flags\": [\n    {\n      \"id\": \"r10\",\n      \"problem\": \"pii_in_text\",\n      \"explanation\": \"resolution_description contains the personal name Priya Nguyen and a phone number.\"\n    },\n    {\n      \"id\": \"r18\",\n      \"problem\": \"latlon_swap\",\n      \"explanation\": \"latitude and longitude values are swapped, with latitude given as -73.96104596444862 and longitude as 40.769171291028584.\"\n    },\n    {\n      \"id\": \"r21\",\n      \"problem\": \"resolution_contradicts_status\",\n      \"explanation\": \"resolution_description states that the complaint is still open while the status is Closed.\"\n    },\n    {\n      \"id\": \"r22\",\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"closed_date is null while status is Closed.\"\n    },\n    {\n      \"id\": \"r23\",\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"closed_date is null while status is Closed.\"\n    },\n    {\n      \"id\": \"r24\",\n      \"problem\": \"resolution_contradicts_status\",\n      \"explanation\": \"resolution_description states that your complaint is under investigation and remains open while status is Closed.\"\n    }\n  ]\n}",
+ "input_tokens": 5584,
+ "output_tokens": 338,
+ "latency_s": 2.222,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:00:25+0530",
+ "prompt_sha": "56ab09128f437c5a",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

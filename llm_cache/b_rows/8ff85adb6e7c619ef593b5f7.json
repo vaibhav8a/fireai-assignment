@@ -1,0 +1,16 @@
+{
+ "namespace": "b_rows",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"flags\": [\n    {\n      \"id\": \"r0\",\n      \"problem\": \"resolution_contradicts_status\",\n      \"explanation\": \"The resolution_description in field resolution_description states the complaint is handled, but status is Open.\"\n    },\n    {\n      \"id\": \"r4\",\n      \"problem\": \"pii_in_text\",\n      \"explanation\": \"The resolution_description in field resolution_description contains the personal name and email address of a private person.\"\n    },\n    {\n      \"id\": \"r6\",\n      \"problem\": \"date_format_switch\",\n      \"explanation\": \"The created_date in field created_date is not in ISO 8601 format.\"\n    },\n    {\n      \"id\": \"r9\",\n      \"problem\": \"latlon_swap\",\n      \"explanation\": \"The latitude and longitude in fields latitude and longitude are swapped.\"\n    },\n    {\n      \"id\": \"r13\",\n      \"problem\": \"date_format_switch\",\n      \"explanation\": \"The created_date in field created_date is not in ISO 8601 format.\"\n    },\n    {\n      \"id\": \"r16\",\n      \"problem\": \"resolution_contradicts_status\",\n      \"explanation\": \"The resolution_description in field resolution_description states that no action has been taken yet, but status is Closed.\"\n    },\n    {\n      \"id\": \"r17\",\n      \"problem\": \"date_format_switch\",\n      \"explanation\": \"The created_date in field created_date is not in ISO 8601 format.\"\n    }\n  ]\n}",
+ "input_tokens": 5509,
+ "output_tokens": 384,
+ "latency_s": 5.705,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:00:23+0530",
+ "prompt_sha": "32b338a30993415e",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

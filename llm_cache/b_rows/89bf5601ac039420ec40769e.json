@@ -1,0 +1,16 @@
+{
+ "namespace": "b_rows",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"flags\": [\n    {\n      \"id\": \"r0\",\n      \"problem\": \"complaint_descriptor_mismatch\",\n      \"explanation\": \"The descriptor field 'Dog Waste' does not accurately describe the complaint_type 'Street Sign - Dangling'.\"\n    },\n    {\n      \"id\": \"r4\",\n      \"problem\": \"date_format_switch\",\n      \"explanation\": \"The created_date field '10/02/2023 07:42:35 PM' is not in ISO 8601 format.\"\n    },\n    {\n      \"id\": \"r11\",\n      \"problem\": \"pii_in_text\",\n      \"explanation\": \"The resolution_description field contains the name and email address of a private person ('Olga Gonzalez at olga.gonzalez38@gmail.com').\"\n    },\n    {\n      \"id\": \"r14\",\n      \"problem\": \"zip_borough_mismatch\",\n      \"explanation\": \"The incident_zip field '10451' is not a ZIP code in the stated borough 'BROOKLYN'.\"\n    },\n    {\n      \"id\": \"r15\",\n      \"problem\": \"latlon_swap\",\n      \"explanation\": \"The latitude and longitude fields have been swapped, as the latitude value is negative and the longitude value is within NYC latitude range.\"\n    },\n    {\n      \"id\": \"r16\",\n      \"problem\": \"zip_borough_mismatch\",\n      \"explanation\": \"The incident_zip field '10031' is not a ZIP code in the stated borough 'BRONX'.\"\n    },\n    {\n      \"id\": \"r19\",\n      \"problem\": \"date_format_switch\",\n      \"explanation\": \"The created_date field '12/30/2023 03:13:02 PM' is not in ISO 8601 format.\"\n    },\n    {\n      \"id\": \"r20\",\n      \"problem\": \"complaint_descriptor_mismatch\",\n      \"explanation\": \"The descriptor field 'Dead Animal' does not describe the complaint_type 'Noise - Park'.\"\n    },\n    {\n      \"id\": \"r21\",\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"The closed_date field '2023-10-19T12:30:00.000' is earlier than the created_date.\"\n    }\n  ]\n}",
+ "input_tokens": 5857,
+ "output_tokens": 588,
+ "latency_s": 2.406,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:00:29+0530",
+ "prompt_sha": "efd4ea54eeb80d36",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

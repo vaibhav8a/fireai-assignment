@@ -1,0 +1,16 @@
+{
+ "namespace": "b_rows",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"flags\": [\n    {\n      \"id\": \"r4\",\n      \"problem\": \"date_format_switch\",\n      \"explanation\": \"created_date uses non-ISO format '10/08/2023 09:23:38 PM'.\"\n    },\n    {\n      \"id\": \"r6\",\n      \"problem\": \"latlon_swap\",\n      \"explanation\": \"latitude and longitude are swapped, with latitude being '-73.84863203440034'.\"\n    },\n    {\n      \"id\": \"r15\",\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"closed_date '2023-10-15T00:47:46.000' is earlier than created_date '2023-10-23T19:18:46.000'.\"\n    },\n    {\n      \"id\": \"r19\",\n      \"problem\": \"latlon_swap\",\n      \"explanation\": \"latitude and longitude are swapped, with latitude being '-73.85412407783541'.\"\n    },\n    {\n      \"id\": \"r22\",\n      \"problem\": \"zip_borough_mismatch\",\n      \"explanation\": \"incident_zip '10031' does not belong to the stated borough 'BROOKLYN'.\"\n    },\n    {\n      \"id\": \"r23\",\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"closed_date '2023-11-24T10:22:33.000' is earlier than created_date '2023-12-04T05:24:33.000'.\"\n    }\n  ]\n}",
+ "input_tokens": 5556,
+ "output_tokens": 439,
+ "latency_s": 2.173,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:01:06+0530",
+ "prompt_sha": "e98d0f230474c554",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "namespace": "b_rows",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"flags\": [\n    {\n      \"id\": \"r0\",\n      \"problem\": \"resolution_contradicts_status\",\n      \"explanation\": \"resolution_description states 'The following complaint conditions are still open' while status is 'Closed'.\"\n    },\n    {\n      \"id\": \"r3\",\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"closed_date '2023-12-18T03:03:20.000' is earlier than created_date '2023-12-21T18:48:20.000'.\"\n    },\n    {\n      \"id\": \"r6\",\n      \"problem\": \"zip_borough_mismatch\",\n      \"explanation\": \"incident_zip '11432' is located in Queens, not Bronx.\"\n    },\n    {\n      \"id\": \"r7\",\n      \"problem\": \"resolution_contradicts_status\",\n      \"explanation\": \"resolution_description states 'This complaint is still open' while status is 'Closed'.\"\n    },\n    {\n      \"id\": \"r10\",\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"closed_date '2023-12-09T09:03:39.000' is earlier than created_date '2023-12-14T19:28:39.000'.\"\n    },\n    {\n      \"id\": \"r15\",\n      \"problem\": \"latlon_swap\",\n      \"explanation\": \"latitude '-73.92897158905042' and longitude '40.831387191331984' have their values swapped.\"\n    },\n    {\n      \"id\": \"r16\",\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"closed_date '2023-09-27T22:25:41.000' is earlier than created_date '2023-10-04T13:36:41.000'.\"\n    },\n    {\n      \"id\": \"r17\",\n      \"problem\": \"pii_in_text\",\n      \"explanation\": \"resolution_description contains the personal name Kevin Johnson and a phone number '222-707-1337'.\"\n    },\n    {\n      \"id\": \"r18\",\n      \"problem\": \"zip_borough_mismatch\",\n      \"explanation\": \"incident_zip '11201' is located in Brooklyn, not Queens.\"\n    },\n    {\n      \"id\": \"r20\",\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"closed_date '2023-11-24T11:59:27.000' is earlier than created_date '2023-11-28T06:46:27.000'.\"\n    },\n    {\n      \"id\": \"r23\",\n      \"problem\": \"complaint_descriptor_mismatch\",\n      \"explanation\": \"descriptor 'Lost and Found' does not describe the complaint_type 'PLUMBING'.\"\n    },\n    {\n      \"id\": \"r24\",\n      \"problem\": \"zip_borough_mismatch\",\n      \"explanation\": \"incident_zip '10472' is located in the Bronx, not Queens.\"\n    }\n  ]\n}",
+ "input_tokens": 5646,
+ "output_tokens": 842,
+ "latency_s": 4.651,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:00:17+0530",
+ "prompt_sha": "b9ac47ff0dd0a962",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

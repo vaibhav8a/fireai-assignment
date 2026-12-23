@@ -1,0 +1,16 @@
+{
+ "namespace": "b_rows",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"flags\": [\n    {\n      \"id\": \"r1\",\n      \"problem\": \"pii_in_text\",\n      \"explanation\": \"The resolution_description field contains the private person's name 'Wei Rahman'.\"\n    },\n    {\n      \"id\": \"r3\",\n      \"problem\": \"pii_in_text\",\n      \"explanation\": \"The resolution_description field contains the private person's name 'Maria Smith' and a phone number '444-762-5424'.\"\n    },\n    {\n      \"id\": \"r10\",\n      \"problem\": \"latlon_swap\",\n      \"explanation\": \"The latitude and longitude values are swapped, with latitude given as '-73.85701126143337' and longitude as '40.694986170607045'.\"\n    },\n    {\n      \"id\": \"r13\",\n      \"problem\": \"date_format_switch\",\n      \"explanation\": \"The created_date field uses the non-ISO format '11/02/2023 10:47:01 PM'.\"\n    },\n    {\n      \"id\": \"r21\",\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"The closed_date '2023-11-21T12:28:17.000' is earlier than the created_date '2023-11-26T20:41:17.000'.\"\n    }\n  ]\n}",
+ "input_tokens": 5940,
+ "output_tokens": 379,
+ "latency_s": 6.517,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:01:31+0530",
+ "prompt_sha": "f65437b2b2943a55",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

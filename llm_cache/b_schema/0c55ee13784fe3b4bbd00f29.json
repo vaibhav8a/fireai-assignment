@@ -1,0 +1,16 @@
+{
+ "namespace": "b_schema",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\"problems\": [{\"problem\": \"renamed_or_dropped_column\", \"column\": \"complaint_type\", \"explanation\": \"The contract column 'complaint_type' was renamed to 'Complaint Type' in the batch data.\"}]}",
+ "input_tokens": 2548,
+ "output_tokens": 51,
+ "latency_s": 1.387,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:01:38+0530",
+ "prompt_sha": "779bc7ae6556b446",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

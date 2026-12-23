@@ -1,0 +1,16 @@
+{
+ "namespace": "b_rows",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"flags\": [\n    {\n      \"id\": \"r2\",\n      \"problem\": \"pii_in_text\",\n      \"explanation\": \"The resolution_description contains the personal name Priya Rahman and phone number 756-348-1176.\"\n    },\n    {\n      \"id\": \"r3\",\n      \"problem\": \"pii_in_text\",\n      \"explanation\": \"The resolution_description contains the personal name Fatima Johnson.\"\n    },\n    {\n      \"id\": \"r6\",\n      \"problem\": \"pii_in_text\",\n      \"explanation\": \"The resolution_description contains the personal name Robert Rahman and phone number 450-798-3830.\"\n    },\n    {\n      \"id\": \"r10\",\n      \"problem\": \"zip_borough_mismatch\",\n      \"explanation\": \"The incident_zip 11432 is not in the stated borough MANHATTAN.\"\n    },\n    {\n      \"id\": \"r13\",\n      \"problem\": \"pii_in_text\",\n      \"explanation\": \"The resolution_description contains the personal name Fatima Smith.\"\n    },\n    {\n      \"id\": \"r15\",\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"The closed_date is earlier than the created_date.\"\n    },\n    {\n      \"id\": \"r18\",\n      \"problem\": \"latlon_swap\",\n      \"explanation\": \"The latitude and longitude values are swapped for Staten Island.\"\n    },\n    {\n      \"id\": \"r21\",\n      \"problem\": \"pii_in_text\",\n      \"explanation\": \"The resolution_description contains the personal name Fatima Chen and email address fatima.chen35@gmail.com.\"\n    }\n  ]\n}",
+ "input_tokens": 5790,
+ "output_tokens": 430,
+ "latency_s": 7.703,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:00:57+0530",
+ "prompt_sha": "9193199e88056dee",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

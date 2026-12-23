@@ -1,0 +1,16 @@
+{
+ "namespace": "b_nulls",
+ "model": "gemini-3.5-flash-lite",
+ "text": "[\n  {\n    \"problems\": [\n      {\n        \"problem\": \"null_spike_agency\",\n        \"agency\": \"DSNY\",\n        \"column\": \"descriptor\",\n        \"explanation\": \"The null rate for descriptor jumped from 0.000 in history to 0.649 in today's batch, indicating a severe upstream data ingestion issue.\"\n      },\n      {\n        \"problem\": \"null_spike_agency\",\n        \"agency\": \"EDC\",\n        \"column\": \"resolution_description\",\n        \"explanation\": \"The null rate for resolution_description spiked significantly from 0.121 in history to 0.534 in today's batch.\"\n      },\n      {\n        \"problem\": \"null_spike_agency\",\n        \"agency\": \"EDC\",\n        \"column\": \"closed_date\",\n        \"explanation\": \"The null rate for closed_date surged from 0.121 in history to 0.534 in today's batch, pointing to a potential reporting delay or omission.\"\n      }\n    ]\n  }\n]",
+ "input_tokens": 1473,
+ "output_tokens": 251,
+ "latency_s": 2.173,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:01:53+0530",
+ "prompt_sha": "8f038f0628530d9b",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

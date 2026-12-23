@@ -3,9 +3,9 @@
 Every number here is produced by `python run_all.py` (step B2 writes `project_b/reports/metrics.md`;
 step B1 writes `project_b/reports/profile.md`). LLM results replay from `llm_cache/`.
 
-> **Status:** rules, statistics and the hybrid without its LLM stage are measured below. The LLM
-> family and the hybrid's LLM stage are coded (`project_b/detect_llm.py`, `project_b/hybrid.py`) and
-> waiting for a Gemini run; their rows say "not run" until then.
+> **Status:** every family is measured, with Gemini 3.5 Flash-Lite (free tier) for the LLM family and
+> the hybrid's LLM stage. The LLM family reviews a stratified sample on the dev batch only (20 injected
+> rows per row-level type + 260 untouched rows, 21 calls); the hybrid's LLM stage runs on both batches.
 
 ## 1. Data and profile
 
@@ -53,30 +53,31 @@ Detection on `heldout` is the honest number.
 
 ## 3. Results
 
-Detection rate per problem type, held-out batch (dev in brackets where it differs):
+Detection rate per problem type, held-out batch (dev in brackets where it differs). The LLM review column
+is the dev sample only, so all of it is in brackets:
 
 | Problem | Rules / schema | Statistical / ML | LLM review | Hybrid (no LLM stage) | Hybrid |
 |---|---|---|---|---|---|
-| 1 renamed / dropped column | 2/2 | 2/2 | not run | 2/2 | not run |
-| 2 type change | 2/2 | 2/2 | not run | 2/2 | not run |
-| 3 date-format switch | 100% | 100% | not run | 100% | not run |
-| 4 lat/lon swap | 100% | 100% | not run | 100% | not run |
-| 5 exact duplicates | 100% | 100% | n/a (cross-row) | 100% | not run |
-| 6 near-duplicates | **2%** (97%) | 77% (95%) | n/a (cross-row) | 77% (97%) | not run |
-| 7 null spike in one agency | 1/1 | 1/1 | not run | 1/1 | not run |
-| 8 closed before created | 100% | 81% (87%) | not run | 100% | not run |
-| 9 ZIP vs borough | 100% | 100% | not run | 100% | not run |
-| 10 complaint vs descriptor | 100% | 100% | not run | 100% | not run |
-| 11 resolution vs status | **1%** (51%) | 51% (50%) | not run | 51% (50%) | not run |
-| 12 PII in free text | 39% (67%) | 70% (100%) | not run | 70% (100%) | not run |
+| 1 renamed / dropped column | 2/2 | 2/2 | (1/2) | 2/2 | 2/2 |
+| 2 type change | 2/2 | 2/2 | (0/2) | 2/2 | 2/2 |
+| 3 date-format switch | 100% | 100% | (100%) | 100% | 100% |
+| 4 lat/lon swap | 100% | 100% | (95%) | 100% | 100% |
+| 5 exact duplicates | 100% | 100% | n/a (cross-row) | 100% | 100% |
+| 6 near-duplicates | **2%** (97%) | 77% (95%) | n/a (cross-row) | 77% (97%) | 77% (97%) |
+| 7 null spike in one agency | 1/1 | 1/1 | (0/1) | 1/1 | 1/1 |
+| 8 closed before created | 100% | 81% (87%) | (95%) | 100% | 100% |
+| 9 ZIP vs borough | 100% | 100% | (75%) | 100% | 100% |
+| 10 complaint vs descriptor | 100% | 100% | (25%) | 100% | 100% |
+| 11 resolution vs status | **1%** (51%) | 51% (50%) | (30%) | 51% (50%) | **100%** (100%) |
+| 12 PII in free text | 39% (67%) | 70% (100%) | (100%) | 70% (100%) | **100%** (100%) |
 
 | Family | False alarms on untouched rows | Real defects found in untouched rows | Batch alarms on clean batch | Throughput | Cost / million rows | Explanation clarity (0–3) |
 |---|---|---|---|---|---|---|
 | Rules / schema | 0.49% | 14 | 3 | 104k rows/s | $0.0001 | 2.7 |
 | Statistical / ML | 0.36% | 6 | 3 | 7k rows/s | $0.0016 | 2.25 |
-| LLM review | not run | | | | | |
+| LLM review (dev sample) | 0.77% | 0 | 2 | 6.8 rows/s | $112.34 | 1.97 |
 | Hybrid (no LLM stage) | 0.53% | 14 | 3 | 6.7k rows/s | $0.0016 | 2.56 |
-| Hybrid | not run | | | | | |
+| Hybrid | 0.53% | 14 | 3 | 6.5k rows/s | $1.47 | 2.45 |
 
 How the columns are measured:
 - **Throughput:** single-core CPU time over all four batches (81k rows).
@@ -107,10 +108,16 @@ What the remaining false alarms are (held-out, hybrid without its LLM stage, 92 
    - The null-rate z-test cannot tell a real upstream change (DHS) from a defect.
 3. **Two of the twelve need understanding of text:** new-text status contradictions and PII written in unusual formats. The
    hybrid without an LLM catches only about half of item 11 (the "status never updated" kind, through template statistics) and 70% of item 12.
-   This is the only place the LLM is sent work.
+   This is the only place the LLM is sent work, and it closes both gaps: with its LLM stage the hybrid reaches 100% on
+   items 11 and 12 on the held-out batch, from 160 distinct new texts in 8 calls (about 3 cents), with no extra false alarms (0.53%).
 4. **Item 11 has two halves that need different tools.**
    - The "status never updated" half reuses a real template on the wrong status. Template statistics catch it perfectly, and an LLM reading the text alone would have to recognise that "took action to fix the condition" contradicts "Assigned".
    - The "new free text" half is new language, and that half goes to the LLM.
+
+5. **The LLM on its own is the worst family here.** On the dev sample it missed most structured problems that a one-line
+   rule catches (ZIP/borough 75%, complaint/descriptor 25%, type change 0/2, null spike 0/1), raised more false alarms (0.77%),
+   gave the vaguest explanations (1.97/3), ran at 6.8 rows/s and would cost about $5,600/day at 50M rows. What it is
+   good at is exactly what rules are bad at: reading new free text (100% on PII, and the contradictions the hybrid sends it).
 
 ## 5. Hybrid pipeline (`project_b/hybrid.py`)
 
@@ -150,8 +157,8 @@ What the remaining false alarms are (held-out, hybrid without its LLM stage, 92 
 
 | Design | LLM rows/day | Calls/day (25 rows per call) | Cost/day (3.5 Flash-Lite list price, $0.30 in / $2.50 out per M tokens) |
 |---|---|---|---|
-| LLM on every row | 50,000,000 | 2,000,000 (23/s sustained) | `tokens_per_row` × price × 50M: filled in from the LLM run |
-| Hybrid (new texts only) | ≈ 20,000, fewer after dedup | ≤ 800 | filled in from the LLM run |
+| LLM on every row | 50,000,000 | 2,000,000 (23/s sustained) | ≈ $5,600 (246 tokens/row measured → $112 per million rows) |
+| Hybrid (new texts only) | ≈ 20,000, fewer after dedup | ≤ 800 | ≈ $2.25 (same per-row cost on 0.04% of rows), plus ≈ $0.08 of CPU |
 
 **Privacy:**
 - The rows most likely to reach the LLM are exactly the ones that may contain PII. In production, structured PII (phones, emails)

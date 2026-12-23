@@ -1,0 +1,16 @@
+{
+ "namespace": "b_rows",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"flags\": [\n    {\n      \"id\": \"r2\",\n      \"problem\": \"zip_borough_mismatch\",\n      \"explanation\": \"The incident_zip 10314 is located in Staten Island, not BRONX.\"\n    },\n    {\n      \"id\": \"r3\",\n      \"problem\": \"latlon_swap\",\n      \"explanation\": \"The latitude -73.86066396271958 and longitude 40.83838155382355 are swapped.\"\n    },\n    {\n      \"id\": \"r10\",\n      \"problem\": \"latlon_swap\",\n      \"explanation\": \"The latitude -73.96990920300186 and longitude 40.60891784016668 are swapped.\"\n    },\n    {\n      \"id\": \"r13\",\n      \"problem\": \"pii_in_text\",\n      \"explanation\": \"The resolution_description contains the private person's name Priya Gonzalez.\"\n    },\n    {\n      \"id\": \"r14\",\n      \"problem\": \"pii_in_text\",\n      \"explanation\": \"The resolution_description contains the personal email address robert.smith37@gmail.com and name Robert Smith.\"\n    },\n    {\n      \"id\": \"r19\",\n      \"problem\": \"latlon_swap\",\n      \"explanation\": \"The latitude -73.91890918034485 and longitude 40.696816804763905 are swapped.\"\n    },\n    {\n      \"id\": \"r20\",\n      \"problem\": \"closed_before_created\",\n      \"explanation\": \"The closed_date 2023-12-04T11:00:00.000 is earlier than the created_date 2023-12-12T14:59:00.000.\"\n    },\n    {\n      \"id\": \"r22\",\n      \"problem\": \"pii_in_text\",\n      \"explanation\": \"The resolution_description contains the private person's name Kevin Patel.\"\n    }\n  ]\n}",
+ "input_tokens": 5896,
+ "output_tokens": 545,
+ "latency_s": 6.45,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:01:04+0530",
+ "prompt_sha": "22e7a3c4df415b8e",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

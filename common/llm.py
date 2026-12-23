@@ -245,8 +245,8 @@ def call(
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(rec, indent=1, ensure_ascii=False))
-    # Free tier allows 15 requests/minute on 3.5 Flash-Lite; stay under it.
-    time.sleep(float(os.environ.get("LLM_MIN_GAP_S", "4.2")))
+    # Free tier allows 15 requests/minute on 3.5 Flash-Lite: keep request starts >= 4.2 s apart.
+    time.sleep(max(0.0, float(os.environ.get("LLM_MIN_GAP_S", "4.2")) - latency))
     return LLMResult(
         text=text, model=model, input_tokens=rec["input_tokens"], output_tokens=out_tokens,
         latency_s=latency, cached=False, key=key, extra=rec["extra"],

@@ -191,7 +191,7 @@ class Stats:
         flags += [(r, "exact_duplicate", "row hash equals an earlier row") for r in df._row[dup]]
         if {"incident_address", "complaint_type", "created_date"} <= cols:
             text = (df.complaint_type.astype(str) + " " + df.descriptor.fillna("").astype(str) + " " + df.incident_address.fillna("").str.upper().str.split().str.join(" "))
-            ts = pd.to_datetime(df.created_date, format="ISO8601", errors="coerce").astype("int64") // 60_000_000_000
+            ts = pd.to_datetime(df.created_date, format="ISO8601", errors="coerce").astype("datetime64[ns]").astype("int64") // 60_000_000_000
             V = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 3), min_df=1).fit_transform(text)
             nn = NearestNeighbors(n_neighbors=4, metric="cosine").fit(V)
             dist, idx = nn.kneighbors(V)

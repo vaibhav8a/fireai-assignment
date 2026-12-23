@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2024-25",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 725000,\n    \"tax_payable\": 28600,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 800000, \"clause\": \"REGIME\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -75000, \"clause\": \"SD-NEW\"},\n      {\"label\": \"Total Income\", \"amount\": 725000, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax on Slab 0-3,00,000\", \"amount\": 0, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Tax on Slab 3,00,001-7,00,000\", \"amount\": 20000, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Tax on Slab 7,00,001-10,00,000\", \"amount\": 7500, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Marginal Relief u/s 87A\", \"amount\": -2500, \"clause\": \"87A-NEW\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 1100, \"clause\": \"CESS\"},\n      {\"label\": \"Rounding\", \"amount\": 0, \"clause\": \"RND-TAX\"}\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 750000,\n    \"tax_payable\": 65000,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 800000, \"clause\": \"REGIME\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -50000, \"clause\": \"SD-OLD\"},\n      {\"label\": \"Total Income\", \"amount\": 750000, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax on Slab 0-3,00,000\", \"amount\": 0, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Tax on Slab 3,00,001-5,00,000\", \"amount\": 10000, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Tax on Slab 5,00,001-10,00,000\", \"amount\": 52500, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 2500, \"clause\": \"CESS\"},\n      {\"label\": \"Rounding\", \"amount\": 0, \"clause\": \"RND-TAX\"}\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"The new tax regime yields a lower tax payable of Rs 28,600 compared to Rs 65,000 under the old regime.\"\n}",
+ "input_tokens": 1773,
+ "output_tokens": 735,
+ "latency_s": 3.816,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:27:19+0530",
+ "prompt_sha": "b8f86e4bada83625",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

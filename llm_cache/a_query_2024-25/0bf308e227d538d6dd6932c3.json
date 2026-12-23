@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2024-25",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 825000,\n    \"tax_payable\": 80080,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross Salary\",\n        \"amount\": 900000,\n        \"clause\": \"REGIME\"\n      },\n      {\n        \"label\": \"Standard Deduction\",\n        \"amount\": -75000,\n        \"clause\": \"SD-NEW\"\n      },\n      {\n        \"label\": \"Total Income\",\n        \"amount\": 825000,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Tax up to 3,00,000\",\n        \"amount\": 0,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Tax on 3,00,001 - 7,00,000 @ 5%\",\n        \"amount\": 20000,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Tax on 7,00,001 - 8,25,000 @ 10%\",\n        \"amount\": 12500,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Health and Education Cess @ 4%\",\n        \"amount\": 1300,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": 45780,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 0,\n    \"tax_payable\": 0,\n    \"income_lines\": [],\n    \"tax_lines\": []\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"Compute tax under both regimes; the new regime yields a lower tax liability of Rs 80,080 compared to the old regime.\"\n}",
+ "input_tokens": 1799,
+ "output_tokens": 508,
+ "latency_s": 2.378,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:24:53+0530",
+ "prompt_sha": "41d6b124b7defb62",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

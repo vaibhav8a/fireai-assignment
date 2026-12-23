@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2024-25",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 1425000,\n    \"tax_payable\": 130000,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 1500000, \"clause\": \"SD-NEW\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -75000, \"clause\": \"SD-NEW\"},\n      {\"label\": \"Total Income\", \"amount\": 1425000, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax on slab up to 3,00,000\", \"amount\": 0, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Tax on slab 3,00,001-7,00,000\", \"amount\": 20000, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Tax on slab 7,00,001-10,00,000\", \"amount\": 30000, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Tax on slab 10,00,001-12,00,000\", \"amount\": 30000, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Tax on slab 12,00,001-14,25,000\", \"amount\": 45000, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 5000, \"clause\": \"CESS\"}\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 1090000,\n    \"tax_payable\": 145080,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 1500000, \"clause\": \"HRA\"},\n      {\"label\": \"HRA Exemption\", \"amount\": -160000, \"clause\": \"HRA\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -50000, \"clause\": \"SD-OLD\"},\n      {\"label\": \"Loss from House Property\", \"amount\": -200000, \"clause\": \"HP-24B\"},\n      {\"label\": \"Total Income\", \"amount\": 1090000, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax on slab up to 2,50,000\", \"amount\": 0, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Tax on slab 2,50,001-5,00,000\", \"amount\": 12500, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Tax on slab 5,00,001-10,00,000\", \"amount\": 100000, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Tax on slab above 10,00,000\", \"amount\": 27000, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 5580, \"clause\": \"CESS\"}\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"The new regime results in a lower tax liability of Rs 1,30,000 compared to Rs 1,45,080 under the old regime.\"\n}",
+ "input_tokens": 1813,
+ "output_tokens": 2983,
+ "latency_s": 6.305,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:24:39+0530",
+ "prompt_sha": "12f19c3e0c1fe007",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

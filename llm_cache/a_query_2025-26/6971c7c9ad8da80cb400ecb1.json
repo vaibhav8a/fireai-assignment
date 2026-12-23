@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2025-26",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 1270580,\n    \"tax_payable\": 73400,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 1345580, \"clause\": \"SD-NEW\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -75000, \"clause\": \"SD-NEW\"},\n      {\"label\": \"Total Income\", \"amount\": 1270580, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Slab 0 to 4,00,000\", \"amount\": 0, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Slab 4,00,001 to 8,00,000\", \"amount\": 20000, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Slab 8,00,001 to 12,00,000\", \"amount\": 40000, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Slab 12,00,001 to 16,00,000\", \"amount\": 10587, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Marginal relief\", \"amount\": -7, \"clause\": \"87A-NEW\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 2823, \"clause\": \"CESS\"},\n      {\"label\": \"Rounding\", \"amount\": -3, \"clause\": \"RND-TAX\"}\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 1295580,\n    \"tax_payable\": 209220,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 1345580, \"clause\": \"SD-OLD\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -50000, \"clause\": \"SD-OLD\"},\n      {\"label\": \"Total Income\", \"amount\": 1295580, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Slab 0 to 2,50,000\", \"amount\": 0, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Slab 2,50,001 to 5,00,000\", \"amount\": 12500, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Slab 5,00,001 to 10,00,000\", \"amount\": 100000, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Slab 10,00,001 to 12,95,580\", \"amount\": 88674, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 8047, \"clause\": \"CESS\"},\n      {\"label\": \"Rounding\", \"amount\": -1, \"clause\": \"RND-TAX\"}\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"The new tax regime results in a significantly lower tax liability due to slab rates and marginal relief u/s 87A. Therefore, the new regime is recommended.\"\n}",
+ "input_tokens": 1799,
+ "output_tokens": 4446,
+ "latency_s": 12.381,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:55:28+0530",
+ "prompt_sha": "4955df3debaa8ba3",
+ "extra": {
+  "repeat": 2,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

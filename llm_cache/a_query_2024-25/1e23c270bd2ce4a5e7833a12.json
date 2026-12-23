@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2024-25",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 8436000,\n    \"tax_payable\": 2660140,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross Salary\",\n        \"amount\": 8511000,\n        \"clause\": \"REGIME\"\n      },\n      {\n        \"label\": \"Standard Deduction\",\n        \"amount\": -75000,\n        \"clause\": \"SD-NEW\"\n      },\n      {\n        \"label\": \"Total Income\",\n        \"amount\": 8436000,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Tax on Slab\",\n        \"amount\": 2420800,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Surcharge\",\n        \"amount\": 242080,\n        \"clause\": \"SUR\"\n      },\n      {\n        \"label\": \"Cess\",\n        \"amount\": 106515,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": -10955,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 8436000,\n    \"tax_payable\": 2660140,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross Salary\",\n        \"amount\": 8511000,\n        \"clause\": \"REGIME\"\n      },\n      {\n        \"label\": \"Standard Deduction\",\n        \"amount\": -50000,\n        \"clause\": \"SD-OLD\"\n      },\n      {\n        \"label\": \"NPS Deduction\",\n        \"amount\": -25000,\n        \"clause\": \"80CCD1B\"\n      },\n      {\n        \"label\": \"Total Income\",\n        \"amount\": 8436000,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Tax on Slab\",\n        \"amount\": 2483300,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Surcharge\",\n        \"amount\": 248330,\n        \"clause\": \"SUR\"\n      },\n      {\n        \"label\": \"Cess\",\n        \"amount\": 109265,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": -180755,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"Both regimes result in the same tax payable due to higher standard deduction in the new regime compensating for other deductions under the old regime.\"\n}",
+ "input_tokens": 1806,
+ "output_tokens": 744,
+ "latency_s": 8.592,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:29:45+0530",
+ "prompt_sha": "5354f4feba400f4a",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

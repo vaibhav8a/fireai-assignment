@@ -42,7 +42,7 @@ Rules:
   "50k"/"50 hazaar" = 50000; monthly figures x 12; "1,23,45,678" = 12345678. Add a stated annual bonus to salary.
 - gross_salary: annual gross salary before tax. Treat CTC/package as gross salary (set salary_basis "ctc").
   If only take-home / in-hand pay is given, leave gross_salary null and set salary_basis "take_home".
-- age: the person's age on 31 March 2025 (if they turn 60 before that date, age is 60). null if not stated.
+- age: the person's own age (not a parent's) on 31 March 2025, in whole years. If they say they turn a new age before that date, use the new age; otherwise use the age they state (an 81-year-old is 81). null if not stated.
 - basic_da = basic + DA per year; hra_received = HRA component per year; rent_paid per year.
 - metro: true if the rented home is in Delhi/New Delhi, Mumbai, Kolkata or Chennai; false for any other named city; null if no city.
 - sec80c: total of PPF, ELSS, EPF, LIC, tuition fees, home-loan principal etc. "80C maxed out"/"80C full" = 150000.

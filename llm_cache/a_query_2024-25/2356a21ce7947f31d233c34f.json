@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2024-25",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 700000,\n    \"tax_payable\": 0,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 775000, \"clause\": \"REGIME\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -75000, \"clause\": \"SD-NEW\"},\n      {\"label\": \"Total Income\", \"amount\": 700000, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax on slab\", \"amount\": 25000, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Rebate u/s 87A\", \"amount\": -25000, \"clause\": \"87A-NEW\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 0, \"clause\": \"CESS\"},\n      {\"label\": \"Rounding\", \"amount\": 0, \"clause\": \"RND-TAX\"}\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 725000,\n    \"tax_payable\": 58500,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 775000, \"clause\": \"REGIME\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -50000, \"clause\": \"SD-OLD\"},\n      {\"label\": \"Total Income\", \"amount\": 725000, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax on slab\", \"amount\": 56250, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 2250, \"clause\": \"CESS\"},\n      {\"label\": \"Rounding\", \"amount\": 0, \"clause\": \"RND-TAX\"}\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"The new regime is recommended as it results in zero tax due to the 87A rebate and higher standard deduction.\"\n}",
+ "input_tokens": 1773,
+ "output_tokens": 516,
+ "latency_s": 3.629,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:32:20+0530",
+ "prompt_sha": "d3c3d87ba06a0c67",
+ "extra": {
+  "repeat": 5,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

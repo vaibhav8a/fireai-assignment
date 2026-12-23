@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2024-25",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 1200010,\n    \"tax_payable\": 83200,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross Salary\",\n        \"amount\": 1275006,\n        \"clause\": \"SD-NEW\"\n      },\n      {\n        \"label\": \"Standard Deduction\",\n        \"amount\": -75000,\n        \"clause\": \"SD-NEW\"\n      },\n      {\n        \"label\": \"Total Income\",\n        \"amount\": 1200010,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Tax on slab\",\n        \"amount\": 80001.5,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Health and Education Cess\",\n        \"amount\": 3200.06,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": -1.56,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 1225010,\n    \"tax_payable\": 187200,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross Salary\",\n        \"amount\": 1275006,\n        \"clause\": \"SD-OLD\"\n      },\n      {\n        \"label\": \"Standard Deduction\",\n        \"amount\": -50000,\n        \"clause\": \"SD-OLD\"\n      },\n      {\n        \"label\": \"Total Income\",\n        \"amount\": 1225010,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Tax on slab\",\n        \"amount\": 180003.0,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Health and Education Cess\",\n        \"amount\": 7200.12,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": -3.12,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"The new regime results in a lower tax liability of Rs 83,200 compared to Rs 187,200 under the old regime.\"\n}",
+ "input_tokens": 1774,
+ "output_tokens": 3154,
+ "latency_s": 11.422,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:28:09+0530",
+ "prompt_sha": "fa005f1b684ee452",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

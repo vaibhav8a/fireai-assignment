@@ -1,0 +1,117 @@
+fy: 2025-26
+ay: 2026-27
+clauses:
+  SD-NEW: Section 115BAC standard deduction of Rs 75,000
+  SD-OLD: Standard deduction of Rs 50,000 under the old regime
+  HRA: Section 10(13A) read with Rule 2A HRA exemption
+  HRA-NEW: HRA exemption u/s 10(13A) is not available under the new regime
+  HP-24B: Section 24(b) deduction for interest on housing loan
+  HP-NEW: Interest on self-occupied house property not allowed under new regime
+  80C: Section 80C deduction limit of Rs 1,50,000
+  80CCD1B: Section 80CCD(1B) additional NPS deduction limit of Rs 50,000
+  80D: Section 80D health insurance premium deduction
+  VIA-NEW: Chapter VI-A deductions not available under the new regime
+  VIA-CAP: Total Chapter VI-A deductions cannot exceed gross total income
+  RND-INC: Section 288A rounding of total income to nearest multiple of Rs 10
+  RND-TAX: Section 288B rounding of final tax to nearest multiple of Rs 10
+  SLAB-NEW: Income tax slab rates under the new regime (s.115BAC)
+  SLAB-OLD: Income tax slab rates under the old regime by age
+  87A-NEW: Section 87A rebate and marginal relief under the new regime
+  87A-OLD: Section 87A rebate under the old regime
+  SUR: Surcharge rates on income-tax based on income thresholds
+  SUR-MR: Marginal relief on surcharge
+  CESS: Health and Education Cess of 4%
+  REGIME: Default new regime with option to choose old regime
+rounding:
+  total_income: 10
+  tax: 10
+cess_rate: 0.04
+new_regime:
+  standard_deduction: 75000
+  slabs:
+  - upto: 400000
+    rate: 0.0
+  - upto: 800000
+    rate: 0.05
+  - upto: 1200000
+    rate: 0.1
+  - upto: 1600000
+    rate: 0.15
+  - upto: 2000000
+    rate: 0.2
+  - upto: 2400000
+    rate: 0.25
+  - upto: null
+    rate: 0.3
+  rebate_87a:
+    income_limit: 1200000
+    max_rebate: 60000
+    marginal_relief: true
+  surcharge:
+  - above: 5000000
+    rate: 0.1
+  - above: 10000000
+    rate: 0.15
+  - above: 20000000
+    rate: 0.25
+old_regime:
+  standard_deduction: 50000
+  slabs:
+    below_60:
+    - upto: 250000
+      rate: 0.0
+    - upto: 500000
+      rate: 0.05
+    - upto: 1000000
+      rate: 0.2
+    - upto: null
+      rate: 0.3
+    senior_60_79:
+    - upto: 300000
+      rate: 0.0
+    - upto: 500000
+      rate: 0.05
+    - upto: 1000000
+      rate: 0.2
+    - upto: null
+      rate: 0.3
+    super_senior_80_plus:
+    - upto: 500000
+      rate: 0.0
+    - upto: 1000000
+      rate: 0.2
+    - upto: null
+      rate: 0.3
+  rebate_87a:
+    income_limit: 500000
+    max_rebate: 12500
+    marginal_relief: false
+  surcharge:
+  - above: 5000000
+    rate: 0.1
+  - above: 10000000
+    rate: 0.15
+  - above: 20000000
+    rate: 0.25
+  - above: 50000000
+    rate: 0.37
+  hra:
+    metro_pct: 0.5
+    non_metro_pct: 0.4
+    rent_excess_over_salary_pct: 0.1
+    metro_cities:
+    - delhi
+    - mumbai
+    - kolkata
+    - chennai
+  sec80c_limit: 150000
+  sec80ccd_1b_limit: 50000
+  sec80d:
+    self_family: 25000
+    self_family_senior: 50000
+    parents: 25000
+    parents_senior: 50000
+    preventive_checkup_cap: 5000
+  sec24b:
+    self_occupied_cap: 200000
+    other_cap: 30000

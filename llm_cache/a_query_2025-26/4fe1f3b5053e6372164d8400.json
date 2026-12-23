@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2025-26",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 5000000,\n    \"tax_payable\": 1123200,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 5075000, \"clause\": \"REGIME\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -75000, \"clause\": \"SD-NEW\"},\n      {\"label\": \"Total Income\", \"amount\": 5000000, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax on Slabs\", \"amount\": 1080000, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 43200, \"clause\": \"CESS\"}\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 5025000,\n    \"tax_payable\": 1391000,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 5075000, \"clause\": \"REGIME\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -50000, \"clause\": \"SD-OLD\"},\n      {\"label\": \"Total Income\", \"amount\": 5025000, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax on Slabs\", \"amount\": 1320000, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Surcharge\", \"amount\": 132000, \"clause\": \"SUR\"},\n      {\"label\": \"Marginal Relief\", \"amount\": -114500, \"clause\": \"SUR-MR\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 53500, \"clause\": \"CESS\"}\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"The new regime results in a lower tax liability because of a higher standard deduction and more beneficial slab rates.\"\n}",
+ "input_tokens": 1799,
+ "output_tokens": 2816,
+ "latency_s": 6.94,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:44:13+0530",
+ "prompt_sha": "02054b62102409b7",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2024-25",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 299990,\n    \"tax_payable\": 0,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 374990, \"clause\": \"\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -75000, \"clause\": \"SD-NEW\"},\n      {\"label\": \"Total Income\", \"amount\": 299990, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax on total income\", \"amount\": 0, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Rebate u/s 87A\", \"amount\": 0, \"clause\": \"87A-NEW\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 0, \"clause\": \"CESS\"},\n      {\"label\": \"Rounding\", \"amount\": 0, \"clause\": \"RND-TAX\"}\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 324990,\n    \"tax_payable\": 0,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 374990, \"clause\": \"\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -50000, \"clause\": \"SD-OLD\"},\n      {\"label\": \"Total Income\", \"amount\": 324990, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax on total income\", \"amount\": 3749.5, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Rebate u/s 87A\", \"amount\": -3749.5, \"clause\": \"87A-OLD\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 0, \"clause\": \"CESS\"},\n      {\"label\": \"Rounding\", \"amount\": 0, \"clause\": \"RND-TAX\"}\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"Both regimes result in zero tax payable after rebates and deductions. The new regime is recommended as the default.\"\n}",
+ "input_tokens": 1773,
+ "output_tokens": 2342,
+ "latency_s": 6.771,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:30:53+0530",
+ "prompt_sha": "02a902752937dd6b",
+ "extra": {
+  "repeat": 6,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

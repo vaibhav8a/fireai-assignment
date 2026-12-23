@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2024-25",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 50000000,\n    \"tax_payable\": 16412520,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 50075000, \"clause\": \"REGIME\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -75000, \"clause\": \"SD-NEW\"},\n      {\"label\": \"Total Income\", \"amount\": 50000000, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax on Slabs\", \"amount\": 14700000, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Surcharge\", \"amount\": 1102500, \"clause\": \"SUR\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 609720, \"clause\": \"CESS\"},\n      {\"label\": \"Rounding\", \"amount\": 0, \"clause\": \"RND-TAX\"}\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 50025000,\n    \"tax_payable\": 18274140,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 50075000, \"clause\": \"REGIME\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -50000, \"clause\": \"SD-OLD\"},\n      {\"label\": \"Total Income\", \"amount\": 50025000, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax on Slabs\", \"amount\": 14707500, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Surcharge\", \"amount\": 2862960, \"clause\": \"SUR\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 703680, \"clause\": \"CESS\"},\n      {\"label\": \"Rounding\", \"amount\": 0, \"clause\": \"RND-TAX\"}\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"The new regime is recommended because it results in a lower tax payable due to a higher standard deduction and lower surcharge rates at this income level.\"\n}",
+ "input_tokens": 1775,
+ "output_tokens": 575,
+ "latency_s": 2.474,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:23:57+0530",
+ "prompt_sha": "0539dd84bda5639c",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

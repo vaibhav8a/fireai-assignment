@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2025-26",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 825000,\n    \"tax_payable\": 35880,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross Salary\",\n        \"amount\": 900000,\n        \"clause\": \"REGIME\"\n      },\n      {\n        \"label\": \"Standard Deduction\",\n        \"amount\": -75000,\n        \"clause\": \"SD-NEW\"\n      },\n      {\n        \"label\": \"Total Income\",\n        \"amount\": 825000,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Slab 4,00,001 to 8,00,000\",\n        \"amount\": 20000,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Slab 8,00,001 to 8,25,000\",\n        \"amount\": 2500,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Health and Education Cess\",\n        \"amount\": 900,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": -10,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 850000,\n    \"tax_payable\": 83200,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross Salary\",\n        \"amount\": 900000,\n        \"clause\": \"REGIME\"\n      },\n      {\n        \"label\": \"HRA Exemption\",\n        \"amount\": 0,\n        \"clause\": \"HRA\"\n      },\n      {\n        \"label\": \"Standard Deduction\",\n        \"amount\": -50000,\n        \"clause\": \"SD-OLD\"\n      },\n      {\n        \"label\": \"Home Loan Interest\",\n        \"amount\": 0,\n        \"clause\": \"HP-24B\"\n      },\n      {\n        \"label\": \"Total Income\",\n        \"amount\": 850000,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Slab 2,50,001 to 5,00,000\",\n        \"amount\": 12500,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Slab 5,00,001 to 8,50,000\",\n        \"amount\": 70000,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Health and Education Cess\",\n        \"amount\": 3300,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": -20,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"The new regime results in a lower tax liability of Rs 35,880 compared to Rs 83,200 under the old regime.\"\n}",
+ "input_tokens": 1824,
+ "output_tokens": 836,
+ "latency_s": 2.697,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:44:57+0530",
+ "prompt_sha": "5b3d92f2e56df174",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2025-26",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 1025000,\n    \"tax_payable\": 0,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross Salary\",\n        \"amount\": 1100000,\n        \"clause\": \"SD-NEW\"\n      },\n      {\n        \"label\": \"Standard Deduction\",\n        \"amount\": -75000,\n        \"clause\": \"SD-NEW\"\n      },\n      {\n        \"label\": \"Total Income\",\n        \"amount\": 1025000,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Tax on slab 4,00,001 to 8,00,000\",\n        \"amount\": 20000,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Tax on slab 8,00,001 to 10,25,000\",\n        \"amount\": 22500,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Rebate u/s 87A\",\n        \"amount\": -42500,\n        \"clause\": \"87A-NEW\"\n      },\n      {\n        \"label\": \"Health and Education Cess\",\n        \"amount\": 0,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": 0,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 950000,\n    \"tax_payable\": 106600,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross Salary\",\n        \"amount\": 1100000,\n        \"clause\": \"SD-OLD\"\n      },\n      {\n        \"label\": \"Standard Deduction\",\n        \"amount\": -50000,\n        \"clause\": \"SD-OLD\"\n      },\n      {\n        \"label\": \"Section 80C Deduction\",\n        \"amount\": -100000,\n        \"clause\": \"80C\"\n      },\n      {\n        \"label\": \"Total Income\",\n        \"amount\": 950000,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Tax on slab 2,50,001 to 5,00,000\",\n        \"amount\": 12500,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Tax on slab 5,00,001 to 9,50,000\",\n        \"amount\": 90000,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Health and Education Cess\",\n        \"amount\": 4100,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": 0,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"The new regime results in zero tax liability due to the higher standard deduction and section 87A rebate, making it much more favorable than the old regime.\"\n}",
+ "input_tokens": 1813,
+ "output_tokens": 2777,
+ "latency_s": 10.373,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:45:09+0530",
+ "prompt_sha": "49cee0c3f0c04d65",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

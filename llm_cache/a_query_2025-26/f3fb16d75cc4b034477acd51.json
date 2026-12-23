@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2025-26",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 1270580,\n    \"tax_payable\": 71500,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross Salary\",\n        \"amount\": 1345580,\n        \"clause\": \"SD-NEW\"\n      },\n      {\n        \"label\": \"Standard Deduction\",\n        \"amount\": -75000,\n        \"clause\": \"SD-NEW\"\n      },\n      {\n        \"label\": \"Total Income\",\n        \"amount\": 1270580,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Up to 4,00,000\",\n        \"amount\": 0,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"4,00,001 - 8,00,000 @ 5%\",\n        \"amount\": 20000,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"8,00,001 - 12,00,000 @ 10%\",\n        \"amount\": 40000,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"12,00,001 - 16,00,000 @ 15%\",\n        \"amount\": 10587,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Marginal Relief\",\n        \"amount\": -187,\n        \"clause\": \"87A-NEW\"\n      },\n      {\n        \"label\": \"Health and Education Cess @ 4%\",\n        \"amount\": 2748,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": -3,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 1295580,\n    \"tax_payable\": 210600,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross Salary\",\n        \"amount\": 1345580,\n        \"clause\": \"SD-OLD\"\n      },\n      {\n        \"label\": \"Standard Deduction\",\n        \"amount\": -50000,\n        \"clause\": \"SD-OLD\"\n      },\n      {\n        \"label\": \"Total Income\",\n        \"amount\": 1295580,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Up to 2,50,000\",\n        \"amount\": 0,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"2,50,001 - 5,00,000 @ 5%\",\n        \"amount\": 12500,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"5,00,001 - 10,00,000 @ 20%\",\n        \"amount\": 100000,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Above 10,00,000 @ 30%\",\n        \"amount\": 88674,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Health and Education Cess @ 4%\",\n        \"amount\": 8426,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": 0,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"The new regime yields a significantly lower tax liability due to a higher standard deduction and more beneficial tax slabs, plus marginal relief.\"\n}",
+ "input_tokens": 1799,
+ "output_tokens": 1013,
+ "latency_s": 7.864,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:56:16+0530",
+ "prompt_sha": "4955df3debaa8ba3",
+ "extra": {
+  "repeat": 8,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

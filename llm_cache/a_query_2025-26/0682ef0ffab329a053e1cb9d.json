@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2025-26",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 1599990,\n    \"tax_payable\": 124800,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross salary\",\n        \"amount\": 1674990,\n        \"clause\": \"SD-NEW\"\n      },\n      {\n        \"label\": \"Standard deduction\",\n        \"amount\": -75000,\n        \"clause\": \"SD-NEW\"\n      },\n      {\n        \"label\": \"Total income\",\n        \"amount\": 1599990,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Income tax on slabs\",\n        \"amount\": 119998.5,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Health and Education Cess\",\n        \"amount\": 4799.94,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": 1.56,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 1424990,\n    \"tax_payable\": 249600,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross salary\",\n        \"amount\": 1674990,\n        \"clause\": \"SD-OLD\"\n      },\n      {\n        \"label\": \"Standard deduction\",\n        \"amount\": -50000,\n        \"clause\": \"SD-OLD\"\n      },\n      {\n        \"label\": \"Interest on self-occupied house property\",\n        \"amount\": -200000,\n        \"clause\": \"HP-24B\"\n      },\n      {\n        \"label\": \"Total income\",\n        \"amount\": 1424990,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Income tax on slabs\",\n        \"amount\": 239997,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Health and Education Cess\",\n        \"amount\": 9599.88,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": 3.12,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"The new regime offers a significantly lower tax liability due to more favorable slab rates and a higher standard deduction.\"\n}",
+ "input_tokens": 1799,
+ "output_tokens": 3312,
+ "latency_s": 7.145,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:43:00+0530",
+ "prompt_sha": "ded180e10c9f77cf",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

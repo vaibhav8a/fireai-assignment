@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2024-25",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 1201000,\n    \"tax_payable\": 88400,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 1276000, \"clause\": \"REGIME\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -75000, \"clause\": \"SD-NEW\"},\n      {\"label\": \"Total Income\", \"amount\": 1201000, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax on slab up to 3,00,000\", \"amount\": 0, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Tax on slab 3,00,001 - 7,00,000\", \"amount\": 20000, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Tax on slab 7,00,001 - 10,00,000\", \"amount\": 30000, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Tax on slab 10,00,001 - 12,00,000\", \"amount\": 35150, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 3480, \"clause\": \"CESS\"},\n      {\"label\": \"Rounding\", \"amount\": -30, \"clause\": \"RND-TAX\"}\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 1226000,\n    \"tax_payable\": 182000,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 1276000, \"clause\": \"REGIME\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -50000, \"clause\": \"SD-OLD\"},\n      {\"label\": \"Total Income\", \"amount\": 1226000, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax on slab up to 2,50,000\", \"amount\": 0, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Tax on slab 2,50,001 - 5,00,000\", \"amount\": 12500, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Tax on slab 5,00,001 - 10,00,000\", \"amount\": 100000, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Tax on slab above 10,00,000\", \"amount\": 67800, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 7170, \"clause\": \"CESS\"},\n      {\"label\": \"Rounding\", \"amount\": -70, \"clause\": \"RND-TAX\"}\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"The new regime yields a lower tax payable of Rs 88,400 compared to Rs 182,000 under the old regime, making it the better choice.\"\n}",
+ "input_tokens": 1774,
+ "output_tokens": 810,
+ "latency_s": 2.39,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:36:50+0530",
+ "prompt_sha": "f75bc3e43431217b",
+ "extra": {
+  "repeat": 5,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

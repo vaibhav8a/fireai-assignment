@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2024-25",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 1025000,\n    \"tax_payable\": 67600,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 1100000, \"clause\": \"REGIME\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -75000, \"clause\": \"SD-NEW\"},\n      {\"label\": \"Total Income\", \"amount\": 1025000, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax up to 3,00,000\", \"amount\": 0, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Tax from 3,00,001 to 7,00,000 @ 5%\", \"amount\": 20000, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Tax from 7,00,001 to 10,00,000 @ 10%\", \"amount\": 30000, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Tax above 10,00,000 @ 15%\", \"amount\": 3750, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Health and Education Cess @ 4%\", \"amount\": 2150, \"clause\": \"CESS\"},\n      {\"label\": \"Rounding\", \"amount\": 10, \"clause\": \"RND-TAX\"}\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 850000,\n    \"tax_payable\": 85800,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 1100000, \"clause\": \"REGIME\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -50000, \"clause\": \"SD-OLD\"},\n      {\"label\": \"Section 80C Deduction\", \"amount\": -150000, \"clause\": \"80C\"},\n      {\"label\": \"Section 80CCD(1B) Deduction\", \"amount\": -30000, \"clause\": \"80CCD1B\"},\n      {\"label\": \"Total Income\", \"amount\": 870000, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax up to 2,50,000\", \"amount\": 0, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Tax from 2,50,001 to 5,00,000 @ 5%\", \"amount\": 12500, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Tax from 5,00,001 to 8,70,000 @ 20%\", \"amount\": 74000, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Health and Education Cess @ 4%\", \"amount\": 3460, \"clause\": \"CESS\"},\n      {\"label\": \"Rounding\", \"amount\": -160, \"clause\": \"RND-TAX\"}\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"The new regime results in a lower tax liability of Rs 67,600 compared to Rs 85,800 under the old regime.\"\n}",
+ "input_tokens": 1806,
+ "output_tokens": 832,
+ "latency_s": 2.617,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:25:36+0530",
+ "prompt_sha": "a6a6c77bfffa8e34",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2025-26",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 20000000,\n    \"tax_payable\": 6673680,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross Salary\",\n        \"amount\": 20075000,\n        \"clause\": \"REGIME\"\n      },\n      {\n        \"label\": \"Standard Deduction\",\n        \"amount\": -75000,\n        \"clause\": \"SD-NEW\"\n      },\n      {\n        \"label\": \"Total Income\",\n        \"amount\": 20000000,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Tax on slab\",\n        \"amount\": 5580000,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Surcharge\",\n        \"amount\": 837000,\n        \"clause\": \"SUR\"\n      },\n      {\n        \"label\": \"Health and Education Cess\",\n        \"amount\": 256680,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": 0,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 19825000,\n    \"tax_payable\": 6888960,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross Salary\",\n        \"amount\": 20075000,\n        \"clause\": \"REGIME\"\n      },\n      {\n        \"label\": \"Standard Deduction\",\n        \"amount\": -50000,\n        \"clause\": \"SD-OLD\"\n      },\n      {\n        \"label\": \"Home Loan Interest\",\n        \"amount\": -200000,\n        \"clause\": \"HP-24B\"\n      },\n      {\n        \"label\": \"Total Income\",\n        \"amount\": 19825000,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Tax on slab\",\n        \"amount\": 5760000,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Surcharge\",\n        \"amount\": 864000,\n        \"clause\": \"SUR\"\n      },\n      {\n        \"label\": \"Health and Education Cess\",\n        \"amount\": 264960,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": 0,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"The new regime yields a lower tax liability because of the higher standard deduction and more favorable slab rates.\"\n}",
+ "input_tokens": 1800,
+ "output_tokens": 3221,
+ "latency_s": 10.506,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:44:38+0530",
+ "prompt_sha": "efab3b4b5c2dfd54",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

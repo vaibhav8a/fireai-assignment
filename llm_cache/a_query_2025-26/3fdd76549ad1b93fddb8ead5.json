@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2025-26",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 455000,\n    \"tax_payable\": 0,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 530000, \"clause\": \"REGIME\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -75000, \"clause\": \"SD-NEW\"},\n      {\"label\": \"Total Income\", \"amount\": 455000, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax on Slab\", \"amount\": 2750, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Rebate u/s 87A\", \"amount\": -2750, \"clause\": \"87A-NEW\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 0, \"clause\": \"CESS\"}\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 480000,\n    \"tax_payable\": 0,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 530000, \"clause\": \"REGIME\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -50000, \"clause\": \"SD-OLD\"},\n      {\"label\": \"Total Income\", \"amount\": 480000, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax on Slab\", \"amount\": 11500, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Rebate u/s 87A\", \"amount\": -11500, \"clause\": \"87A-OLD\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 0, \"clause\": \"CESS\"}\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"Both regimes result in zero tax payable after rebate, but the new regime is recommended as it is the default and yields a lower taxable income due to a higher standard deduction.\"\n}",
+ "input_tokens": 1798,
+ "output_tokens": 507,
+ "latency_s": 2.926,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:43:59+0530",
+ "prompt_sha": "370c374c9c493b1e",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

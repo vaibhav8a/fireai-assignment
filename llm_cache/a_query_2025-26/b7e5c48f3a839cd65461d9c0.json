@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2025-26",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 1200000,\n    \"tax_payable\": 0,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross salary\",\n        \"amount\": 1275000,\n        \"clause\": \"SD-NEW\"\n      },\n      {\n        \"label\": \"Standard deduction\",\n        \"amount\": -75000,\n        \"clause\": \"SD-NEW\"\n      },\n      {\n        \"label\": \"Total income\",\n        \"amount\": 1200000,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Tax on slab 4,00,001 - 8,00,000\",\n        \"amount\": 20000,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Tax on slab 8,00,001 - 12,00,000\",\n        \"amount\": 40000,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Rebate u/s 87A\",\n        \"amount\": -60000,\n        \"clause\": \"87A-NEW\"\n      },\n      {\n        \"label\": \"Cess\",\n        \"amount\": 0,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": 0,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 1225000,\n    \"tax_payable\": 187200,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross salary\",\n        \"amount\": 1275000,\n        \"clause\": \"SD-OLD\"\n      },\n      {\n        \"label\": \"Standard deduction\",\n        \"amount\": -50000,\n        \"clause\": \"SD-OLD\"\n      },\n      {\n        \"label\": \"Total income\",\n        \"amount\": 1225000,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Tax on slab 2,50,001 - 5,00,000\",\n        \"amount\": 12500,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Tax on slab 5,00,001 - 10,00,000\",\n        \"amount\": 100000,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Tax on slab 10,00,001 - 12,25,000\",\n        \"amount\": 67500,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Cess\",\n        \"amount\": 7200,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": 0,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"The new regime results in zero tax due to the Rs 60,000 rebate u/s 87A on a taxable income of Rs 12,00,000, whereas the old regime results in a tax payable of Rs 1,87,200.\"\n}",
+ "input_tokens": 1799,
+ "output_tokens": 3635,
+ "latency_s": 9.005,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:55:02+0530",
+ "prompt_sha": "c74581bc1ef34758",
+ "extra": {
+  "repeat": 8,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

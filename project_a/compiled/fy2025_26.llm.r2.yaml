@@ -1,0 +1,133 @@
+fy: 2025-26
+ay: 2026-27
+clauses:
+  SD-NEW: 'Standard deduction: Rs 75,000, or the salary if lower.'
+  SD-OLD: 'Standard deduction: Rs 50,000, or the salary (after HRA exemption) if lower.'
+  HRA: 'HRA exemption u/s 10(13A), Rule 2A (only if HRA is received and rent is paid):
+    least of (1) HRA received; (2) rent paid minus 10% of salary; (3) 50% of salary
+    if the rented house is in Delhi, Mumbai, Kolkata or Chennai, else 40% of salary.'
+  HRA-NEW: HRA exemption u/s 10(13A) is NOT allowed.
+  HP-24B: 'Interest on a loan for a self-occupied house: deductible up to 2,00,000
+    if the loan was taken on or after 1-4-1999 to buy or build it; otherwise up to
+    30,000.'
+  HP-NEW: Interest on a home loan for a self-occupied house (s.24(b)) is NOT allowed.
+  80C: 'Section 80C together with 80CCC and 80CCD(1): up to 1,50,000.'
+  80CCD1B: 'Additional own NPS contribution u/s 80CCD(1B): up to 50,000, over and
+    above the 80C limit.'
+  80D: 'Health insurance u/s 80D: self/spouse/children up to 25,000 (50,000 if 60
+    or older); parents up to 25,000 (50,000 if 60 or older).'
+  VIA-NEW: Deductions u/s 80C, 80CCD(1B), 80D are NOT allowed.
+  VIA-CAP: Total Chapter VI-A deductions (80C, 80CCD(1B), 80D) cannot exceed gross
+    total income.
+  RND-INC: Round total income to the nearest multiple of Rs 10 (s.288A) before applying
+    rates.
+  RND-TAX: Round the final tax to the nearest multiple of Rs 10 (s.288B).
+  SLAB-NEW: 'Rates on total income: up to 4,00,000 nil; 4,00,001-8,00,000 5%; 8,00,001-12,00,000
+    10%; 12,00,001-16,00,000 15%; 16,00,001-20,00,000 20%; 20,00,001-24,00,000 25%;
+    above 24,00,000 30%.'
+  SLAB-OLD: Rates on total income by age on any day of the year for below 60, 60 to
+    79, and 80 or older.
+  87A-NEW: 'Rebate u/s 87A: if total income does not exceed 12,00,000, rebate = tax,
+    up to 60,000 with marginal relief.'
+  87A-OLD: 'Rebate u/s 87A: if total income does not exceed 5,00,000, rebate = tax,
+    up to 12,500. No marginal relief.'
+  SUR: Surcharge on income-tax (after rebate) when total income exceeds 50 lakh, 1
+    crore, 2 crore, or 5 crore.
+  SUR-MR: 'Marginal relief on surcharge: tax plus surcharge cannot exceed threshold
+    tax plus excess income.'
+  CESS: 'Health and Education Cess: 4% of (income-tax + surcharge).'
+  REGIME: The new regime (s.115BAC) is the default. A salaried person may opt for
+    the old regime.
+rounding:
+  total_income: 10
+  tax: 10
+cess_rate: 0.04
+new_regime:
+  standard_deduction: 75000
+  slabs:
+  - upto: 400000
+    rate: 0.0
+  - upto: 800000
+    rate: 0.05
+  - upto: 1200000
+    rate: 0.1
+  - upto: 1600000
+    rate: 0.15
+  - upto: 2000000
+    rate: 0.2
+  - upto: 2400000
+    rate: 0.25
+  - upto: null
+    rate: 0.3
+  rebate_87a:
+    income_limit: 1200000
+    max_rebate: 60000
+    marginal_relief: true
+  surcharge:
+  - above: 5000000
+    rate: 0.1
+  - above: 10000000
+    rate: 0.15
+  - above: 20000000
+    rate: 0.25
+old_regime:
+  standard_deduction: 50000
+  slabs:
+    below_60:
+    - upto: 250000
+      rate: 0.0
+    - upto: 500000
+      rate: 0.05
+    - upto: 1000000
+      rate: 0.2
+    - upto: null
+      rate: 0.3
+    senior_60_79:
+    - upto: 300000
+      rate: 0.0
+    - upto: 500000
+      rate: 0.05
+    - upto: 1000000
+      rate: 0.2
+    - upto: null
+      rate: 0.3
+    super_senior_80_plus:
+    - upto: 500000
+      rate: 0.0
+    - upto: 1000000
+      rate: 0.2
+    - upto: null
+      rate: 0.3
+  rebate_87a:
+    income_limit: 500000
+    max_rebate: 12500
+    marginal_relief: false
+  surcharge:
+  - above: 5000000
+    rate: 0.1
+  - above: 10000000
+    rate: 0.15
+  - above: 20000000
+    rate: 0.25
+  - above: 50000000
+    rate: 0.37
+  hra:
+    metro_pct: 0.5
+    non_metro_pct: 0.4
+    rent_excess_over_salary_pct: 0.1
+    metro_cities:
+    - delhi
+    - mumbai
+    - kolkata
+    - chennai
+  sec80c_limit: 150000
+  sec80ccd_1b_limit: 50000
+  sec80d:
+    self_family: 25000
+    self_family_senior: 50000
+    parents: 25000
+    parents_senior: 50000
+    preventive_checkup_cap: 5000
+  sec24b:
+    self_occupied_cap: 200000
+    other_cap: 30000

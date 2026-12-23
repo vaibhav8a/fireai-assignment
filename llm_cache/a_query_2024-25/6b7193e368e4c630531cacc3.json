@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2024-25",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 1000010,\n    \"tax_payable\": 54600,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross Salary\",\n        \"amount\": 1075010,\n        \"clause\": \"REGIME\"\n      },\n      {\n        \"label\": \"Standard Deduction\",\n        \"amount\": -75000,\n        \"clause\": \"SD-NEW\"\n      },\n      {\n        \"label\": \"Total Income\",\n        \"amount\": 1000010,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Tax on slab 0 - 3,00,000\",\n        \"amount\": 0,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Tax on slab 3,00,001 - 7,00,000\",\n        \"amount\": 20000,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Tax on slab 7,00,001 - 10,00,000\",\n        \"amount\": 30000,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Tax on slab 10,00,001 - 12,00,000\",\n        \"amount\": 2,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Health and Education Cess\",\n        \"amount\": 2080,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": -2,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 1025010,\n    \"tax_payable\": 121170,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross Salary\",\n        \"amount\": 1075010,\n        \"clause\": \"REGIME\"\n      },\n      {\n        \"label\": \"Standard Deduction\",\n        \"amount\": -50000,\n        \"clause\": \"SD-OLD\"\n      },\n      {\n        \"label\": \"Total Income\",\n        \"amount\": 1025010,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Tax on slab 0 - 2,50,000\",\n        \"amount\": 0,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Tax on slab 2,50,001 - 5,00,000\",\n        \"amount\": 12500,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Tax on slab 5,00,001 - 10,00,000\",\n        \"amount\": 100000,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Tax on slab above 10,00,000\",\n        \"amount\": 7503,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Health and Education Cess\",\n        \"amount\": 4800,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": -3,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"The new tax regime results in a lower tax liability of Rs 54,600 compared to Rs 121,170 under the old regime, mainly due to a higher standard deduction and lower slab rates.\"\n}",
+ "input_tokens": 1774,
+ "output_tokens": 993,
+ "latency_s": 5.277,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:35:36+0530",
+ "prompt_sha": "2f136e55f7d19067",
+ "extra": {
+  "repeat": 7,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

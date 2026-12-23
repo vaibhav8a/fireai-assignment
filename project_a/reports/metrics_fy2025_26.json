@@ -10,8 +10,8 @@
    "traceable_pct": 100.0,
    "deterministic_pct": 100.0,
    "latency": {
-    "median_ms": 0.247,
-    "p95_ms": 0.453
+    "median_ms": 0.243,
+    "p95_ms": 0.446
    },
    "llm_cost_per_1000_usd": 0.0,
    "failures": [],
@@ -19,11 +19,240 @@
   },
   {
    "implementation": "(b) LLM at query time",
-   "status": "not run: no cached response for a_query_2025-26/e93e6b047b78f71cd4f7937f and no GEMINI_API_KEY"
+   "model": "gemini-3.5-flash-lite",
+   "cases": 22,
+   "exact_pct": 63.6,
+   "within_10_pct": 63.6,
+   "recommendation_pct": 100.0,
+   "traceable_pct": 77.3,
+   "deterministic_pct": 20.0,
+   "determinism_cases": 5,
+   "determinism": [
+    {
+     "id": "new-slab-001",
+     "distinct_answers": 3
+    },
+    {
+     "id": "new-slab-013",
+     "distinct_answers": 5
+    },
+    {
+     "id": "rebate-new-001",
+     "distinct_answers": 2
+    },
+    {
+     "id": "rebate-new-006",
+     "distinct_answers": 6
+    },
+    {
+     "id": "old-slab-001",
+     "distinct_answers": 1
+    }
+   ],
+   "latency": {
+    "median_ms": 6961,
+    "p95_ms": 12284
+   },
+   "llm_cost_per_1000_usd": 5.9053,
+   "exact_by_group": {
+    "new-slab": "1/2",
+    "rebate-new": "0/2",
+    "old-slab": "2/2",
+    "rebate-old": "2/2",
+    "surcharge": "1/2",
+    "hra": "1/2",
+    "ded": "1/2",
+    "homeloan": "2/2",
+    "degenerate": "2/2",
+    "rounding": "1/2",
+    "mixed": "1/2"
+   },
+   "planned_cases": 22,
+   "partial": null,
+   "failures": [
+    {
+     "id": "new-slab-013",
+     "group": "new-slab",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": true,
+     "got": [
+      124800,
+      249600
+     ],
+     "expected": [
+      124800,
+      312000
+     ]
+    },
+    {
+     "id": "rebate-new-001",
+     "group": "rebate-new",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": false,
+     "got": [
+      0,
+      184600
+     ],
+     "expected": [
+      0,
+      187200
+     ]
+    },
+    {
+     "id": "rebate-new-006",
+     "group": "rebate-new",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": false,
+     "got": [
+      71500,
+      210600
+     ],
+     "expected": [
+      73400,
+      209220
+     ]
+    },
+    {
+     "id": "surcharge-011",
+     "group": "surcharge",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": true,
+     "got": [
+      6673680,
+      6888960
+     ],
+     "expected": [
+      6673680,
+      6977750
+     ]
+    },
+    {
+     "id": "hra-007",
+     "group": "hra",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": false,
+     "got": [
+      35880,
+      83200
+     ],
+     "expected": [
+      0,
+      85800
+     ]
+    },
+    {
+     "id": "ded-010",
+     "group": "ded",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": true,
+     "got": [
+      54600,
+      104000
+     ],
+     "expected": [
+      0,
+      96200
+     ]
+    },
+    {
+     "id": "rounding-001",
+     "group": "rounding",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": false,
+     "got": [
+      0,
+      182010
+     ],
+     "expected": [
+      0,
+      187200
+     ]
+    },
+    {
+     "id": "mixed-001",
+     "group": "mixed",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": false,
+     "got": [
+      54600,
+      58240
+     ],
+     "expected": [
+      0,
+      64610
+     ]
+    }
+   ]
   },
   {
    "implementation": "(c) LLM-compiled rules",
-   "status": "not run: no cached response for a_compile_2025-26/343d9b0d6029278e6e369a66 and no GEMINI_API_KEY"
+   "model": "gemini-3.5-flash-lite",
+   "compiles": [
+    {
+     "file": "project_a/compiled/fy2025_26.llm.yaml",
+     "schema_errors": [],
+     "review_diff": [
+      "old_regime/hra/metro_cities: ['delhi', 'mumbai', 'kolkata', 'chennai'] != reference ['delhi', 'new delhi', 'mumbai', 'kolkata', 'chennai']"
+     ],
+     "input_tokens": 3031,
+     "output_tokens": 3635,
+     "latency_s": 7.24,
+     "cost_usd": 0.0099968
+    },
+    {
+     "file": "project_a/compiled/fy2025_26.llm.r1.yaml",
+     "schema_errors": [],
+     "review_diff": [
+      "old_regime/hra/metro_cities: ['delhi', 'mumbai', 'kolkata', 'chennai'] != reference ['delhi', 'new delhi', 'mumbai', 'kolkata', 'chennai']"
+     ],
+     "input_tokens": 3031,
+     "output_tokens": 4021,
+     "latency_s": 12.17,
+     "cost_usd": 0.010961799999999999
+    },
+    {
+     "file": "project_a/compiled/fy2025_26.llm.r2.yaml",
+     "schema_errors": [],
+     "review_diff": [
+      "old_regime/hra/metro_cities: ['delhi', 'mumbai', 'kolkata', 'chennai'] != reference ['delhi', 'new delhi', 'mumbai', 'kolkata', 'chennai']"
+     ],
+     "input_tokens": 3031,
+     "output_tokens": 5341,
+     "latency_s": 13.08,
+     "cost_usd": 0.0142618
+    }
+   ],
+   "identical_configs_across_compiles": "1/3",
+   "one_time_compile_cost_usd": 0.01174,
+   "cases": 230,
+   "exact_pct": 100.0,
+   "within_10_pct": 100.0,
+   "recommendation_pct": 100.0,
+   "traceable_pct": 100.0,
+   "deterministic_pct": 100.0,
+   "latency": {
+    "median_ms": 0.243,
+    "p95_ms": 0.445
+   },
+   "llm_cost_per_1000_usd": 0.0,
+   "failures": [],
+   "n_failures": 0
   }
  ]
 }

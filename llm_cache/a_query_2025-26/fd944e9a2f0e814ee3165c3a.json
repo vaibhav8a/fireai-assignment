@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2025-26",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 399990,\n    \"tax_payable\": 0,\n    \"income_lines\": [\n      {\n        \"label\": \"Salary\",\n        \"amount\": 474990,\n        \"clause\": \"SD-NEW\"\n      },\n      {\n        \"label\": \"Standard deduction\",\n        \"amount\": -75000,\n        \"clause\": \"SD-NEW\"\n      },\n      {\n        \"label\": \"Total income\",\n        \"amount\": 399990,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Tax on slab\",\n        \"amount\": 0,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Rebate\",\n        \"amount\": 0,\n        \"clause\": \"87A-NEW\"\n      },\n      {\n        \"label\": \"Health and Education Cess\",\n        \"amount\": 0,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": 0,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 424990,\n    \"tax_payable\": 0,\n    \"income_lines\": [\n      {\n        \"label\": \"Salary\",\n        \"amount\": 474990,\n        \"clause\": \"SD-OLD\"\n      },\n      {\n        \"label\": \"Standard deduction\",\n        \"amount\": -50000,\n        \"clause\": \"SD-OLD\"\n      },\n      {\n        \"label\": \"Total income\",\n        \"amount\": 424990,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Tax on slab\",\n        \"amount\": 8750,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Rebate\",\n        \"amount\": -8750,\n        \"clause\": \"87A-OLD\"\n      },\n      {\n        \"label\": \"Health and Education Cess\",\n        \"amount\": 0,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": 0,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"Both regimes result in zero tax payable after applicable rebates, and the new regime is recommended by default when tax amounts are equal.\"\n}",
+ "input_tokens": 1798,
+ "output_tokens": 3207,
+ "latency_s": 12.922,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:42:44+0530",
+ "prompt_sha": "1b82a4754ab19f54",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

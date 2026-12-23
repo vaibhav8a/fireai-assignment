@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2024-25",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 19999990,\n    \"tax_payable\": 5483990,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 20075000, \"clause\": \"REGIME\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -75000, \"clause\": \"SD-NEW\"},\n      {\"label\": \"Total Income\", \"amount\": 19999990, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax on Slab up to 15,00,000\", \"amount\": 140000, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Tax on Slab above 15,00,000\", \"amount\": 5429997, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Surcharge\", \"amount\": 141399.9, \"clause\": \"SUR\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 228592, \"clause\": \"CESS\"},\n      {\"label\": \"Rounding\", \"amount\": -1.9, \"clause\": \"RND-TAX\"}\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 20025000,\n    \"tax_payable\": 6396000,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 20075000, \"clause\": \"REGIME\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -50000, \"clause\": \"SD-OLD\"},\n      {\"label\": \"Total Income\", \"amount\": 20025000, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax on Slab up to 10,00,000\", \"amount\": 112500, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Tax on Slab above 10,00,000\", \"amount\": 5707500, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Surcharge\", \"amount\": 435000, \"clause\": \"SUR\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 250500, \"clause\": \"CESS\"},\n      {\"label\": \"Rounding\", \"amount\": 0, \"clause\": \"RND-TAX\"}\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"The new regime results in a lower tax liability compared to the old regime due to lower tax slab rates and higher standard deduction.\"\n}",
+ "input_tokens": 1775,
+ "output_tokens": 674,
+ "latency_s": 2.538,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:23:53+0530",
+ "prompt_sha": "cfe3003a5bcba373",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

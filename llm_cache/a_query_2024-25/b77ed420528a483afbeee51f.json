@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2024-25",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 925000,\n    \"tax_payable\": 54600,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 1000000, \"clause\": \"REGIME\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -75000, \"clause\": \"SD-NEW\"},\n      {\"label\": \"Total Income\", \"amount\": 925000, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax on slab 0-3L\", \"amount\": 0, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Tax on slab 3L-7L\", \"amount\": 20000, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Tax on slab 7L-9.25L\", \"amount\": 32500, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 2100, \"clause\": \"CESS\"},\n      {\"label\": \"Final Tax Rounding\", \"amount\": 0, \"clause\": \"RND-TAX\"}\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 950000,\n    \"tax_payable\": 106600,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 1000000, \"clause\": \"REGIME\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -50000, \"clause\": \"SD-OLD\"},\n      {\"label\": \"Health Insurance Parents\", \"amount\": -40000, \"clause\": \"80D\"},\n      {\"label\": \"Total Income\", \"amount\": 910000, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax on slab 0-2.5L\", \"amount\": 0, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Tax on slab 2.5L-5L\", \"amount\": 12500, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Tax on slab 5L-9.1L\", \"amount\": 82000, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 3780, \"clause\": \"CESS\"},\n      {\"label\": \"Final Tax Rounding\", \"amount\": 0, \"clause\": \"RND-TAX\"}\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"The new regime yields a lower tax liability compared to the old regime due to higher standard deduction and lower slab rates.\"\n}",
+ "input_tokens": 1788,
+ "output_tokens": 674,
+ "latency_s": 7.007,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:25:44+0530",
+ "prompt_sha": "9195ce4738eeb6dd",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

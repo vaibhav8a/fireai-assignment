@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2024-25",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 485000,\n    \"tax_payable\": 0,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross salary\",\n        \"amount\": 560000,\n        \"clause\": \"SD-NEW\"\n      },\n      {\n        \"label\": \"Standard deduction\",\n        \"amount\": -75000,\n        \"clause\": \"SD-NEW\"\n      },\n      {\n        \"label\": \"Total income\",\n        \"amount\": 485000,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Tax on slab 3,00,001-7,00,000\",\n        \"amount\": 9250,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Rebate u/s 87A\",\n        \"amount\": -9250,\n        \"clause\": \"87A-NEW\"\n      },\n      {\n        \"label\": \"Health and Education Cess\",\n        \"amount\": 0,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": 0,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 510000,\n    \"tax_payable\": 15080,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross salary\",\n        \"amount\": 560000,\n        \"clause\": \"SD-OLD\"\n      },\n      {\n        \"label\": \"Standard deduction\",\n        \"amount\": -50000,\n        \"clause\": \"SD-OLD\"\n      },\n      {\n        \"label\": \"Total income\",\n        \"amount\": 510000,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Tax on slab 2,50,001-5,00,000\",\n        \"amount\": 12500,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Tax on slab 5,00,001-10,00,000\",\n        \"amount\": 2000,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Health and Education Cess\",\n        \"amount\": 580,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": 0,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"The new regime yields zero tax liability due to a higher standard deduction and full rebate u/s 87A, making it the lower and recommended option.\"\n}",
+ "input_tokens": 1773,
+ "output_tokens": 2485,
+ "latency_s": 10.784,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:21:58+0530",
+ "prompt_sha": "6c672b5bc9c13149",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

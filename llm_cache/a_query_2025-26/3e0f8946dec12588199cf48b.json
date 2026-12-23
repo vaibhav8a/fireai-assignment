@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2025-26",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 1600000,\n    \"tax_payable\": 135200,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross Salary\",\n        \"amount\": 1674990,\n        \"clause\": \"SD-NEW\"\n      },\n      {\n        \"label\": \"Standard Deduction\",\n        \"amount\": -75000,\n        \"clause\": \"SD-NEW\"\n      },\n      {\n        \"label\": \"Total Income (rounded)\",\n        \"amount\": 1600000,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Slab 4,00,001 to 8,00,000 @ 5%\",\n        \"amount\": 20000,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Slab 8,00,001 to 12,00,000 @ 10%\",\n        \"amount\": 40000,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Slab 12,00,001 to 16,00,000 @ 15%\",\n        \"amount\": 60000,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Health and Education Cess @ 4%\",\n        \"amount\": 4800,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": 400,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 1625000,\n    \"tax_payable\": 314600,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross Salary\",\n        \"amount\": 1674990,\n        \"clause\": \"SD-OLD\"\n      },\n      {\n        \"label\": \"Standard Deduction\",\n        \"amount\": -50000,\n        \"clause\": \"SD-OLD\"\n      },\n      {\n        \"label\": \"Total Income (rounded)\",\n        \"amount\": 1625000,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Slab 2,50,001 to 5,00,000 @ 5%\",\n        \"amount\": 12500,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Slab 5,00,001 to 10,00,000 @ 20%\",\n        \"amount\": 100000,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Slab above 10,00,000 @ 30%\",\n        \"amount\": 187500,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Health and Education Cess @ 4%\",\n        \"amount\": 12000,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": 2600,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"The new regime yields a significantly lower tax liability because of more favorable slab rates and standard deduction.\"\n}",
+ "input_tokens": 1799,
+ "output_tokens": 912,
+ "latency_s": 6.584,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:52:12+0530",
+ "prompt_sha": "ded180e10c9f77cf",
+ "extra": {
+  "repeat": 7,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

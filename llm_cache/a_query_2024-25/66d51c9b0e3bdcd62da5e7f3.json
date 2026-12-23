@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2024-25",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 1325000,\n    \"tax_payable\": 109200,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross Salary\",\n        \"amount\": 1400000,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Standard Deduction\",\n        \"amount\": -75000,\n        \"clause\": \"SD-NEW\"\n      },\n      {\n        \"label\": \"Total Income\",\n        \"amount\": 1325000,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Tax on slab 3,00,001-7,00,000\",\n        \"amount\": 20000,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Tax on slab 7,00,001-10,00,000\",\n        \"amount\": 30000,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Tax on slab 10,00,001-12,00,000\",\n        \"amount\": 30000,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Tax on slab 12,00,001-15,00,000\",\n        \"amount\": 25000,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Health and Education Cess\",\n        \"amount\": 4200,\n        \"clause\": \"CESS\"\n      }\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 1320000,\n    \"tax_payable\": 216840,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross Salary\",\n        \"amount\": 1400000,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Standard Deduction\",\n        \"amount\": -50000,\n        \"clause\": \"SD-OLD\"\n      },\n      {\n        \"label\": \"Home Loan Interest Loss\",\n        \"amount\": -30000,\n        \"clause\": \"HP-24B\"\n      },\n      {\n        \"label\": \"Total Income\",\n        \"amount\": 1320000,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Tax on slab 2,50,001-5,00,000\",\n        \"amount\": 12500,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Tax on slab 5,00,001-10,00,000\",\n        \"amount\": 100000,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Tax on slab 10,00,001-13,20,000\",\n        \"amount\": 96000,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Health and Education Cess\",\n        \"amount\": 8340,\n        \"clause\": \"CESS\"\n      }\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"The new regime is recommended because it results in a significantly lower tax liability due to a higher standard deduction and more favorable tax slab rates.\"\n}",
+ "input_tokens": 1788,
+ "output_tokens": 3162,
+ "latency_s": 9.917,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:26:47+0530",
+ "prompt_sha": "a5704822b5240baa",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

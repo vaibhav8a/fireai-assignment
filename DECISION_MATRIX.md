@@ -1,7 +1,7 @@
 # Decision matrix: rules, statistics or an LLM?
 
-Built from the measurements in `RESULTS_A.md` and `RESULTS_B.md`. LLM columns marked *pending* will be
-filled from the Gemini run; the choices below are written so they can be checked against it.
+Built from the measurements in `RESULTS_A.md` and `RESULTS_B.md`, including the Gemini 3.5 Flash-Lite run.
+The choices were written before that run; the LLM numbers confirmed them rather than changing them.
 
 ## The question to ask first
 
@@ -20,33 +20,33 @@ filled from the Gemini run; the choices below are written so they can be checked
 
 | # | Problem | Best family | Held-out detection | Why not the others |
 |---|---|---|---|---|
-| 1 | Renamed / dropped column | Rules (contract) | 2/2 | Stats also 2/2; LLM *pending*, needs no help here |
-| 2 | Type change | Rules (contract) | 2/2 | Same |
+| 1 | Renamed / dropped column | Rules (contract) | 2/2 | Stats also 2/2; LLM 1/2 on dev |
+| 2 | Type change | Rules (contract) | 2/2 | Stats 2/2; LLM 0/2 on dev |
 | 3 | Date-format switch | Rules (ISO pattern) | 100% | Any non-ISO value fails; nothing to learn |
 | 4 | Lat/lon swap | Rules (box + swap test) | 100% | IsolationForest caught 0/150; density grid 100% but more machinery |
 | 5 | Exact duplicates | Rules (hash) | 100% | LLM cannot see across rows |
 | 6 | Near-duplicates | Rules ∪ similarity | 77% | Rules alone 2% on new edits |
 | 7 | Null spike in one agency | Stats (per-agency z-test) | 1/1 | Fixed threshold alarms on DHS/EDC all year |
 | 8 | Closed before created | Rules (invariant) | 100% | Stats 81%: history contains the defect |
-| 9 | ZIP vs borough | Rules + history exceptions | 100% | — |
-| 10 | Complaint vs descriptor | Rules (allowed pairs from history) | 100% | New taxonomy (Dec "Smoking or Vaping") alarms until the table is refreshed |
-| 11 | Resolution vs status | Stats (template table) + LLM on new text | 51% without LLM; *pending* | Rules 1% on new phrasing |
-| 12 | PII in free text | Rules (regex + allow-list) + LLM on new text | 70% without LLM; *pending* | Rules 39% on new formats |
+| 9 | ZIP vs borough | Rules + history exceptions | 100% | LLM 75% on dev: it doesn't know NYC ZIPs |
+| 10 | Complaint vs descriptor | Rules (allowed pairs from history) | 100% | LLM 25% on dev. New taxonomy (Dec "Smoking or Vaping") alarms until the table is refreshed |
+| 11 | Resolution vs status | Stats (template table) + LLM on new text | **100%** (51% without the LLM stage) | Rules 1% on new phrasing; LLM alone 30% on dev |
+| 12 | PII in free text | Rules (regex + allow-list) + LLM on new text | **100%** (70% without the LLM stage) | Rules 39% on new formats |
 
 ## Per task (Project A)
 
 | Task | Choice | Evidence |
 |---|---|---|
-| Compute tax | Rules engine (a) | 230/230 exact on both years, 124/124 official runs, 0.25 ms, ₹0; (b) *pending* |
-| Apply a law change | Config edit (a); LLM draft (c) optional | 16 config lines, 0 engine lines; (c) *pending* |
+| Compute tax | Rules engine (a) | 230/230 exact on both years, 124/124 official runs, 0.25 ms, ₹0. (b) was exact on 55–64%, 7 s, ≈ ₹0.5 a request |
+| Apply a law change | Config edit (a); LLM draft (c) optional | 16 config lines, 0 engine lines. (c) drafted it in 7–13 s for $0.01 and scored 230/230, but dropped "New Delhi" from the metro list: only the review diff caught it |
 | Understand a description | LLM extraction + deterministic ask-or-answer | Policy matches 50/50 gold labels; end-to-end *pending* |
-| Explain the answer | Rules trace with clause ids | Every line traceable; LLM traces *pending* |
+| Explain the answer | Rules trace with clause ids | Every line traceable. (b)'s traces were valid in 73–77% of answers |
 
 ## Costs that decide it at scale
 
 | | Rules | Statistics | LLM on every row | Hybrid |
 |---|---|---|---|---|
-| Cost / million rows | $0.0001 | $0.0016 | *pending* (tokens/row × price) | *pending*, ≈ LLM × 0.0004 |
-| Throughput (1 core) | 104k rows/s | 7k rows/s | *pending* | 6.7k rows/s + LLM queue |
-| Determinism | Yes | Yes (seeded) | No (measured *pending*) | Yes except the LLM stage, which is cached per text |
-| Data leaves the system | No | No | Yes, every row | Only unseen text, after regex redaction |
+| Cost / million rows | $0.0001 | $0.0016 | $112 (246 tokens/row) ≈ $5,600/day at 50M rows | $1.47 on a test batch; ≈ $0.05 at production's 0.04% new text |
+| Throughput (1 core) | 104k rows/s | 7k rows/s | 6.8 rows/s (free-tier pacing) | 6.5k rows/s + LLM queue |
+| Determinism | Yes | Yes (seeded) | No: in Project A, 4 of 5 tax questions got 2–6 different answers over 10 repeats | Yes except the LLM stage, which is cached per text |
+| Data leaves the system | No | No | Yes, every row | Only unseen text (redact regex-flagged PII first in production; the prototype doesn't) |

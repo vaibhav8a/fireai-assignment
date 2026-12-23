@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2024-25",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 1325000,\n    \"tax_payable\": 218400,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 1400000, \"clause\": \"SD-NEW\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -75000, \"clause\": \"SD-NEW\"},\n      {\"label\": \"Total Income\", \"amount\": 1325000, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax on 0 - 3,00,000\", \"amount\": 0, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Tax on 3,00,001 - 7,00,000\", \"amount\": 20000, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Tax on 7,00,001 - 10,00,000\", \"amount\": 30000, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Tax on 10,00,001 - 12,00,000\", \"amount\": 30000, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Tax on 12,00,001 - 13,25,000\", \"amount\": 25000, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 4200, \"clause\": \"CESS\"},\n      {\"label\": \"Rounding\", \"amount\": 0, \"clause\": \"RND-TAX\"}\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 1150000,\n    \"tax_payable\": 166400,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 1400000, \"clause\": \"SD-OLD\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -50000, \"clause\": \"SD-OLD\"},\n      {\"label\": \"Self-occupied house property interest loss\", \"amount\": -200000, \"clause\": \"HP-24B\"},\n      {\"label\": \"Total Income\", \"amount\": 1150000, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax on 0 - 2,50,000\", \"amount\": 0, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Tax on 2,50,001 - 5,00,000\", \"amount\": 12500, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Tax on 5,00,001 - 10,00,000\", \"amount\": 100000, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Tax on 10,00,001 - 11,50,000\", \"amount\": 45000, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 6390, \"clause\": \"CESS\"},\n      {\"label\": \"Rounding\", \"amount\": 10, \"clause\": \"RND-TAX\"}\n    ]\n  },\n  \"recommended\": \"old\",\n  \"explanation\": \"The old tax regime yields a lower total tax liability due to the home loan interest deduction under section 24(b).\"\n}",
+ "input_tokens": 1789,
+ "output_tokens": 886,
+ "latency_s": 6.434,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:26:18+0530",
+ "prompt_sha": "e1f26e0071c5eea7",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

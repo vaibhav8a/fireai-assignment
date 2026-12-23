@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2025-26",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 1366500,\n    \"tax_payable\": 88370,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 1441500, \"clause\": \"REGIME\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -75000, \"clause\": \"SD-NEW\"},\n      {\"label\": \"Total Income\", \"amount\": 1366500, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax on slab 4,00,001 to 8,00,000\", \"amount\": 20000, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Tax on slab 8,00,001 to 12,00,000\", \"amount\": 40000, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Tax on slab 12,00,001 to 13,66,500\", \"amount\": 24975, \"clause\": \"SLAB-NEW\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 3399, \"clause\": \"CESS\"},\n      {\"label\": \"Rounding\", \"amount\": -4, \"clause\": \"RND-TAX\"}\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 1132580,\n    \"tax_payable\": 145360,\n    \"income_lines\": [\n      {\"label\": \"Gross Salary\", \"amount\": 1441500, \"clause\": \"REGIME\"},\n      {\"label\": \"HRA Exemption\", \"amount\": -83925, \"clause\": \"HRA\"},\n      {\"label\": \"Standard Deduction\", \"amount\": -50000, \"clause\": \"SD-OLD\"},\n      {\"label\": \"Deduction u/s 80C\", \"amount\": -150000, \"clause\": \"80C\"},\n      {\"label\": \"Deduction u/s 80D\", \"amount\": -25000, \"clause\": \"80D\"},\n      {\"label\": \"Total Income\", \"amount\": 1132580, \"clause\": \"RND-INC\"}\n    ],\n    \"tax_lines\": [\n      {\"label\": \"Tax on slab 5,00,001 to 10,00,000\", \"amount\": 100000, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Tax on slab 10,00,001 to 11,32,580\", \"amount\": 39774, \"clause\": \"SLAB-OLD\"},\n      {\"label\": \"Health and Education Cess\", \"amount\": 5591, \"clause\": \"CESS\"},\n      {\"label\": \"Rounding\", \"amount\": -5, \"clause\": \"RND-TAX\"}\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"The new tax regime results in a lower tax liability compared to the old regime because of higher standard deductions and slab rates.\"\n}",
+ "input_tokens": 1866,
+ "output_tokens": 2669,
+ "latency_s": 10.062,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:48:29+0530",
+ "prompt_sha": "fab305587e8c7bfb",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

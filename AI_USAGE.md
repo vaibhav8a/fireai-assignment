@@ -47,6 +47,17 @@ Nothing was taken from other candidates' work. Law values come from incometax.go
    that most free-tier text models allow only 20 requests a day (too few for ~340 measured calls), and
    Google's current docs say Gemini 3.x models no longer accept a temperature at all. Switched to Gemini
    3.5 Flash-Lite (500 requests/day) and stopped sending temperature, so determinism is measured, not set.
+8. **Its code trusted the model's output shape.** The parser passed Gemini's values straight to the
+   engine. On description `c01` ("12 lakh per year, I mean 1.5 lakh a month") Gemini correctly reported
+   a conflict but gave the two salaries as text, and the run crashed. Caught by the live run; fixed with
+   `to_amount()` (lakh, crore, LPA, per month), which turns anything unreadable into "unknown" so the
+   policy asks. Tests: `tests/test_parser_amounts.py`.
+9. **It wrote an ambiguous prompt.** The parser prompt said "if they turn 60 before that date, age is
+   60". Gemini read it as "anyone 60 or over is 60", so an 81-year-old lost the over-80 exemption and got
+   a wrong answer. Caught by reading the parser's field errors after the first full run (all age errors
+   were exactly 60). The first fix overcorrected ("age exactly as stated"), which broke `n01`, someone who
+   is 59 but turns 60 in February and so is a senior citizen for the year. The final wording asks for the
+   person's own age on 31 March, counting a birthday before it; the parser was re-run on all 50.
 
 ## What I did myself
 

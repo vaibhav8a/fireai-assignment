@@ -1,0 +1,16 @@
+{
+ "namespace": "a_query_2024-25",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"new\": {\n    \"taxable_income\": 700000,\n    \"tax_payable\": 0,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross salary\",\n        \"amount\": 775000,\n        \"clause\": \"SD-NEW\"\n      },\n      {\n        \"label\": \"Standard deduction\",\n        \"amount\": -75000,\n        \"clause\": \"SD-NEW\"\n      },\n      {\n        \"label\": \"Total income\",\n        \"amount\": 700000,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Tax on slab 3,00,001 to 7,00,000\",\n        \"amount\": 20000,\n        \"clause\": \"SLAB-NEW\"\n      },\n      {\n        \"label\": \"Rebate u/s 87A\",\n        \"amount\": -20000,\n        \"clause\": \"87A-NEW\"\n      },\n      {\n        \"label\": \"Health and Education Cess\",\n        \"amount\": 0,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": 0,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"old\": {\n    \"taxable_income\": 525000,\n    \"tax_payable\": 18200,\n    \"income_lines\": [\n      {\n        \"label\": \"Gross salary\",\n        \"amount\": 775000,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Standard deduction\",\n        \"amount\": -50000,\n        \"clause\": \"SD-OLD\"\n      },\n      {\n        \"label\": \"Self-occupied house property loss\",\n        \"amount\": -200000,\n        \"clause\": \"HP-24B\"\n      },\n      {\n        \"label\": \"Total income\",\n        \"amount\": 525000,\n        \"clause\": \"RND-INC\"\n      }\n    ],\n    \"tax_lines\": [\n      {\n        \"label\": \"Tax on slab 2,50,001 to 5,00,000\",\n        \"amount\": 12500,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Tax on slab 5,00,001 to 10,00,000\",\n        \"amount\": 5000,\n        \"clause\": \"SLAB-OLD\"\n      },\n      {\n        \"label\": \"Health and Education Cess\",\n        \"amount\": 700,\n        \"clause\": \"CESS\"\n      },\n      {\n        \"label\": \"Rounding\",\n        \"amount\": 0,\n        \"clause\": \"RND-TAX\"\n      }\n    ]\n  },\n  \"recommended\": \"new\",\n  \"explanation\": \"The new regime results in zero tax due to the higher standard deduction and section 87A rebate, whereas the old regime results in tax payable of Rs 18,200.\"\n}",
+ "input_tokens": 1773,
+ "output_tokens": 2428,
+ "latency_s": 5.616,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T12:32:44+0530",
+ "prompt_sha": "d3c3d87ba06a0c67",
+ "extra": {
+  "repeat": 6,
+  "temperature": "model default (not settable)",
+  "thinking_level": "medium"
+ }
+}

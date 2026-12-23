@@ -1,7 +1,7 @@
 # AI usage
 
 > Draft for Vaibhav to review and edit before submission: it describes how the work was done and must
-> match what he will say in the interview.
+> match what Vaibhav will say in the interview.
 
 ## Tools
 
@@ -42,6 +42,11 @@ Nothing was taken from other candidates' work. Law values come from incometax.go
 6. **It left a silent default in the engine.** `compute()` defaulted to FY 2024-25, so after the law
    change a caller that forgot the year got the old slabs. Caught while auditing callers for the FY 2025-26
    write-up; the year is now required and checked against the config.
+7. **Its knowledge of the API was out of date.** The Gemini client was first written from the AI's
+   training knowledge: Gemini 2.5 Flash at temperature 0. The project's AI Studio rate-limit page showed
+   that most free-tier text models allow only 20 requests a day (too few for ~340 measured calls), and
+   Google's current docs say Gemini 3.x models no longer accept a temperature at all. Switched to Gemini
+   3.5 Flash-Lite (500 requests/day) and stopped sending temperature, so determinism is measured, not set.
 
 ## What I did myself
 

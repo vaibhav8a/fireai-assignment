@@ -154,7 +154,9 @@ What the remaining false alarms are (held-out, hybrid without its LLM stage, 92 
 | Hybrid (new texts only) | ≈ 20,000, fewer after dedup | ≤ 800 | filled in from the LLM run |
 
 **Privacy:**
-- The rows most likely to reach the LLM are exactly the ones that may contain PII. Structured PII (phones, emails) is redacted by regex before any call.
+- The rows most likely to reach the LLM are exactly the ones that may contain PII. In production, structured PII (phones, emails)
+  that the regex stage already flagged should be redacted before any call. The prototype sends the text as is: NYC 311 data is
+  public and the injected PII is synthetic.
 - Customers who cannot send free text to a third-party API get a self-hosted model for the LLM stage, or the no-LLM fallback with its measured lower recall.
 
 **Budgets:** each customer has a daily LLM budget. Past it, new texts are queued, marked "unreviewed" in the output, and

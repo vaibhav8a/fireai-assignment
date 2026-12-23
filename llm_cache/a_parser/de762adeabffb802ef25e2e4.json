@@ -1,0 +1,16 @@
+{
+ "namespace": "a_parser",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"gross_salary\": 950000,\n  \"salary_basis\": \"ctc\",\n  \"age\": 26,\n  \"basic_da\": 475000,\n  \"hra_received\": 190000,\n  \"rent_paid\": 240000,\n  \"metro\": false,\n  \"sec80c\": null,\n  \"nps_80ccd_1b\": null,\n  \"health_ins_self\": null,\n  \"health_ins_parents\": null,\n  \"checkup_self\": null,\n  \"checkup_parents\": null,\n  \"parents_senior\": null,\n  \"home_loan_interest\": null,\n  \"home_loan_purchase\": null,\n  \"mentioned_without_amount\": [],\n  \"conflicts\": [],\n  \"evidence\": {\n    \"gross_salary\": \"9.5 LPA\",\n    \"salary_basis\": \"9.5 LPA\",\n    \"age\": \"age 26\",\n    \"rent_paid\": \"20k rent per month\",\n    \"basic_da\": \"My basic is 4.75 lakh a year\",\n    \"hra_received\": \"HRA component is 1.9 lakh\",\n    \"metro\": \"living in Pune\",\n    \"parents_senior\": null\n  }\n}",
+ "input_tokens": 871,
+ "output_tokens": 322,
+ "latency_s": 2.897,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:31:42+0530",
+ "prompt_sha": "587e998077bb064d",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

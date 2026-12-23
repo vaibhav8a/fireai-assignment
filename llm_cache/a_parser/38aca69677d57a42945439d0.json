@@ -1,0 +1,16 @@
+{
+ "namespace": "a_parser",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"gross_salary\": 1900000,\n  \"salary_basis\": \"gross\",\n  \"age\": 34,\n  \"basic_da\": null,\n  \"hra_received\": null,\n  \"rent_paid\": null,\n  \"metro\": null,\n  \"sec80c\": null,\n  \"nps_80ccd_1b\": null,\n  \"health_ins_self\": 15000,\n  \"health_ins_parents\": 55000,\n  \"checkup_self\": null,\n  \"checkup_parents\": null,\n  \"parents_senior\": true,\n  \"home_loan_interest\": null,\n  \"home_loan_purchase\": null,\n  \"mentioned_without_amount\": [],\n  \"conflicts\": [],\n  \"evidence\": {\n    \"gross_salary\": \"Meri salary 19 lakh\",\n    \"age\": \"age 34\",\n    \"health_ins_self\": \"apni policy 15k\",\n    \"health_ins_parents\": \"unki policy 55k ki hai\",\n    \"parents_senior\": \"Ammi abbu dono 60 se upar hain\"\n  }\n}",
+ "input_tokens": 866,
+ "output_tokens": 290,
+ "latency_s": 5.155,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:34:17+0530",
+ "prompt_sha": "f1d81958da4beda9",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

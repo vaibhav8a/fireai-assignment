@@ -1,0 +1,16 @@
+{
+ "namespace": "a_parser",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"gross_salary\": 2800000,\n  \"salary_basis\": \"gross\",\n  \"age\": 41,\n  \"basic_da\": null,\n  \"hra_received\": null,\n  \"rent_paid\": null,\n  \"metro\": null,\n  \"sec80c\": 150000,\n  \"nps_80ccd_1b\": null,\n  \"health_ins_self\": null,\n  \"health_ins_parents\": null,\n  \"checkup_self\": null,\n  \"checkup_parents\": null,\n  \"parents_senior\": null,\n  \"home_loan_interest\": 220000,\n  \"home_loan_purchase\": null,\n  \"mentioned_without_amount\": [],\n  \"conflicts\": [],\n  \"evidence\": {\n    \"gross_salary\": \"Salary 28 lakh\",\n    \"salary_basis\": \"Salary 28 lakh\",\n    \"age\": \"age 41\",\n    \"sec80c\": \"80C full\",\n    \"home_loan_interest\": \"Home loan ka interest 2.2 lakh jaata hai saal ka\"\n  }\n}",
+ "input_tokens": 867,
+ "output_tokens": 287,
+ "latency_s": 6.743,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:33:49+0530",
+ "prompt_sha": "d2af690d04383b7a",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "namespace": "a_parser",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"gross_salary\": 1500000,\n  \"salary_basis\": \"gross\",\n  \"age\": null,\n  \"basic_da\": null,\n  \"hra_received\": null,\n  \"rent_paid\": null,\n  \"metro\": null,\n  \"sec80c\": null,\n  \"nps_80ccd_1b\": null,\n  \"health_ins_self\": null,\n  \"health_ins_parents\": null,\n  \"checkup_self\": null,\n  \"checkup_parents\": null,\n  \"parents_senior\": null,\n  \"home_loan_interest\": null,\n  \"home_loan_purchase\": null,\n  \"mentioned_without_amount\": [],\n  \"conflicts\": [],\n  \"evidence\": {\n    \"gross_salary\": \"15 lakh\"\n  }\n}",
+ "input_tokens": 837,
+ "output_tokens": 206,
+ "latency_s": 1.446,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:34:54+0530",
+ "prompt_sha": "2763bbb07751eac9",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

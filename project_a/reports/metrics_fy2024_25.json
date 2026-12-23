@@ -10,8 +10,8 @@
    "traceable_pct": 100.0,
    "deterministic_pct": 100.0,
    "latency": {
-    "median_ms": 0.237,
-    "p95_ms": 0.437
+    "median_ms": 0.245,
+    "p95_ms": 0.44
    },
    "llm_cost_per_1000_usd": 0.0,
    "failures": [],
@@ -19,15 +19,569 @@
   },
   {
    "implementation": "(b) LLM at query time",
-   "status": "not run: no cached response for a_query_2024-25/3c7d2c26bebd131f66098e81 and no GEMINI_API_KEY"
+   "model": "gemini-3.5-flash-lite",
+   "cases": 44,
+   "exact_pct": 54.5,
+   "within_10_pct": 54.5,
+   "recommendation_pct": 95.5,
+   "traceable_pct": 72.7,
+   "deterministic_pct": 20.0,
+   "determinism_cases": 5,
+   "determinism": [
+    {
+     "id": "new-slab-001",
+     "distinct_answers": 1
+    },
+    {
+     "id": "new-slab-006",
+     "distinct_answers": 5
+    },
+    {
+     "id": "new-slab-011",
+     "distinct_answers": 6
+    },
+    {
+     "id": "new-slab-016",
+     "distinct_answers": 6
+    },
+    {
+     "id": "rebate-new-001",
+     "distinct_answers": 5
+    }
+   ],
+   "latency": {
+    "median_ms": 7267,
+    "p95_ms": 12250
+   },
+   "llm_cost_per_1000_usd": 5.5866,
+   "exact_by_group": {
+    "new-slab": "2/4",
+    "rebate-new": "1/4",
+    "old-slab": "2/4",
+    "rebate-old": "3/4",
+    "surcharge": "1/4",
+    "hra": "2/4",
+    "ded": "2/4",
+    "homeloan": "3/4",
+    "degenerate": "3/4",
+    "rounding": "2/4",
+    "mixed": "3/4"
+   },
+   "planned_cases": 44,
+   "partial": null,
+   "failures": [
+    {
+     "id": "new-slab-006",
+     "group": "new-slab",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": true,
+     "got": [
+      0,
+      58240
+     ],
+     "expected": [
+      0,
+      59800
+     ]
+    },
+    {
+     "id": "new-slab-016",
+     "group": "new-slab",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": true,
+     "got": [
+      83360,
+      187510
+     ],
+     "expected": [
+      83410,
+      187510
+     ]
+    },
+    {
+     "id": "rebate-new-001",
+     "group": "rebate-new",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": true,
+     "got": [
+      0,
+      58240
+     ],
+     "expected": [
+      0,
+      59800
+     ]
+    },
+    {
+     "id": "rebate-new-005",
+     "group": "rebate-new",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": false,
+     "got": [
+      27040,
+      63440
+     ],
+     "expected": [
+      20800,
+      63960
+     ]
+    },
+    {
+     "id": "rebate-new-007",
+     "group": "rebate-new",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": false,
+     "got": [
+      31590,
+      65000
+     ],
+     "expected": [
+      23690,
+      65580
+     ]
+    },
+    {
+     "id": "old-slab-010",
+     "group": "old-slab",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": false,
+     "got": [
+      67600,
+      114400
+     ],
+     "expected": [
+      49400,
+      117000
+     ]
+    },
+    {
+     "id": "old-slab-019",
+     "group": "old-slab",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": true,
+     "got": [
+      0,
+      12490
+     ],
+     "expected": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "rebate-old-007",
+     "group": "rebate-old",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": true,
+     "got": [
+      0,
+      12490
+     ],
+     "expected": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "surcharge-006",
+     "group": "surcharge",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": false,
+     "got": [
+      3077360,
+      3372720
+     ],
+     "expected": [
+      3077360,
+      3243500
+     ]
+    },
+    {
+     "id": "surcharge-011",
+     "group": "surcharge",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": false,
+     "got": [
+      5483990,
+      6396000
+     ],
+     "expected": [
+      6805240,
+      6977750
+     ]
+    },
+    {
+     "id": "surcharge-016",
+     "group": "surcharge",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": false,
+     "got": [
+      16412520,
+      18274140
+     ],
+     "expected": [
+      19097000,
+      19282250
+     ]
+    },
+    {
+     "id": "hra-004",
+     "group": "hra",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": true,
+     "got": [
+      130000,
+      145080
+     ],
+     "expected": [
+      130000,
+      207480
+     ]
+    },
+    {
+     "id": "hra-007",
+     "group": "hra",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": false,
+     "got": [
+      80080,
+      0
+     ],
+     "expected": [
+      33800,
+      85800
+     ]
+    },
+    {
+     "id": "ded-005",
+     "group": "ded",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": false,
+     "got": [
+      67600,
+      85800
+     ],
+     "expected": [
+      55900,
+      89960
+     ]
+    },
+    {
+     "id": "ded-009",
+     "group": "ded",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": false,
+     "got": [
+      54600,
+      106600
+     ],
+     "expected": [
+      44200,
+      101400
+     ]
+    },
+    {
+     "id": "homeloan-002",
+     "group": "homeloan",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": false,
+     "traceable": false,
+     "got": [
+      218400,
+      166400
+     ],
+     "expected": [
+      109200,
+      163800
+     ]
+    },
+    {
+     "id": "degenerate-005",
+     "group": "degenerate",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": false,
+     "got": [
+      28600,
+      65000
+     ],
+     "expected": [
+      23400,
+      62400
+     ]
+    },
+    {
+     "id": "rounding-002",
+     "group": "rounding",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": true,
+     "got": [
+      83200,
+      124800
+     ],
+     "expected": [
+      83200,
+      187200
+     ]
+    },
+    {
+     "id": "rounding-004",
+     "group": "rounding",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": true,
+     "got": [
+      46800,
+      101400
+     ],
+     "expected": [
+      41600,
+      101400
+     ]
+    },
+    {
+     "id": "mixed-061",
+     "group": "mixed",
+     "exact": false,
+     "within_10": false,
+     "rec_ok": true,
+     "traceable": false,
+     "got": [
+      2660140,
+      2660140
+     ],
+     "expected": [
+      2540600,
+      2680740
+     ]
+    }
+   ]
   },
   {
    "implementation": "(c) LLM-compiled rules",
-   "status": "not run: no cached response for a_compile_2024-25/6f86d39fafdb06bb576d8f70 and no GEMINI_API_KEY"
+   "model": "gemini-3.5-flash-lite",
+   "compiles": [
+    {
+     "file": "project_a/compiled/fy2024_25.llm.yaml",
+     "schema_errors": [],
+     "review_diff": [
+      "old_regime/hra/metro_cities: ['delhi', 'mumbai', 'kolkata', 'chennai'] != reference ['delhi', 'new delhi', 'mumbai', 'kolkata', 'chennai']"
+     ],
+     "input_tokens": 3006,
+     "output_tokens": 3200,
+     "latency_s": 8.34,
+     "cost_usd": 0.0089018
+    },
+    {
+     "file": "project_a/compiled/fy2024_25.llm.r1.yaml",
+     "schema_errors": [],
+     "review_diff": [
+      "old_regime/hra/metro_cities: ['delhi', 'mumbai', 'kolkata', 'chennai'] != reference ['delhi', 'new delhi', 'mumbai', 'kolkata', 'chennai']"
+     ],
+     "input_tokens": 3006,
+     "output_tokens": 4464,
+     "latency_s": 10.77,
+     "cost_usd": 0.0120618
+    },
+    {
+     "file": "project_a/compiled/fy2024_25.llm.r2.yaml",
+     "schema_errors": [],
+     "review_diff": [
+      "old_regime/hra/metro_cities: ['delhi', 'mumbai', 'kolkata', 'chennai'] != reference ['delhi', 'new delhi', 'mumbai', 'kolkata', 'chennai']"
+     ],
+     "input_tokens": 3006,
+     "output_tokens": 4314,
+     "latency_s": 9.4,
+     "cost_usd": 0.011686799999999999
+    }
+   ],
+   "identical_configs_across_compiles": "1/3",
+   "one_time_compile_cost_usd": 0.01088,
+   "cases": 230,
+   "exact_pct": 100.0,
+   "within_10_pct": 100.0,
+   "recommendation_pct": 100.0,
+   "traceable_pct": 100.0,
+   "deterministic_pct": 100.0,
+   "latency": {
+    "median_ms": 0.242,
+    "p95_ms": 0.446
+   },
+   "llm_cost_per_1000_usd": 0.0,
+   "failures": [],
+   "n_failures": 0
   }
  ],
  "parser": {
-  "implementation": "plain-language parser",
-  "status": "not run: no cached response for a_parser/a51ea0f9e1e7153d2e53ac34 and no GEMINI_API_KEY"
+  "implementation": "plain-language parser (LLM extraction + deterministic policy)",
+  "model": "gemini-3.5-flash-lite",
+  "descriptions": 50,
+  "all_fields_correct_pct": 92.0,
+  "conflicts_detected_pct": 87.5,
+  "right_action_pct": 98.0,
+  "answers_matching_gold_pct": 97.5,
+  "by_kind": {
+   "clean": {
+    "n": 15,
+    "fields": 15,
+    "action": 15
+   },
+   "hinglish": {
+    "n": 12,
+    "fields": 10,
+    "action": 12
+   },
+   "incomplete": {
+    "n": 10,
+    "fields": 10,
+    "action": 10
+   },
+   "contradictory": {
+    "n": 8,
+    "fields": 6,
+    "action": 7
+   },
+   "noisy": {
+    "n": 5,
+    "fields": 5,
+    "action": 5
+   }
+  },
+  "deterministic_pct": 80.0,
+  "determinism_cases": 5,
+  "planned_descriptions": 50,
+  "partial": null,
+  "determinism": [
+   {
+    "id": "d01",
+    "distinct_extractions": 1
+   },
+   {
+    "id": "d11",
+    "distinct_extractions": 1
+   },
+   {
+    "id": "h06",
+    "distinct_extractions": 5
+   },
+   {
+    "id": "i04",
+    "distinct_extractions": 1
+   },
+   {
+    "id": "c04",
+    "distinct_extractions": 1
+   }
+  ],
+  "latency": {
+   "median_ms": 1916,
+   "p95_ms": 7232
+  },
+  "llm_cost_per_1000_usd": 0.8289,
+  "errors": [
+   {
+    "id": "h05",
+    "kind": "hinglish",
+    "fields_correct": "4/5",
+    "all_fields_ok": false,
+    "conflicts_ok": true,
+    "action_ok": true,
+    "answer_ok": true,
+    "action": "answer",
+    "ask_field": null,
+    "wrong_fields": {
+     "home_loan_purchase": [
+      null,
+      true
+     ]
+    }
+   },
+   {
+    "id": "h10",
+    "kind": "hinglish",
+    "fields_correct": "5/6",
+    "all_fields_ok": false,
+    "conflicts_ok": true,
+    "action_ok": true,
+    "answer_ok": true,
+    "action": "answer",
+    "ask_field": null,
+    "wrong_fields": {
+     "home_loan_purchase": [
+      null,
+      true
+     ]
+    }
+   },
+   {
+    "id": "c03",
+    "kind": "contradictory",
+    "fields_correct": "0/1",
+    "all_fields_ok": false,
+    "conflicts_ok": true,
+    "action_ok": false,
+    "answer_ok": null,
+    "action": "ask",
+    "ask_field": "gross_salary",
+    "wrong_fields": {
+     "gross_salary": [
+      null,
+      2000000
+     ]
+    }
+   },
+   {
+    "id": "c07",
+    "kind": "contradictory",
+    "fields_correct": "4/5",
+    "all_fields_ok": false,
+    "conflicts_ok": true,
+    "action_ok": true,
+    "answer_ok": null,
+    "action": "ask",
+    "ask_field": "home_loan_interest",
+    "wrong_fields": {
+     "home_loan_purchase": [
+      null,
+      true
+     ]
+    }
+   }
+  ]
  }
 }

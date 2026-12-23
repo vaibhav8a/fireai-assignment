@@ -1,0 +1,16 @@
+{
+ "namespace": "a_parser",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"gross_salary\": 1600000,\n  \"salary_basis\": \"gross\",\n  \"age\": 36,\n  \"basic_da\": null,\n  \"hra_received\": null,\n  \"rent_paid\": null,\n  \"metro\": null,\n  \"sec80c\": null,\n  \"nps_80ccd_1b\": null,\n  \"health_ins_self\": 20000,\n  \"health_ins_parents\": 38000,\n  \"checkup_self\": null,\n  \"checkup_parents\": null,\n  \"parents_senior\": true,\n  \"home_loan_interest\": null,\n  \"home_loan_purchase\": null,\n  \"mentioned_without_amount\": [],\n  \"conflicts\": [],\n  \"evidence\": {\n    \"parents_senior\": \"My parents are 66 and 63\",\n    \"health_ins_parents\": \"38,000 for their health insurance\",\n    \"health_ins_self\": \"20,000 for mine\",\n    \"gross_salary\": \"Salary 16 LPA\",\n    \"age\": \"I'm 36\"\n  }\n}",
+ "input_tokens": 872,
+ "output_tokens": 292,
+ "latency_s": 1.836,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:32:39+0530",
+ "prompt_sha": "61ea04fc9c441f3f",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

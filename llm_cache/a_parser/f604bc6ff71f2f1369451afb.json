@@ -1,0 +1,16 @@
+{
+ "namespace": "a_parser",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"gross_salary\": 1400000,\n  \"salary_basis\": \"gross\",\n  \"age\": 31,\n  \"basic_da\": null,\n  \"hra_received\": null,\n  \"rent_paid\": null,\n  \"metro\": null,\n  \"sec80c\": 150000,\n  \"nps_80ccd_1b\": 50000,\n  \"health_ins_self\": null,\n  \"health_ins_parents\": null,\n  \"checkup_self\": null,\n  \"checkup_parents\": null,\n  \"parents_senior\": null,\n  \"home_loan_interest\": null,\n  \"home_loan_purchase\": null,\n  \"mentioned_without_amount\": [\n    \"home_loan_interest\"\n  ],\n  \"conflicts\": [],\n  \"evidence\": {\n    \"gross_salary\": \"14 lakh\",\n    \"salary_basis\": \"salary 14 lakh\",\n    \"age\": \"I'm 31\",\n    \"sec80c\": \"80C 1.5L\",\n    \"nps_80ccd_1b\": \"NPS 50k\",\n    \"home_loan_interest\": \"home loan on the house I live in\"\n  }\n}",
+ "input_tokens": 866,
+ "output_tokens": 316,
+ "latency_s": 1.312,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:35:26+0530",
+ "prompt_sha": "64071192313f81b1",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "namespace": "a_parser",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"gross_salary\": 1400000,\n  \"salary_basis\": \"gross\",\n  \"age\": 40,\n  \"basic_da\": null,\n  \"hra_received\": null,\n  \"rent_paid\": null,\n  \"metro\": null,\n  \"sec80c\": 150000,\n  \"nps_80ccd_1b\": 50000,\n  \"health_ins_self\": null,\n  \"health_ins_parents\": null,\n  \"checkup_self\": null,\n  \"checkup_parents\": null,\n  \"parents_senior\": null,\n  \"home_loan_interest\": null,\n  \"home_loan_purchase\": null,\n  \"mentioned_without_amount\": [],\n  \"conflicts\": [\n    {\n      \"field\": \"home_loan_interest\",\n      \"values\": [\n        200000,\n        50000\n      ]\n    }\n  ],\n  \"evidence\": {\n    \"gross_salary\": \"14 LPA\",\n    \"salary_basis\": \"14 LPA\",\n    \"age\": \"I'm 40\",\n    \"sec80c\": \"80C 1.5L\",\n    \"nps_80ccd_1b\": \"NPS 50k\",\n    \"home_loan_interest\": \"home loan interest 2 lakh. Wait, the interest is actually around 50k.\"\n  }\n}",
+ "input_tokens": 875,
+ "output_tokens": 358,
+ "latency_s": 5.48,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:36:18+0530",
+ "prompt_sha": "bea611dd3fb820b0",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

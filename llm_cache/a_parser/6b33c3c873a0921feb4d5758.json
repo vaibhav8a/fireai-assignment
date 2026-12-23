@@ -1,0 +1,16 @@
+{
+ "namespace": "a_parser",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\"gross_salary\": 775000, \"salary_basis\": \"gross\", \"age\": 31, \"basic_da\": null, \"hra_received\": null, \"rent_paid\": null, \"metro\": null, \"sec80c\": null, \"nps_80ccd_1b\": null, \"health_ins_self\": null, \"health_ins_parents\": null, \"checkup_self\": null, \"checkup_parents\": null, \"parents_senior\": null, \"home_loan_interest\": null, \"home_loan_purchase\": null, \"mentioned_without_amount\": [], \"conflicts\": [], \"evidence\": {\"gross_salary\": \"Saal ki kamai 7.75 lakh salary se\", \"age\": \"31 saal\"}}",
+ "input_tokens": 846,
+ "output_tokens": 179,
+ "latency_s": 1.49,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:34:49+0530",
+ "prompt_sha": "094ac1990738edef",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

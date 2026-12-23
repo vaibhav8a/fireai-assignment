@@ -1,0 +1,16 @@
+{
+ "namespace": "a_parser",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\"gross_salary\": 800000, \"salary_basis\": \"gross\", \"age\": 25, \"basic_da\": 0, \"hra_received\": 0, \"rent_paid\": 0, \"metro\": null, \"sec80c\": 0, \"nps_80ccd_1b\": 0, \"health_ins_self\": 0, \"health_ins_parents\": 0, \"checkup_self\": null, \"checkup_parents\": null, \"parents_senior\": null, \"home_loan_interest\": 0, \"home_loan_purchase\": null, \"mentioned_without_amount\": [], \"conflicts\": [], \"evidence\": {\"gross_salary\": \"8 lakh\", \"salary_basis\": \"8 lakh hai\", \"age\": \"25 saal ka hoon\", \"basic_da\": \"kuch bhi deduction nahi\", \"hra_received\": \"kuch bhi deduction nahi\", \"rent_paid\": \"kuch bhi deduction nahi\", \"sec80c\": \"kuch bhi deduction nahi\", \"nps_80ccd_1b\": \"kuch bhi deduction nahi\", \"health_ins_self\": \"kuch bhi deduction nahi\", \"health_ins_parents\": \"kuch bhi deduction nahi\", \"home_loan_interest\": \"kuch bhi deduction nahi\"}}",
+ "input_tokens": 844,
+ "output_tokens": 297,
+ "latency_s": 6.865,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:34:02+0530",
+ "prompt_sha": "55ef51b90e0fc5ff",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

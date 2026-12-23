@@ -29,7 +29,7 @@ Every number here is produced by `python run_all.py` (steps A1–A3), which writ
 | (b) LLM, FY 2025-26 (22 cases) | 14/22 (63.6%) | 100% | 77.3% | 20% | 7.0 s | $5.91 (₹502) |
 | (c) LLM-compiled, FY 2024-25 | 230/230 (100%) | 100% | 100% | 100% | 0.22 ms | ₹0, plus $0.011 once to compile |
 | (c) LLM-compiled, FY 2025-26 | 230/230 (100%) | 100% | 100% | 100% | 0.33 ms | ₹0, plus $0.012 once to compile |
-| Parser (50 descriptions) | not run | | | | | |
+| Parser (50 descriptions, FY 2024-25) | right action 49/50 (98%); all fields right 46/50 (92%) | n/a | every field cites its words | 4 of 5 | 1.9 s | $0.83 (₹70) |
 
 "Exact" means equal to the oracle to the rupee after s.288B rounding.
 
@@ -81,7 +81,23 @@ The decision is deterministic (`parser.decide`):
    - parents senior or not
 2. **Answer or ask.** If every completion gives the same recommended regime and the same tax under it, answer and state the assumptions. Otherwise ask about the field that changes the answer.
 
-So "I pay rent but don't know my HRA" gets an answer when the new regime wins anyway, and a question when HRA could flip the choice. On the gold extractions this policy matches all 50 labels. The end-to-end number with Gemini extraction is pending.
+So "I pay rent but don't know my HRA" gets an answer when the new regime wins anyway, and a question when HRA could flip the choice. On the gold extractions this policy matches all 50 labels.
+
+**End to end, with Gemini doing the extraction:**
+- **Right action (answer, or ask the right question): 49 of 50.** Clean, Hinglish, incomplete and noisy descriptions: all right.
+- **The one miss, `c03`:** "I'm 35 … Oh and I'm 42 years old." Gemini reported the age conflict but also
+  blanked the salary, so the parser asked for a salary it had been given. Both ages are under 60, so the
+  right move was to answer.
+- **Fields:** all right in 46 of 50. The other three leave `home_loan_purchase` empty when the message only
+  says "self-occupied home loan"; the label assumes a purchase. The answer is unchanged in all three.
+- **Contradictions noticed:** 7 of 8. **Answers matching the gold answer:** 97.5%.
+- **Determinism:** 4 of 5 descriptions gave the same extraction in all 10 repeats; the Hinglish one (`h06`)
+  ("Salary 8 lakh hai yaar, 25 saal ka hoon, kuch bhi deduction nahi") gave 5 different ones. They differed
+  only in whether unmentioned deductions were 0 or empty; salary and age were the same, and all 5 led to the
+  same answer, because the decision reruns the engine over whatever is left unknown.
+- **Two bugs the live run found** (both in `AI_USAGE.md`): Gemini sometimes returns amounts as words
+  ("1.5 lakh a month"), which crashed the parser until `to_amount()`; and an ambiguous prompt line made
+  Gemini cap every age at 60, which gave an 81-year-old the wrong answer until it was reworded.
 
 ## 4. The FY 2025-26 change
 

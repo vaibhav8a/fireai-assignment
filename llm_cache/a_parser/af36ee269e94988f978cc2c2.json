@@ -1,0 +1,16 @@
+{
+ "namespace": "a_parser",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\"gross_salary\": 1275000, \"salary_basis\": \"gross\", \"age\": 31, \"basic_da\": null, \"hra_received\": null, \"rent_paid\": null, \"metro\": null, \"sec80c\": 150000, \"nps_80ccd_1b\": 50000, \"health_ins_self\": 25000, \"health_ins_parents\": 50000, \"checkup_self\": null, \"checkup_parents\": null, \"parents_senior\": true, \"home_loan_interest\": null, \"home_loan_purchase\": null, \"mentioned_without_amount\": [], \"conflicts\": [], \"evidence\": {\"gross_salary\": \"income 12.75L\", \"age\": \"31yo\", \"sec80c\": \"80c 1.5l\", \"nps_80ccd_1b\": \"nps 50k\", \"health_ins_self\": \"mediclaim 25k\", \"health_ins_parents\": \"parents (sr citizen) 50k\", \"parents_senior\": \"parents (sr citizen)\"}}",
+ "input_tokens": 869,
+ "output_tokens": 276,
+ "latency_s": 6.854,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:36:44+0530",
+ "prompt_sha": "ffc4cf45278dffa0",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

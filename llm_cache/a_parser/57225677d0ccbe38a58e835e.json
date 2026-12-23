@@ -1,0 +1,16 @@
+{
+ "namespace": "a_parser",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"gross_salary\": 1200000,\n  \"salary_basis\": \"gross\",\n  \"age\": 33,\n  \"basic_da\": 600000,\n  \"hra_received\": 240000,\n  \"rent_paid\": 180000,\n  \"metro\": true,\n  \"sec80c\": null,\n  \"nps_80ccd_1b\": null,\n  \"health_ins_self\": null,\n  \"health_ins_parents\": null,\n  \"checkup_self\": null,\n  \"checkup_parents\": null,\n  \"parents_senior\": null,\n  \"home_loan_interest\": null,\n  \"home_loan_purchase\": null,\n  \"mentioned_without_amount\": [],\n  \"conflicts\": [],\n  \"evidence\": {\n    \"gross_salary\": \"total salary Rs 12L\",\n    \"age\": \"Age 33\",\n    \"basic_da\": \"Basic+DA Rs 6L\",\n    \"hra_received\": \"HRA Rs 2.4L\",\n    \"rent_paid\": \"Rent Rs 1.8L a year\",\n    \"metro\": \"Chennai\"\n  }\n}",
+ "input_tokens": 875,
+ "output_tokens": 300,
+ "latency_s": 6.64,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:33:11+0530",
+ "prompt_sha": "b45babbc41aba921",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

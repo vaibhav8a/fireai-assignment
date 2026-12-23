@@ -1,0 +1,16 @@
+{
+ "namespace": "a_parser",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"gross_salary\": 2500000,\n  \"salary_basis\": \"gross\",\n  \"age\": 36,\n  \"basic_da\": null,\n  \"hra_received\": null,\n  \"rent_paid\": null,\n  \"metro\": null,\n  \"sec80c\": 150000,\n  \"nps_80ccd_1b\": null,\n  \"health_ins_self\": null,\n  \"health_ins_parents\": null,\n  \"checkup_self\": null,\n  \"checkup_parents\": null,\n  \"parents_senior\": null,\n  \"home_loan_interest\": null,\n  \"home_loan_purchase\": null,\n  \"mentioned_without_amount\": [],\n  \"conflicts\": [],\n  \"evidence\": {\n    \"gross_salary\": \"25 lakh\",\n    \"age\": \"36\",\n    \"sec80c\": \"1.5 lakh\"\n  }\n}",
+ "input_tokens": 855,
+ "output_tokens": 237,
+ "latency_s": 2.271,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:42:23+0530",
+ "prompt_sha": "6992df4d641c8402",
+ "extra": {
+  "repeat": 3,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

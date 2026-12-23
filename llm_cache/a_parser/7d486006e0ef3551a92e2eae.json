@@ -1,0 +1,16 @@
+{
+ "namespace": "a_parser",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"gross_salary\": 1800000,\n  \"salary_basis\": \"gross\",\n  \"age\": 34,\n  \"basic_da\": null,\n  \"hra_received\": null,\n  \"rent_paid\": null,\n  \"metro\": null,\n  \"sec80c\": 150000,\n  \"nps_80ccd_1b\": 50000,\n  \"health_ins_self\": 22000,\n  \"health_ins_parents\": null,\n  \"checkup_self\": null,\n  \"checkup_parents\": null,\n  \"parents_senior\": null,\n  \"home_loan_interest\": null,\n  \"home_loan_purchase\": null,\n  \"mentioned_without_amount\": [],\n  \"conflicts\": [],\n  \"evidence\": {\n    \"gross_salary\": \"Annual salary Rs 18,00,000\",\n    \"age\": \"I'm 34\",\n    \"sec80c\": \"1.5 lakh in PPF and ELSS\",\n    \"nps_80ccd_1b\": \"50k in NPS under 80CCD(1B)\",\n    \"health_ins_self\": \"Health insurance for me is 22,000 a year\"\n  }\n}",
+ "input_tokens": 889,
+ "output_tokens": 320,
+ "latency_s": 1.436,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:31:36+0530",
+ "prompt_sha": "2f755177113c90b5",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

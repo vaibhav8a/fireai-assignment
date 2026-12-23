@@ -1,0 +1,16 @@
+{
+ "namespace": "a_parser",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\n  \"gross_salary\": 1400000,\n  \"salary_basis\": \"ctc\",\n  \"age\": 32,\n  \"basic_da\": null,\n  \"hra_received\": null,\n  \"rent_paid\": null,\n  \"metro\": null,\n  \"sec80c\": 100000,\n  \"nps_80ccd_1b\": 50000,\n  \"health_ins_self\": null,\n  \"health_ins_parents\": null,\n  \"checkup_self\": null,\n  \"checkup_parents\": null,\n  \"parents_senior\": null,\n  \"home_loan_interest\": null,\n  \"home_loan_purchase\": null,\n  \"mentioned_without_amount\": [],\n  \"conflicts\": [],\n  \"evidence\": {\n    \"gross_salary\": \"Mera CTC 14 LPA hai\",\n    \"salary_basis\": \"Mera CTC 14 LPA hai\",\n    \"age\": \"Umar 32\",\n    \"sec80c\": \"ELSS 1 lakh\",\n    \"nps_80ccd_1b\": \"NPS mein 50 hazaar extra daala\"\n  }\n}",
+ "input_tokens": 856,
+ "output_tokens": 296,
+ "latency_s": 1.618,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:34:09+0530",
+ "prompt_sha": "da95b3dc032e6942",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

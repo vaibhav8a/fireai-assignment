@@ -1,0 +1,16 @@
+{
+ "namespace": "a_parser",
+ "model": "gemini-3.5-flash-lite",
+ "text": "{\"gross_salary\": 2200000, \"salary_basis\": \"gross\", \"age\": 39, \"basic_da\": null, \"hra_received\": null, \"rent_paid\": null, \"metro\": null, \"sec80c\": null, \"nps_80ccd_1b\": null, \"health_ins_self\": 18000, \"health_ins_parents\": 42000, \"checkup_self\": null, \"checkup_parents\": null, \"parents_senior\": true, \"home_loan_interest\": null, \"home_loan_purchase\": null, \"mentioned_without_amount\": [], \"conflicts\": [], \"evidence\": {\"gross_salary\": \"Salary 22 lakh\", \"age\": \"main 39 ka hoon\", \"health_ins_self\": \"mera khud ka 18,000\", \"health_ins_parents\": \"unka mediclaim 42,000 bharta hoon\", \"parents_senior\": \"Papa ki age 68 hai\"}}",
+ "input_tokens": 872,
+ "output_tokens": 241,
+ "latency_s": 6.431,
+ "finish_reason": "STOP",
+ "recorded_at": "2026-12-23T13:33:36+0530",
+ "prompt_sha": "5e8006121abd9c12",
+ "extra": {
+  "repeat": 0,
+  "temperature": "model default (not settable)",
+  "thinking_level": "model default"
+ }
+}

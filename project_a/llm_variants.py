@@ -58,8 +58,9 @@ def query_time(inp: TaxInput, fy: str, *, repeat: int = 0, model: str | None = N
                temperature: float = 0.0):
     law_text = (LAW_TEXT / f"fy{fy.replace('-', '_')}.md").read_text()
     prompt = Q_PROMPT.format(fy=fy, law=law_text, facts=facts_for(inp))
+    # Tax arithmetic is multi-step reasoning: Google's guidance for 3.x is thinking_level medium or high.
     res = llm.call(prompt, system=Q_SYSTEM, namespace=f"a_query_{fy}", repeat=repeat, model=model,
-                   temperature=temperature)
+                   temperature=temperature, thinking_level="medium")
     try:
         out = res.json()
     except Exception:
@@ -106,7 +107,8 @@ def compile_law(fy: str, *, repeat: int = 0, model: str | None = None) -> tuple[
     law_text = (LAW_TEXT / f"fy{fy.replace('-', '_')}.md").read_text()
     schema = (LAW_DIR / "schema.json").read_text()
     res = llm.call(C_PROMPT.format(schema=schema, fy=fy, law=law_text), system=C_SYSTEM,
-                   namespace=f"a_compile_{fy}", repeat=repeat, model=model, thinking_budget=None)
+                   namespace=f"a_compile_{fy}", repeat=repeat, model=model, thinking_budget=None,
+                   thinking_level="medium")
     return res.json(), res
 
 

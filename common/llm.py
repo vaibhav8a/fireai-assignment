@@ -28,13 +28,18 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 CACHE_DIR = ROOT / "llm_cache"
 
-DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+# gemini-3.5-flash-lite: the free tier allows it 500 requests/day and 15/minute on this
+# project (AI Studio rate-limit page, 23 Dec 2026); most other text models get 20/day,
+# which is too few for ~340 measured calls.
+DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 # Paid-tier list prices in USD per 1M tokens (ai.google.dev/gemini-api/docs/pricing).
 # The free tier costs $0 but is rate-limited; we price every call at the paid
 # rate so "cost per 1,000 requests" means something at production scale.
 # Thinking tokens are billed as output tokens.
 PRICES_USD_PER_M = {
+    "gemini-3.5-flash-lite": {"input": 0.30, "output": 2.50},
+    "gemini-3.1-flash-lite": {"input": 0.25, "output": 1.50},
     "gemini-2.5-flash": {"input": 0.30, "output": 2.50},
     "gemini-2.5-flash-lite": {"input": 0.10, "output": 0.40},
     "gemini-2.5-pro": {"input": 1.25, "output": 10.00},
@@ -110,7 +115,7 @@ class LLMResult:
 
     @property
     def cost_usd(self) -> float:
-        p = PRICES_USD_PER_M.get(self.model, PRICES_USD_PER_M["gemini-2.5-flash"])
+        p = PRICES_USD_PER_M.get(self.model, PRICES_USD_PER_M["gemini-3.5-flash-lite"])
         return (self.input_tokens * p["input"] + self.output_tokens * p["output"]) / 1e6
 
     def json(self):
@@ -136,14 +141,18 @@ def call(
     json_mode: bool = True,
     repeat: int = 0,
     thinking_budget: int | None = 0,
+    thinking_level: str | None = None,
     max_retries: int = 6,
 ) -> LLMResult:
     """Call Gemini (or replay a cached call).
 
     ``repeat`` is part of the cache key, so asking for repeat=0..9 makes ten
     independent calls - that is how determinism is measured.
-    ``thinking_budget=0`` turns off hidden reasoning on 2.5 Flash (cheaper,
-    faster); pass None to leave the model default on.
+    Gemini 2.5 models take ``temperature`` and ``thinking_budget`` (0 = off).
+    Gemini 3.x models dropped the sampling parameters (temperature/top_p/top_k), so
+    temperature is not sent to them and determinism has to be measured rather than
+    set; their reasoning is set with ``thinking_level`` (minimal/low/medium/high,
+    None = the model default, which is "minimal" on 3.5 Flash-Lite).
     """
     model = model or DEFAULT_MODEL
     payload = {
@@ -154,6 +163,7 @@ def call(
         "json_mode": json_mode,
         "repeat": repeat,
         "thinking_budget": thinking_budget,
+        "thinking_level": thinking_level,
     }
     key = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:24]
     path = _cache_path(namespace, key)
@@ -171,16 +181,17 @@ def call(
     if mode == "offline" or not api_key:
         raise LLMUnavailable(f"no cached response for {namespace}/{key} and no GEMINI_API_KEY")
 
-    body: dict = {
-        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": temperature},
-    }
+    legacy = "gemini-2." in model
+    gen: dict = {"temperature": temperature} if legacy else {}
+    body: dict = {"contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": gen}
     if system:
         body["systemInstruction"] = {"parts": [{"text": system}]}
     if json_mode:
-        body["generationConfig"]["responseMimeType"] = "application/json"
-    if thinking_budget is not None and "2.5" in model:
-        body["generationConfig"]["thinkingConfig"] = {"thinkingBudget": thinking_budget}
+        gen["responseMimeType"] = "application/json"
+    if legacy and thinking_budget is not None:
+        gen["thinkingConfig"] = {"thinkingBudget": thinking_budget}
+    elif not legacy and thinking_level:
+        gen["thinkingConfig"] = {"thinkingLevel": thinking_level}
 
     delay = 5.0
     for attempt in range(max_retries):
@@ -229,12 +240,13 @@ def call(
         "latency_s": round(latency, 3), "finish_reason": cand.get("finishReason"),
         "recorded_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "prompt_sha": hashlib.sha256(prompt.encode()).hexdigest()[:16],
-        "extra": {"repeat": repeat, "temperature": temperature},
+        "extra": {"repeat": repeat, "temperature": temperature if legacy else "model default (not settable)",
+                  "thinking_level": thinking_level or ("budget " + str(thinking_budget) if legacy else "model default")},
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(rec, indent=1, ensure_ascii=False))
-    # Free tier allows ~10 requests/minute on 2.5 Flash; stay under it.
-    time.sleep(float(os.environ.get("LLM_MIN_GAP_S", "6.5")))
+    # Free tier allows 15 requests/minute on 3.5 Flash-Lite; stay under it.
+    time.sleep(float(os.environ.get("LLM_MIN_GAP_S", "4.2")))
     return LLMResult(
         text=text, model=model, input_tokens=rec["input_tokens"], output_tokens=out_tokens,
         latency_s=latency, cached=False, key=key, extra=rec["extra"],
@@ -254,9 +266,7 @@ def probe(models: list[str]) -> int:
     ok = True
     for m in models:
         body = {"contents": [{"role": "user", "parts": [{"text": "Reply with the single word ok."}]}],
-                "generationConfig": {"temperature": 0, "maxOutputTokens": 8}}
-        if "2.5" in m and "pro" not in m:
-            body["generationConfig"]["thinkingConfig"] = {"thinkingBudget": 0}
+                "generationConfig": {"maxOutputTokens": 64}}
         t0 = time.perf_counter()
         r = requests.post(API_URL.format(model=m), json=body, timeout=60,
                           headers={"x-goog-api-key": api_key, "Content-Type": "application/json"})
@@ -275,5 +285,5 @@ if __name__ == "__main__":
     import sys
     args = sys.argv[1:]
     if args[:1] == ["--probe"]:
-        sys.exit(probe(args[1:] or [DEFAULT_MODEL, "gemini-2.5-flash-lite"]))
+        sys.exit(probe(args[1:] or [DEFAULT_MODEL, "gemini-3.1-flash-lite"]))
     print("usage: python -m common.llm --probe [model ...]")

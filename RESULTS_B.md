@@ -148,7 +148,7 @@ What the remaining false alarms are (held-out, hybrid without its LLM stage, 92 
 - Not shared across customers, because texts can contain their data.
 - With 311-like data, 0.04% new text is about 20,000 rows/day across all customers before deduplication, so the LLM bill stays small.
 
-| Design | LLM rows/day | Calls/day (25 rows per call) | Cost/day (2.5 Flash list price) |
+| Design | LLM rows/day | Calls/day (25 rows per call) | Cost/day (3.5 Flash-Lite list price, $0.30 in / $2.50 out per M tokens) |
 |---|---|---|---|
 | LLM on every row | 50,000,000 | 2,000,000 (23/s sustained) | `tokens_per_row` × price × 50M: filled in from the LLM run |
 | Hybrid (new texts only) | ≈ 20,000, fewer after dedup | ≤ 800 | filled in from the LLM run |

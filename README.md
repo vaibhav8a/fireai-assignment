@@ -30,7 +30,7 @@ comparison and measurements for FY 2024-25 and FY 2025-26, then the Project B pr
 Reports land in `project_a/reports/` and `project_b/reports/`. About 2 minutes without new LLM calls.
 
 LLM run size (environment variables, defaults in brackets):
-`GEMINI_MODEL` [gemini-2.5-flash], `A_LLM_CASES` [44], `A_DET_CASES` [5], `A_COMPILES` [3],
+`GEMINI_MODEL` [gemini-3.5-flash-lite], `A_LLM_CASES` [44], `A_DET_CASES` [5], `A_COMPILES` [3],
 `B_LLM_PER_TYPE` [20], `B_LLM_CLEAN` [260], `LLM_MIN_GAP_S` [6.5 s between calls, for free-tier RPM].
 
 ## Layout

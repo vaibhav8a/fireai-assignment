@@ -8,7 +8,7 @@
 | Tool | Used for |
 |---|---|
 | Claude Code (Anthropic, Claude Opus 5.5) | Pair programmer: wrote most of the code, tests and write-ups under my direction; drove the official e-Filing calculator in Chrome to record the 124 official runs; ran every measurement. |
-| Gemini 2.5 Flash (Google AI Studio, free tier) | The system under test: query-time tax computation (b), law-to-config compilation (c), plain-language extraction, and the Project B LLM detectors. Every call is recorded in `llm_cache/` and replays without a key. |
+| Gemini 3.5 Flash-Lite (Google AI Studio, free tier: 500 requests/day, 15/minute) | The system under test: query-time tax computation (b), law-to-config compilation (c), plain-language extraction, and the Project B LLM detectors. Every call is recorded in `llm_cache/` and replays without a key. |
 
 Nothing was taken from other candidates' work. Law values come from incometax.gov.in pages (saved under
 `project_a/law_text/sources/`) and the official calculator; data comes from NYC Open Data.

@@ -21,8 +21,9 @@ echo 'GEMINI_API_KEY=...' > .env
 ## Reproduce every number
 
 ```bash
-python run_all.py                  # replays recorded Gemini calls from llm_cache/, no key needed
-LLM_MODE=live python run_all.py    # makes any missing Gemini calls (needs GEMINI_API_KEY in .env)
+python run_all.py                     # replays recorded Gemini calls from llm_cache/; calls Gemini only for misses, and only if a key is set
+LLM_MODE=offline python run_all.py    # never calls Gemini: proves every number comes from the recorded calls
+LLM_MODE=live python run_all.py       # re-calls Gemini for everything and overwrites llm_cache/ (needs GEMINI_API_KEY)
 ```
 
 `run_all.py` runs the Project A tests (engine vs oracle, official-calculator agreement), the official
@@ -30,8 +31,12 @@ comparison and measurements for FY 2024-25 and FY 2025-26, then the Project B pr
 Reports land in `project_a/reports/` and `project_b/reports/`. About 2 minutes without new LLM calls.
 
 LLM run size (environment variables, defaults in brackets):
-`GEMINI_MODEL` [gemini-3.5-flash-lite], `A_LLM_CASES` [44], `A_DET_CASES` [5], `A_COMPILES` [3],
-`B_LLM_PER_TYPE` [20], `B_LLM_CLEAN` [260], `LLM_MIN_GAP_S` [6.5 s between calls, for free-tier RPM].
+`GEMINI_MODEL` [gemini-3.5-flash-lite], `A_LLM_CASES` [44], `A_LLM_CASES_2025_26` [22], `A_DET_CASES` [5],
+`A_COMPILES` [3], `B_LLM_PER_TYPE` [20], `B_LLM_CLEAN` [260], `LLM_MIN_GAP_S` [4.2 s between request starts, for the
+free tier's 15 requests/minute].
+
+The recorded run (`llm_cache/`) is 283 Gemini calls, made on 23 Dec 2026 with Gemini 3.5 Flash-Lite on the free tier.
+A fresh live run needs most of a day's free quota (500 requests) and takes about an hour.
 
 ## Layout
 

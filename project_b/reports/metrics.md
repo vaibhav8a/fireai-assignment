@@ -23,11 +23,11 @@ Detection rate by problem type:
 
 | Family | False-alarm rate (untouched rows) | Real source defects found in untouched rows | Batch alarms on the clean batch (real 2023 shifts) | Throughput (rows/s) | Cost per million rows | Explanation clarity (0-3) |
 |---|---|---|---|---|---|---|
-| rules | 0.47% | 13 | 3 | 104897 | $0.0001 | 2.62 |
-| stats | 0.39% | 2 | 3 | 6957 | $0.0016 | 2.22 |
+| rules | 0.47% | 13 | 3 | 105377 | $0.0001 | 2.62 |
+| stats | 0.39% | 2 | 3 | 6876 | $0.0016 | 2.22 |
 | llm | 0.77% | 0 | 2 | 6.76 | $112.34 | 1.97 |
-| hybrid (no LLM) | 0.51% | 13 | 3 | 6674 | $0.0017 | 2.7 |
-| hybrid | 0.51% | 13 | 3 | 6755 | $1.5029 | 2.64 |
+| hybrid (no LLM) | 0.51% | 13 | 3 | 6918 | $0.0016 | 2.7 |
+| hybrid | 0.51% | 13 | 3 | 6910 | $1.5029 | 2.64 |
 
 ## heldout batch (seed 2024)
 
@@ -50,7 +50,7 @@ Detection rate by problem type:
 
 | Family | False-alarm rate (untouched rows) | Real source defects found in untouched rows | Batch alarms on the clean batch (real 2023 shifts) | Throughput (rows/s) | Cost per million rows | Explanation clarity (0-3) |
 |---|---|---|---|---|---|---|
-| rules | 0.49% | 14 | 3 | 103107 | $0.0001 | 2.7 |
-| stats | 0.36% | 6 | 3 | 6792 | $0.0016 | 2.25 |
-| hybrid (no LLM) | 0.53% | 14 | 3 | 6759 | $0.0016 | 2.56 |
-| hybrid | 0.53% | 14 | 3 | 6462 | $1.4682 | 2.45 |
+| rules | 0.49% | 14 | 3 | 103157 | $0.0001 | 2.7 |
+| stats | 0.36% | 6 | 3 | 7233 | $0.0015 | 2.25 |
+| hybrid (no LLM) | 0.53% | 14 | 3 | 6652 | $0.0017 | 2.56 |
+| hybrid | 0.53% | 14 | 3 | 6739 | $1.4682 | 2.45 |

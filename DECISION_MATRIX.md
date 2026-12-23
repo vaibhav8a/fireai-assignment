@@ -38,7 +38,7 @@ The choices were written before that run; the LLM numbers confirmed them rather 
 | Task | Choice | Evidence |
 |---|---|---|
 | Compute tax | Rules engine (a) | 230/230 exact on both years, 124/124 official runs, 0.25 ms, ₹0. (b) was exact on 55–64%, 7 s, ≈ ₹0.5 a request |
-| Apply a law change | Config edit (a); LLM draft (c) optional | 16 config lines, 0 engine lines. (c) drafted it in 7–13 s for $0.01 and scored 230/230, but dropped "New Delhi" from the metro list: only the review diff caught it |
+| Apply a law change | Config edit (a); LLM draft (c) optional | 16 config lines, 0 engine lines. (c) drafted it in 7–13 s for $0.01 and scored 230/230; the review diff showed one difference, a metro-list alias the engine does not use |
 | Understand a description | LLM extraction + deterministic ask-or-answer | Policy matches 50/50 gold labels; end to end with Gemini, 49/50 right actions at 1.9 s and ≈ ₹0.07 a description |
 | Explain the answer | Rules trace with clause ids | Every line traceable. (b)'s traces were valid in 73–77% of answers |
 

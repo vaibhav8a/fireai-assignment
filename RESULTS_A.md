@@ -45,11 +45,12 @@ law errors, in the places a person also finds hard:
   line citing a clause that does not exist in the law text it was given.
 - It did pick the better regime 95–100% of the time, so it is a fair adviser and a poor calculator.
 
-**What (c) got wrong.** All 3 compiles in both years passed the schema, and their numbers were identical (only
-the clause wording differed). Run unreviewed on all 230 cases they scored 100%. But the review diff shows every
-compile listed the HRA metro cities as Delhi, Mumbai, Kolkata and Chennai, **dropping "New Delhi"**. No test
-case says "New Delhi", so the tests could not see it; a real user who writes "New Delhi" would get the 40%
-non-metro HRA limit instead of 50%. Only the diff against the reviewed config caught it.
+**What the review of (c) found.** All 3 compiles in both years passed the schema, and their numbers were identical (only
+the clause wording differed). Run unreviewed on all 230 cases they scored 100%. The review diff shows one
+difference, the same in every compile: the metro list is Delhi, Mumbai, Kolkata and Chennai, as in the law text it
+was given, while the reviewed config also lists "New Delhi" as a spelling of Delhi. **It changes nobody's tax:** the
+engine takes metro as a yes/no input and never reads that list, and the parser's prompt already treats New Delhi as
+a metro. So no compile had a tax error here, on this one section of law; that is not proof that the next one won't.
 
 **(b) and (c) setup:**
 - (b) is measured on a stratified 44-case subset for FY 2024-25 and a 22-case subset for FY 2025-26, plus 5 cases × 10 repeats for determinism.
@@ -108,9 +109,9 @@ The new-regime slabs became 4/8/12/16/20/24 lakh at 5–30%. The 87A rebate rose
 | What had to change | New config `fy2025_26.yaml`: 16 non-comment lines differ. Engine code: 0 lines. | The law text given to the prompt. | Recompile from the new law text, then review the diff. |
 | Verification | 230 cases vs oracle; 18 people on the official calculator (FY 2025-26 / AY 2026-27). | 22-case subset vs oracle: 14/22 exact. | Schema check, review diff, then 230 cases vs oracle: 230/230. |
 | What broke | (1) The case generator hard-coded FY 2024-25 slab edges, so it had to become FY-aware. Changing its edge list renumbered the FY 2024-25 case ids that `official_raw.csv` points to, and the official-agreement test failed until the old list was restored. (2) See silent failure below. | Nothing to change but the law text, and it still broke: 3 of its 4 new-slab and rebate cases were wrong, and 1 of 2 surcharge cases. | Nothing in the code. The compile took 7–13 s and cost about $0.01. |
-| Silent failure found | `compute()` and the parser's `respond()` defaulted to FY 2024-25. A caller that forgot the year got the old slabs with no error. The year is now required, and a config whose `fy` field doesn't match the requested year is refused (regression test `test_year_is_required_and_checked`). | A wrong answer looks exactly like a right one: same format, line items, clause ids, a confident recommendation. Only the oracle shows it. | "New Delhi" dropped from the metro list in every compile, invisible to all 230 cases. |
+| Silent failure found | `compute()` and the parser's `respond()` defaulted to FY 2024-25. A caller that forgot the year got the old slabs with no error. The year is now required, and a config whose `fy` field doesn't match the requested year is refused (regression test `test_year_is_required_and_checked`). | A wrong answer looks exactly like a right one: same format, line items, clause ids, a confident recommendation. Only the oracle shows it. | None found. The one diff (no "New Delhi" alias in the metro list) has no effect, because the engine does not read that list. The tests could not show the difference; the diff did. |
 
-**How long it took:** the change was not stopwatch-timed. For (a) the edit is small, and nearly all the effort was verification (18 more people on the official calculator). For (c) the compile itself took 7–13 s per run; the time that matters is reviewing its diff (one line here, the missing "New Delhi").
+**How long it took:** the change was not stopwatch-timed. For (a) the edit is small, and nearly all the effort was verification (18 more people on the official calculator). For (c) the compile itself took 7–13 s per run; the time that matters is reviewing its diff (one line here, a metro-list alias with no effect on tax).
 
 ## 5. Final design (recommendation)
 
@@ -126,7 +127,7 @@ The new-regime slabs became 4/8/12/16/20/24 lakh at 5–30%. The 87A rebate rose
    - The ask-or-answer decision is deterministic and reruns the engine, so the LLM never decides whether an ambiguity matters.
 3. **Authoring:** the LLM compiler (c), as a drafting aid only.
    - When the Finance Act changes, the LLM drafts the config from the new text. The schema rejects malformed output, the diff against the last reviewed config shows exactly what changed, and a human approves it.
-   - The engine never runs an unreviewed compiled config. That is a policy, not a property of the model: here the unreviewed config passed all 230 tests and was still wrong for anyone in New Delhi.
+   - The engine never runs an unreviewed compiled config. That is a policy, not something these results forced: here the unreviewed configs passed all 230 cases with no tax error. But the cases only cover what someone thought to test, and a diff shows every change, so a person still approves it.
 4. **Traceability:** every tax line carries a clause id. `RegimeResult.verify()` checks that the lines add up, and the explanation names the clauses, so an answer can be audited line by line.
 5. **Where it fails:**
    - Anything outside scope: capital gains, business income, other heads of income, relief under s.89, and the many smaller deductions not modelled.

@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import itertools
 import json
+import re
 from dataclasses import asdict, fields as dc_fields
 from pathlib import Path
 
@@ -63,10 +64,55 @@ Return exactly:
 Message: <<<{text}>>>"""
 
 
+_UNITS = {"crore": 10_000_000, "cr": 10_000_000, "lakh": 100_000, "lakhs": 100_000, "lac": 100_000,
+          "lacs": 100_000, "l": 100_000, "lpa": 100_000, "k": 1_000, "thousand": 1_000}
+
+
+def to_amount(v):
+    """Turn what the model returned for an amount into whole rupees, or None if it can't be read.
+
+    The model is asked for plain numbers but sometimes echoes the user's words
+    ("12 lakh per year", "1.5 lakh a month"). Monthly figures are annualised.
+    Anything ambiguous returns None, so the policy treats it as unknown and asks.
+    """
+    if v is None or isinstance(v, bool):
+        return None
+    if isinstance(v, (int, float)):
+        return int(round(v))
+    m = re.fullmatch(r"\s*(?:rs\.?|inr|₹)?\s*([\d,]*\.?\d+)\s*([a-z]+)?\b(.*)", str(v).lower())
+    if not m:
+        return None
+    num, unit, rest = float(m.group(1).replace(",", "")), m.group(2), m.group(3)
+    if unit and unit not in _UNITS and unit not in ("per", "a", "an", "pa", "p"):
+        return None
+    if unit in _UNITS:
+        num *= _UNITS[unit]
+    elif unit in ("per", "a", "an", "pa", "p"):
+        rest = unit + rest
+    if re.search(r"\b(month|monthly|pm|p\.m)\b", rest):
+        num *= 12
+    return int(round(num))
+
+
 def extract(text: str, *, repeat: int = 0, model: str | None = None) -> tuple[dict, llm.LLMResult]:
     res = llm.call(PROMPT.format(text=text), system=SYSTEM, namespace="a_parser", repeat=repeat, model=model)
     data = res.json()
-    data["conflicts"] = [c for c in data.get("conflicts") or [] if c.get("field") and len(c.get("values") or []) >= 2]
+    for f in NUMERIC:
+        if data.get(f) is not None:
+            data[f] = to_amount(data[f])
+    conflicts = []
+    for c in data.get("conflicts") or []:
+        if not c.get("field"):
+            continue
+        vals = c.get("values") or []
+        if c["field"] in NUMERIC:
+            vals = sorted({a for a in map(to_amount, vals) if a is not None})
+        if len(vals) >= 2:
+            conflicts.append({"field": c["field"], "values": vals})
+        elif c["field"] in NUMERIC and len(c.get("values") or []) >= 2:
+            # the user gave two figures we can't both read: treat the field as unknown so we ask
+            data[c["field"]] = None
+    data["conflicts"] = conflicts
     return data, res
 
 

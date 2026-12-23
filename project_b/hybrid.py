@@ -68,9 +68,10 @@ class Hybrid:
                         llm_flags.append((r, "resolution_contradicts_status", "LLM: " + str(v.get("explanation", ""))))
                     if v.get("pii"):
                         llm_flags.append((r, "pii_in_text", "LLM: " + str(v.get("explanation", ""))))
-            except llm.LLMUnavailable:
+            except llm.LLMUnavailable as e:
                 self.use_llm = False
-                self.llm_status = "fallback (no Gemini key): stats classifier and rare-token check on unseen texts"
+                why = "no Gemini key or cache" if type(e) is llm.LLMUnavailable else str(e)
+                self.llm_status = f"fallback ({why}): stats classifier and rare-token check on unseen texts"
         if not self.use_llm:
             ids = set(novel._row)
             parts.append(S[S._row.isin(ids) & S.problem.isin(["resolution_contradicts_status", "pii_in_text"])])

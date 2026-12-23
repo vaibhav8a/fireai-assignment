@@ -27,6 +27,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "project_a" / "data"
 REPORTS = ROOT / "project_a" / "reports"
 N_B = int(os.environ.get("A_LLM_CASES", "44"))
+# After the law change, (b) is re-checked on a smaller subset (2 per group) to save free-tier quota.
+N_B_CHANGE = int(os.environ.get("A_LLM_CASES_2025_26", "22"))
 N_DET = int(os.environ.get("A_DET_CASES", "5"))
 N_COMPILES = int(os.environ.get("A_COMPILES", "3"))
 REPEATS = 10
@@ -90,8 +92,9 @@ def run_engine(cases, law, label):
 def run_query_time(cases, fy):
     law = load_law(fy)
     clause_ids = set(law["clauses"]) | {"INPUT"}
-    subset = stratified(cases, N_B)
+    subset = stratified(cases, N_B if fy == "2024-25" else N_B_CHANGE)
     rows, lat, cost = [], [], []
+    partial = None
     try:
         for c in subset:
             out, res = lv.query_time(TaxInput(**c["input"]), fy)
@@ -119,8 +122,12 @@ def run_query_time(cases, fy):
                 except Exception:
                     answers.add(("unparseable",))
             det_rows.append({"id": c["id"], "distinct_answers": len(answers)})
+    except llm.QuotaExhausted as e:
+        partial = f"stopped early: {e}"
     except llm.LLMUnavailable as e:
         return {"implementation": "(b) LLM at query time", "status": f"not run: {e}"}
+    if not rows:
+        return {"implementation": "(b) LLM at query time", "status": f"not run: {partial}"}
     n = len(rows)
     by_group = {}
     for r in rows:
@@ -130,9 +137,11 @@ def run_query_time(cases, fy):
             "exact_pct": pct(sum(r["exact"] for r in rows), n), "within_10_pct": pct(sum(r["within_10"] for r in rows), n),
             "recommendation_pct": pct(sum(r["rec_ok"] for r in rows), n), "traceable_pct": pct(sum(r["traceable"] for r in rows), n),
             "deterministic_pct": pct(sum(d["distinct_answers"] == 1 for d in det_rows), len(det_rows)),
+            "determinism_cases": len(det_rows),
             "determinism": det_rows, "latency": {"median_ms": round(statistics.median(lat) * 1000), "p95_ms": round(sorted(lat)[int(0.95 * (len(lat) - 1))] * 1000)},
             "llm_cost_per_1000_usd": round(1000 * statistics.mean(cost), 4),
             "exact_by_group": {g: f"{a}/{b}" for g, (a, b) in by_group.items()},
+            "planned_cases": len(subset), "partial": partial,
             "failures": [r for r in rows if not r["exact"]]}
 
 
@@ -142,7 +151,8 @@ def run_compiled(cases, fy):
         for rep in range(N_COMPILES):
             compiles.append(lv.compile_and_review(fy, repeat=rep))
     except llm.LLMUnavailable as e:
-        return {"implementation": "(c) LLM-compiled rules", "status": f"not run: {e}"}, None
+        if not compiles:
+            return {"implementation": "(c) LLM-compiled rules", "status": f"not run: {e}"}, None
     first = compiles[0]
     same = [json.dumps(c["config"], sort_keys=True) == json.dumps(first["config"], sort_keys=True) for c in compiles]
     res = {"implementation": "(c) LLM-compiled rules", "model": llm.DEFAULT_MODEL,
@@ -160,7 +170,8 @@ def run_compiled(cases, fy):
 def run_parser(fy="2024-25"):
     from project_a import parser
     descs = json.loads((DATA / "descriptions.json").read_text())
-    rows, lat, cost = [], [], []
+    rows, lat, cost, det = [], [], [], []
+    partial = None
     try:
         for d in descs:
             ex, res = parser.extract(d["text"])
@@ -184,7 +195,6 @@ def run_parser(fy="2024-25"):
                          "all_fields_ok": all(fields_ok), "conflicts_ok": conflict_ok, "action_ok": action_ok,
                          "answer_ok": tax_ok, "action": dec["action"], "ask_field": dec.get("ask_field"),
                          "wrong_fields": {f: [ex.get(f), v] for (f, v), ok in zip(d["gold"].items(), fields_ok) if not ok}})
-        det = []
         for d in descs[:: max(1, len(descs) // N_DET)][:N_DET]:
             seen = set()
             for rep in range(REPEATS):
@@ -194,8 +204,12 @@ def run_parser(fy="2024-25"):
                 ex.pop("evidence", None)
                 seen.add(json.dumps(ex, sort_keys=True))
             det.append({"id": d["id"], "distinct_extractions": len(seen)})
+    except llm.QuotaExhausted as e:
+        partial = f"stopped early: {e}"
     except llm.LLMUnavailable as e:
         return {"implementation": "plain-language parser", "status": f"not run: {e}"}
+    if not rows:
+        return {"implementation": "plain-language parser", "status": f"not run: {partial}"}
     n = len(rows)
     kinds = {}
     for r in rows:
@@ -209,6 +223,7 @@ def run_parser(fy="2024-25"):
             "right_action_pct": pct(sum(r["action_ok"] for r in rows), n),
             "answers_matching_gold_pct": pct(sum(r["answer_ok"] for r in answered), len(answered)),
             "by_kind": kinds, "deterministic_pct": pct(sum(d["distinct_extractions"] == 1 for d in det), len(det)),
+            "determinism_cases": len(det), "planned_descriptions": len(descs), "partial": partial,
             "determinism": det, "latency": {"median_ms": round(statistics.median(lat) * 1000), "p95_ms": round(sorted(lat)[int(0.95 * (len(lat) - 1))] * 1000)},
             "llm_cost_per_1000_usd": round(1000 * statistics.mean(cost), 4),
             "errors": [r for r in rows if not (r["all_fields_ok"] and r["action_ok"])]}
@@ -227,7 +242,12 @@ def to_md(m) -> str:
         lines.append(f"| {r['implementation']} | {r['cases']} | {r['exact_pct']}% | {r['within_10_pct']}% | {r['recommendation_pct']}% | "
                      f"{r['traceable_pct']}% | {r['deterministic_pct']}% | {lat['median_ms']} ms | {lat['p95_ms']} ms | "
                      f"${c} (Rs {round(c * llm.USD_TO_INR, 2)}) |")
+    for r in m["implementations"]:
+        if r.get("partial"):
+            lines += ["", f"Note: {r['implementation']} covered {r['cases']} of {r['planned_cases']} planned cases ({r['partial']})."]
     p = m.get("parser", {})
+    if p.get("partial"):
+        lines += ["", f"Note: the parser covered {p['descriptions']} of {p['planned_descriptions']} descriptions ({p['partial']})."]
     if "descriptions" in p:
         lines += ["", "## Plain-language parser", "",
                   f"- descriptions: {p['descriptions']}; all fields right: {p['all_fields_correct_pct']}%; right action (answer vs ask, and what to ask): {p['right_action_pct']}%",

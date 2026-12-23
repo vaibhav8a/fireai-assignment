@@ -48,6 +48,42 @@ class LLMUnavailable(RuntimeError):
     """Raised when a call is needed but there is no cache entry and no API key."""
 
 
+class QuotaExhausted(LLMUnavailable):
+    """The free-tier quota for this model is used up (daily cap, or still rate-limited
+    after every retry). Every finished call is already cached, so re-running later
+    resumes where this run stopped."""
+
+
+class LLMRequestError(RuntimeError):
+    """The API rejected the request itself: bad key, unknown model, malformed body."""
+
+
+def _error_info(r: requests.Response) -> dict:
+    """Pull status, message, quota id/limit and retry delay out of a Gemini error body."""
+    info = {"status": "", "message": r.text[:300], "per_day": False, "quota_id": "", "quota_value": "",
+            "retry_after": None}
+    try:
+        err = r.json().get("error", {})
+    except ValueError:
+        return info
+    info["status"], info["message"] = err.get("status", ""), err.get("message", "")
+    for d in err.get("details") or []:
+        kind = d.get("@type", "")
+        if kind.endswith("QuotaFailure"):
+            for v in d.get("violations") or []:
+                qid = v.get("quotaId", "")
+                if "PerDay" in qid:
+                    info.update(per_day=True, quota_id=qid, quota_value=v.get("quotaValue", ""))
+                elif not info["quota_id"]:
+                    info.update(quota_id=qid, quota_value=v.get("quotaValue", ""))
+        elif kind.endswith("RetryInfo"):
+            try:
+                info["retry_after"] = float(str(d.get("retryDelay", "")).rstrip("s")) + 1
+            except ValueError:
+                pass
+    return info
+
+
 def _load_dotenv() -> None:
     env = ROOT / ".env"
     if env.exists():
@@ -148,19 +184,39 @@ def call(
 
     delay = 5.0
     for attempt in range(max_retries):
+        last = attempt == max_retries - 1
         t0 = time.perf_counter()
-        r = requests.post(
-            API_URL.format(model=model), json=body, timeout=180,
-            headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
-        )
-        latency = time.perf_counter() - t0
-        if r.status_code in (429, 500, 503) and attempt < max_retries - 1:
+        try:
+            r = requests.post(
+                API_URL.format(model=model), json=body, timeout=180,
+                headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
+            )
+        except requests.RequestException as e:
+            if last:
+                raise LLMUnavailable(f"{model}: network error after {max_retries} tries: {e}") from e
             time.sleep(delay)
             delay = min(delay * 2, 90)
             continue
-        r.raise_for_status()
-        data = r.json()
-        break
+        latency = time.perf_counter() - t0
+        if r.status_code == 200:
+            data = r.json()
+            break
+        err = _error_info(r)
+        if r.status_code == 429:
+            # A daily cap will not lift by waiting; stop so the caller can report what finished.
+            if err["per_day"]:
+                raise QuotaExhausted(f"{model}: daily free-tier quota used up "
+                                     f"({err['quota_id']}, limit {err['quota_value'] or '?'} requests)")
+            if last:
+                raise QuotaExhausted(f"{model}: still rate-limited after {max_retries} tries: {err['message'][:200]}")
+            time.sleep(err["retry_after"] or delay)
+            delay = min(delay * 2, 90)
+            continue
+        if r.status_code in (500, 502, 503, 504) and not last:
+            time.sleep(delay)
+            delay = min(delay * 2, 90)
+            continue
+        raise LLMRequestError(f"{model}: HTTP {r.status_code} {err['status']}: {err['message'][:300]}")
 
     cand = (data.get("candidates") or [{}])[0]
     parts = (cand.get("content") or {}).get("parts") or []
@@ -187,3 +243,37 @@ def call(
 
 def available() -> bool:
     return bool(os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY"))
+
+
+def probe(models: list[str]) -> int:
+    """One tiny uncached call per model: checks the key and the model names work."""
+    api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+    if not api_key:
+        print("no GEMINI_API_KEY in .env")
+        return 1
+    ok = True
+    for m in models:
+        body = {"contents": [{"role": "user", "parts": [{"text": "Reply with the single word ok."}]}],
+                "generationConfig": {"temperature": 0, "maxOutputTokens": 8}}
+        if "2.5" in m and "pro" not in m:
+            body["generationConfig"]["thinkingConfig"] = {"thinkingBudget": 0}
+        t0 = time.perf_counter()
+        r = requests.post(API_URL.format(model=m), json=body, timeout=60,
+                          headers={"x-goog-api-key": api_key, "Content-Type": "application/json"})
+        ms = round((time.perf_counter() - t0) * 1000)
+        if r.status_code == 200:
+            print(f"{m}: ok in {ms} ms")
+        else:
+            ok = False
+            e = _error_info(r)
+            print(f"{m}: HTTP {r.status_code} {e['status']}: {e['message'][:200]}"
+                  + (f" [quota {e['quota_id']} limit {e['quota_value']}]" if e["quota_id"] else ""))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    import sys
+    args = sys.argv[1:]
+    if args[:1] == ["--probe"]:
+        sys.exit(probe(args[1:] or [DEFAULT_MODEL, "gemini-2.5-flash-lite"]))
+    print("usage: python -m common.llm --probe [model ...]")
